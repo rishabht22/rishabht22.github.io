@@ -1,4 +1,4 @@
-INSTRUCTIONS FOR CONTINUING rishabht.com/test
+INSTRUCTIONS FOR CONTINUING rishabht.com
 ==========================================
 
 Everything an AI coding assistant (Codex, Claude, etc.) needs to keep building
@@ -8,8 +8,8 @@ this site the way Rishabh wants it. Read all of it before changing anything.
 1. WHAT THIS IS
 ---------------
 - Repo: rishabht22/rishabht22.github.io, served by GitHub Pages at rishabht.com.
-- The original light-colored site is at the repository root and archived at /old/.
-- The redesign is served at /test/. All /test pages are marked noindex.
+- The redesign is served at the repository root.
+- The light-colored site is served at /test/ with noindex and has an earlier archive at /old/.
 - Plain HTML + CSS + vanilla JS. No framework, no build step, no bundler.
   Edit a file, refresh, done.
 
@@ -29,7 +29,7 @@ this site the way Rishabh wants it. Read all of it before changing anything.
   the repo; only compressed .glb files.
 - Local preview: from the repo root run
       python3 -m http.server 8765
-  then open http://localhost:8765/test/
+  then open http://localhost:8765/
   (.claude/launch.json already has this as the "site" config.)
 - Bump the ?v=NN query string on CSS/JS <script>/<link> tags in the HTML
   whenever you change those files, so browsers fetch the new version.
@@ -75,22 +75,9 @@ Name: Rishabh Thakur. Email: rishabh.thakur@berkeley.edu
 GitHub: https://github.com/rishabht22  LinkedIn: https://www.linkedin.com/in/rishabhthakur0
 UC Berkeley, EECS, Regents' and Chancellor's Scholar.
 
-Work (homepage "Work." section, two columns):
-  CURRENT
-  - ICON Lab · Berkeley AI Research — Decentralized multi-agent robot learning
-    — under Prof. Negar Mehr (https://negarmehr.com/). Started Oct 2026.
-  - Berkeley Speech Group & EMBER Center · Berkeley AI Research — Conversational
-    facial cues for robots — under Prof. Shankar Sastry
-    (https://people.eecs.berkeley.edu/~sastry/) and Prof. Gopala Anumanchipalli
-    (https://people.eecs.berkeley.edu/~gopala/).
-  PAST
-  - UC Santa Cruz AIEA Lab — Research intern · 2025 (Jul–Aug 2025)
-  - Respiris — Software engineer · 2025 (Jan–Jul 2025)
-  - XTEN-AV — Software engineer · 2024–25 (https://xtenav.com/)
-  - UPenn GRASP Lab — Research intern · 2024–25 (Oct 2024–Apr 2025)
-  - Innov8rz · FTC Team 11039 — Software captain · 2020–26
+Work (homepage "Work." section) uses the Present and Past lists in index.html.
 
-Projects ("Things I've built" + /test/projects/):
+Projects ("Things I've built" + /projects/):
   - ArmSkillComp — "Learned robot-arm skill sequencing" (page has the full
     write-up, videos, benchmark: 99.7% success over 1,024 seeded resets)
   - Cupid — "FTC Decode Season 2025-2026" (live 3D CAD)
@@ -121,7 +108,7 @@ No resume PDF exists in the repo yet.
 -------------------
 index.html            Homepage: hero (dot field + arm + name), Work, Things
                       I've built, Personal notes, Let's talk, footer, dock.
-stylesheet.css        All styles for every /test page. Newer sections are
+stylesheet.css        All styles for every redesigned page. Newer sections are
                       appended at the bottom (v3, v4, v5 blocks...).
 motion.js             Shared on every page. Spring class (spring-mass-damper,
                       semi-implicit Euler, fixed 1/240s sub-steps), decode()
