@@ -1,0 +1,492 @@
+{
+  "H1_offdiag_cells": 95,
+  "H1_offdiag_ci_above_zero": 5,
+  "H1_offdiag_ci_below_zero": 10,
+  "H3_difficulty_spearman": {
+    "n_branches": 288,
+    "n_parents": 55,
+    "spearman": 0.037618995081
+  },
+  "H5": {
+    "after_final_vs_T0": {
+      "all_lineages_nonnegative": false,
+      "bank_clustered_estimate": {
+        "ci_high": 0.0194002073316,
+        "ci_low": 0.00078962938837,
+        "mean": 0.0081159471745,
+        "median": 0.0041580048035,
+        "n": 3,
+        "sd": 0.00991652074594
+      },
+      "diffs": [
+        0.0145019865368,
+        0.0112869432817,
+        -0.013314915408,
+        0.0367165689179,
+        -0.0170473964933,
+        0.0385314495703,
+        0.018243486444,
+        -0.0100771361883,
+        -0.0057974620906
+      ],
+      "estimate": {
+        "ci_high": 0.0231540139662,
+        "ci_low": -0.00527919646663,
+        "mean": 0.0081159471745,
+        "median": 0.0064730240239,
+        "n": 3,
+        "sd": 0.0142876261583
+      },
+      "n_pairs": 9,
+      "per_lineage_mean": {
+        "0": 0.0231540139662,
+        "1": -0.00527919646663,
+        "2": 0.0064730240239
+      },
+      "status": "not established"
+    },
+    "after_final_vs_adaptive_final": {
+      "all_lineages_nonnegative": false,
+      "bank_clustered_estimate": {
+        "ci_high": 0.0408031795042,
+        "ci_low": -0.0305382750646,
+        "mean": 0.00546006679136,
+        "median": 0.00611529593444,
+        "n": 3,
+        "sd": 0.0356752404185
+      },
+      "diffs": [
+        0.0128791116831,
+        -0.012691785167,
+        0.0181585612872,
+        -0.0047095766795,
+        0.0173657554736,
+        0.109753359719,
+        -0.0222177679562,
+        -0.0750288227734,
+        0.0056317655359
+      ],
+      "estimate": {
+        "ci_high": 0.0445145621805,
+        "ci_low": -0.0234516174889,
+        "mean": 0.00546006679136,
+        "median": -0.00468274431753,
+        "n": 3,
+        "sd": 0.0350999694816
+      },
+      "n_pairs": 9,
+      "per_lineage_mean": {
+        "0": -0.00468274431753,
+        "1": -0.0234516174889,
+        "2": 0.0445145621805
+      },
+      "status": "not established"
+    },
+    "after_mid_vs_T0": {
+      "all_lineages_nonnegative": false,
+      "bank_clustered_estimate": {
+        "ci_high": 0.00175778997667,
+        "ci_low": -0.0184172110651,
+        "mean": -0.00512615314909,
+        "median": 0.00128096164114,
+        "n": 3,
+        "sd": 0.0115128626636
+      },
+      "diffs": [
+        -0.0549871039368,
+        0.0421732918937,
+        0.0166566969665,
+        0.01577903157,
+        -0.0170473964933,
+        -0.0539832682719,
+        -0.0100771361883,
+        -0.0100771361883,
+        0.0254276423066
+      ],
+      "estimate": {
+        "ci_high": 0.0050162530707,
+        "ci_low": -0.0164284028517,
+        "mean": -0.00512615314909,
+        "median": -0.00396630966626,
+        "n": 3,
+        "sd": 0.0107692731689
+      },
+      "n_pairs": 9,
+      "per_lineage_mean": {
+        "0": -0.0164284028517,
+        "1": 0.0050162530707,
+        "2": -0.00396630966626
+      },
+      "status": "not established"
+    }
+  },
+  "backend": "mujoco-cpu",
+  "cost": {
+    "bootstrap_train": {
+      "branches": 0.0,
+      "transitions": 58982400.0,
+      "updates": 96000.0,
+      "wall_s": 7297.91280152
+    },
+    "bootstrap_validation_eval": {
+      "branches": 0.0,
+      "transitions": 399873.0,
+      "updates": 0.0,
+      "wall_s": 0.0
+    },
+    "branch_train_accepted": {
+      "branches": 51.0,
+      "transitions": 5013504.0,
+      "updates": 8160.0,
+      "wall_s": 695.333
+    },
+    "branch_train_rejected": {
+      "branches": 237.0,
+      "transitions": 23298048.0,
+      "updates": 37920.0,
+      "wall_s": 2935.098
+    },
+    "diagnostic_noise_floor_eval": {
+      "branches": 0.0,
+      "transitions": 470953.0,
+      "updates": 0.0,
+      "wall_s": 61.107
+    },
+    "diagnostic_noise_floor_train": {
+      "branches": 8.0,
+      "transitions": 786432.0,
+      "updates": 1280.0,
+      "wall_s": 104.944
+    },
+    "diagnostic_reeval_eval": {
+      "branches": 0.0,
+      "transitions": 8866154.0,
+      "updates": 0.0,
+      "wall_s": 1224.53
+    },
+    "dr_eval": {
+      "branches": 0.0,
+      "transitions": 1065131.0,
+      "updates": 0.0,
+      "wall_s": 133.046
+    },
+    "dr_train": {
+      "branches": 0.0,
+      "transitions": 5308416.0,
+      "updates": 8640.0,
+      "wall_s": 694.436
+    },
+    "eval_dev": {
+      "branches": 0.0,
+      "transitions": 8881584.0,
+      "updates": 0.0,
+      "wall_s": 1195.798
+    },
+    "eval_probe": {
+      "branches": 0.0,
+      "transitions": 10148540.0,
+      "updates": 0.0,
+      "wall_s": 1275.841
+    },
+    "eval_test": {
+      "branches": 0.0,
+      "transitions": 1100933.0,
+      "updates": 0.0,
+      "wall_s": 133.235
+    },
+    "meta_eval_eval": {
+      "branches": 0.0,
+      "transitions": 1355314.0,
+      "updates": 0.0,
+      "wall_s": 150.634
+    },
+    "meta_eval_train": {
+      "branches": 33.0,
+      "transitions": 3244032.0,
+      "updates": 5280.0,
+      "wall_s": 408.352
+    },
+    "nominal_control_accepted": {
+      "branches": 7.0,
+      "transitions": 688128.0,
+      "updates": 1120.0,
+      "wall_s": 85.089
+    },
+    "nominal_control_rejected": {
+      "branches": 29.0,
+      "transitions": 2850816.0,
+      "updates": 4640.0,
+      "wall_s": 400.712
+    },
+    "teacher_bootstrap_eval": {
+      "branches": 0.0,
+      "transitions": 1198542.0,
+      "updates": 0.0,
+      "wall_s": 170.077
+    },
+    "teacher_bootstrap_train": {
+      "branches": 21.0,
+      "transitions": 2064384.0,
+      "updates": 3360.0,
+      "wall_s": 240.382
+    },
+    "teacher_fit": {
+      "branches": 0.0,
+      "transitions": 0.0,
+      "updates": 0.0,
+      "wall_s": 0.219
+    },
+    "teacher_select": {
+      "branches": 0.0,
+      "transitions": 0.0,
+      "updates": 0.0,
+      "wall_s": 0.453
+    }
+  },
+  "figures": [
+    {
+      "caption": "Student development utility by generation, per method (thin lines: seeds).",
+      "file": "figures/mujoco-pilot-e1d9ce273f25/dev_utility_by_generation.png"
+    },
+    {
+      "caption": "Development utility vs student training transitions (DR on the same axis).",
+      "file": "figures/mujoco-pilot-e1d9ce273f25/robustness_vs_transitions.png"
+    },
+    {
+      "caption": "Final gain over W0 vs all charged simulator transitions.",
+      "file": "figures/mujoco-pilot-e1d9ce273f25/cost_performance.png"
+    },
+    {
+      "caption": "Every branch's development gain by generation; outlined = accepted (exploratory).",
+      "file": "figures/mujoco-pilot-e1d9ce273f25/branch_gain_by_generation.png"
+    },
+    {
+      "caption": "Measured transfer on probe conditions (\u0394J in percentage points, n = parents).",
+      "file": "figures/mujoco-pilot-e1d9ce273f25/heatmap_T_probe.png"
+    },
+    {
+      "caption": "Transfer relative to the matched nominal-trained branch (diagnostic generations).",
+      "file": "figures/mujoco-pilot-e1d9ce273f25/heatmap_Tadj_probe.png"
+    },
+    {
+      "caption": "Estimated difficulty vs measured training value (H3).",
+      "file": "figures/mujoco-pilot-e1d9ce273f25/difficulty_vs_value.png"
+    },
+    {
+      "caption": "How often bounded strategy mutations change the teacher's top pick (exploratory).",
+      "file": "figures/mujoco-pilot-e1d9ce273f25/strategy_sensitivity.png"
+    },
+    {
+      "caption": "AFTER incumbent acquisition coefficients over generations.",
+      "file": "figures/mujoco-pilot-e1d9ce273f25/evolved_coefficients.png"
+    },
+    {
+      "caption": "Protected-test utility of final students (after the protocol freeze).",
+      "file": "figures/mujoco-pilot-e1d9ce273f25/test_utility_by_method.png"
+    },
+    {
+      "caption": "Independent teacher meta-evaluation on unseen bank students (protected test).",
+      "file": "figures/mujoco-pilot-e1d9ce273f25/meta_evaluation.png"
+    }
+  ],
+  "final_dev_utility_by_method": {
+    "adaptive_predictor": {
+      "ci_high": 0.564231874964,
+      "ci_low": 0.526324932046,
+      "mean": 0.542286275778,
+      "median": 0.536302020323,
+      "n": 3,
+      "sd": 0.0196492382895
+    },
+    "after": {
+      "ci_high": 0.586909269469,
+      "ci_low": 0.52012240532,
+      "mean": 0.558348647049,
+      "median": 0.568014266357,
+      "n": 3,
+      "sd": 0.0344265806198
+    },
+    "difficulty": {
+      "ci_high": 0.580112831704,
+      "ci_low": 0.547705596598,
+      "mean": 0.560883333546,
+      "median": 0.554831572336,
+      "n": 3,
+      "sd": 0.0170301227861
+    },
+    "dr_lineage_matched": {
+      "ci_high": 0.568495760417,
+      "ci_low": 0.485229375048,
+      "mean": 0.529485392308,
+      "median": 0.53473104146,
+      "n": 3,
+      "sd": 0.0418803099245
+    },
+    "dr_total_matched": {
+      "ci_high": 0.614703694863,
+      "ci_low": 0.516461679986,
+      "mean": 0.569347032578,
+      "median": 0.576875722884,
+      "n": 3,
+      "sd": 0.0495518340233
+    },
+    "frozen_transfer": {
+      "ci_high": 0.560062628853,
+      "ci_low": 0.528347540043,
+      "mean": 0.539922732339,
+      "median": 0.531358028122,
+      "n": 3,
+      "sd": 0.0175064940323
+    },
+    "learning_progress": {
+      "ci_high": 0.599562380078,
+      "ci_low": 0.537914520394,
+      "mean": 0.572654272669,
+      "median": 0.580485917535,
+      "n": 3,
+      "sd": 0.0315612998288
+    },
+    "uniform": {
+      "ci_high": 0.596021987317,
+      "ci_low": 0.53008496655,
+      "mean": 0.566615109002,
+      "median": 0.573738373139,
+      "n": 3,
+      "sd": 0.0335406968604
+    }
+  },
+  "hypotheses": {
+    "H1": "inconclusive (5/95 cross-family cells with CI > 0 (chance 95th pct: 5); 10 with CI < 0)",
+    "H2": "untested (no pair measured in both directions on >= 3 parents)",
+    "H3": "supported (Spearman rho = 0.04, 55 parents)",
+    "H4": "inconclusive ({'uniform': 'inconclusive', 'difficulty': 'inconclusive', 'learning_progress': 'inconclusive'})",
+    "H5": "not established (Level 3 not exercised: 0 accepted strategy changes in any lineage)",
+    "H6": "partially supported (held-out-lineage branch ranking Spearman 0.41, 0.28, 0.10; transfer to protected pairs/variants judged in H5 data)",
+    "H7": "untested (no-nominal-penalty ablation not run in the pilot)"
+  },
+  "kappa": 0.450297490864,
+  "label": "mujoco-cpu pilot (study mujoco-pilot-e1d9ce273f25)",
+  "n_branch_records": 324,
+  "n_failed_branches": 0,
+  "predictor_holdout": {
+    "folds": [
+      {
+        "calibration_abs_err_within_1sd": 0.608333333333,
+        "held_out_seed": 0,
+        "kind": "ridge",
+        "mae": 0.0401445277341,
+        "mae_historical_mean": 0.0381625543665,
+        "n_test": 960,
+        "n_train": 1920,
+        "rmse": 0.0528319799529,
+        "spearman_branches": 0.409840235412,
+        "spearman_cells": 0.206641142859,
+        "topk_overlap": 0.541666666667
+      },
+      {
+        "calibration_abs_err_within_1sd": 0.264583333333,
+        "held_out_seed": 1,
+        "kind": "ridge",
+        "mae": 0.0481064157557,
+        "mae_historical_mean": 0.0469713131927,
+        "n_test": 960,
+        "n_train": 1920,
+        "rmse": 0.0655521128725,
+        "spearman_branches": 0.277666241726,
+        "spearman_cells": 0.143703604741,
+        "topk_overlap": 0.333333333333
+      },
+      {
+        "calibration_abs_err_within_1sd": 0.446875,
+        "held_out_seed": 2,
+        "kind": "ridge",
+        "mae": 0.0379161088999,
+        "mae_historical_mean": 0.0309621948424,
+        "n_test": 960,
+        "n_train": 1920,
+        "rmse": 0.0506781667638,
+        "spearman_branches": 0.104533492537,
+        "spearman_cells": 0.0790409193806,
+        "topk_overlap": 0.208333333333
+      }
+    ],
+    "mean_mae": 0.0420556841299,
+    "mean_mae_historical_mean": 0.0386986874672,
+    "mean_spearman_branches": 0.264013323225
+  },
+  "test_by_method": {
+    "W0": {
+      "ci_high": 0.451268123518,
+      "ci_low": 0.40905823212,
+      "mean": 0.432924665086,
+      "median": 0.438447639621,
+      "n": 3,
+      "sd": 0.0216401517726
+    },
+    "adaptive_predictor": {
+      "ci_high": 0.473220518956,
+      "ci_low": 0.467313193644,
+      "mean": 0.470820802846,
+      "median": 0.471928695939,
+      "n": 3,
+      "sd": 0.00310559067072
+    },
+    "after": {
+      "ci_high": 0.489013286109,
+      "ci_low": 0.438960430528,
+      "mean": 0.472311951733,
+      "median": 0.488962138561,
+      "n": 3,
+      "sd": 0.0288832759398
+    },
+    "difficulty": {
+      "ci_high": 0.499697502806,
+      "ci_low": 0.451674796825,
+      "mean": 0.477407035527,
+      "median": 0.480848806949,
+      "n": 3,
+      "sd": 0.0241956486858
+    },
+    "dr_lineage_matched": {
+      "ci_high": 0.479053300399,
+      "ci_low": 0.448271437538,
+      "mean": 0.465856395002,
+      "median": 0.470244447068,
+      "n": 3,
+      "sd": 0.0158531391529
+    },
+    "dr_total_matched": {
+      "ci_high": 0.510887758492,
+      "ci_low": 0.487352237898,
+      "mean": 0.495549825554,
+      "median": 0.488409480272,
+      "n": 3,
+      "sd": 0.0132935540946
+    },
+    "frozen_transfer": {
+      "ci_high": 0.475940464164,
+      "ci_low": 0.444412303829,
+      "mean": 0.457740944047,
+      "median": 0.452870064149,
+      "n": 3,
+      "sd": 0.0163187109407
+    },
+    "learning_progress": {
+      "ci_high": 0.492491523558,
+      "ci_low": 0.447887106389,
+      "mean": 0.474605062633,
+      "median": 0.483436557953,
+      "n": 3,
+      "sd": 0.0235772133623
+    },
+    "uniform": {
+      "ci_high": 0.479723599689,
+      "ci_low": 0.441060084724,
+      "mean": 0.465656640545,
+      "median": 0.476186237221,
+      "n": 3,
+      "sd": 0.0213745444861
+    }
+  },
+  "tier": "pilot"
+}

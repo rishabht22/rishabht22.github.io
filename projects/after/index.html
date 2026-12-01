@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Rishabh Thakur">
+  <meta name="description" content="AFTER studies which simulated failures are worth practicing with a Unitree Go2 in a CPU MuJoCo pilot.">
+  <meta name="theme-color" content="#0E0E0F">
+  <meta name="color-scheme" content="dark">
+  <title>AFTER — Adaptive Failure Training for Evolving Robots</title>
+  <link rel="canonical" href="https://rishabht.com/projects/after/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="/stylesheet.css?v=38">
+  <link rel="stylesheet" href="../research.css?v=1">
+  <link rel="stylesheet" href="project.css?v=1">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/motion.js?v=29" defer></script>
+  <script src="/site.js?v=30" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#project-content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Rishabh Thakur, home"><span class="brand-mark" aria-hidden="true">RT</span><span class="brand-name">Rishabh Thakur</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-text">Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="/">Home<b>.</b></a>
+        <a href="/projects/" aria-current="page">Projects<b>.</b></a>
+        <a href="/notes/">Notes<b>.</b></a>
+        <a href="/coursework/">Coursework<b>.</b></a>
+        <a href="/#contact">Contact<b>.</b></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page project-detail research-page after-page" id="project-content" aria-labelledby="project-heading">
+    <a class="project-back" href="../"><span class="arrow-left" aria-hidden="true">←</span> Projects</a>
+    <header class="project-header">
+      <p class="project-meta">CPU MuJoCo pilot · Simulated Unitree Go2</p>
+      <h1 class="page-heading" id="project-heading" style="view-transition-name: title-after">AFTER</h1>
+      <p class="project-title">Adaptive Failure Training for Evolving Robots</p>
+      <p class="project-lead">Learning from failures that haven’t happened yet.</p>
+      <ul class="after-links" role="list">
+        <li><a href="https://github.com/rishabht22/AFTER">Code on GitHub</a></li>
+        <li><a href="lab/#lab">Replay lab</a></li>
+      </ul>
+    </header>
+
+    <nav class="research-nav" aria-label="On this page">
+      <a href="#abstract">Abstract</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#experiments">Experiments</a>
+      <a href="#results">Results</a>
+      <a href="#limitations">Limitations</a>
+      <a href="#references">References</a>
+    </nav>
+
+    <section class="research-section" id="abstract" aria-labelledby="abstract-heading">
+      <div class="research-reading">
+        <h2 id="abstract-heading">Abstract</h2>
+        <p class="after-question">If a simulated quadruped practices walking with a weakened motor, does that practice help it handle a different failure, like a slippery surface or a heavier payload?</p>
+        <p>AFTER copies the robot’s walking controller and gives each copy a different condition to practice. It then puts the copies through the same scenarios to see which practice helps elsewhere and which makes things worse. In this CPU MuJoCo pilot, all three AFTER controllers improved on their starting policies. Domain randomization had the highest average score at the same training budget, and the pilot did not establish that the teacher learned to choose better practice.</p>
+      </div>
+      <figure class="research-media after-replay">
+        <img src="ruins-replay.webp" alt="Top-down schematic of a simulated Go2’s curved path ending in a fall, above traces of measured and commanded forward speed." width="1280" height="720" decoding="async">
+        <figcaption><strong>One recorded episode in The Ruins.</strong> This schematic uses MuJoCo telemetry from an AFTER policy on low-friction ground with reduced motor strength. The red marker shows where the robot fell. Below the map, cyan shows measured forward speed and gray shows the command. <a href="lab/#lab">Compare recorded policies</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section" id="methodology" aria-labelledby="methodology-heading">
+      <div class="research-reading">
+        <h2 id="methodology-heading">Methodology</h2>
+        <h3>Matched training branches</h3>
+        <p>At each generation, AFTER clones the current walking policy, trained with proximal policy optimization (PPO), including its optimizer state and learning rate. Each copy trains under a candidate failure or a nominal control for exactly 98,304 simulator transitions. The parent and all branches then face the same probe and development scenarios. Comparing a branch with its parent measures how much its score changed. Comparing it with the matched nominal branch estimates what the failure practice added beyond ordinary fine-tuning.</p>
+        <h3>Choosing what to practice</h3>
+        <p>A teacher fits a predictor to the measured gains and losses and uses it to rank candidate training conditions. A separate loop adjusts the ranking rule’s weights, such as how much to favor gains on the robot’s weakest conditions. The incumbent rule and a challenger choose from the same pool for the same parent. The challenger can replace the incumbent only if it improves development utility and meets the nominal-performance guard.</p>
+      </div>
+      <figure class="research-figure">
+        <img src="heatmap_T_probe.svg" alt="Probe heatmap with training failures as rows and evaluation conditions as columns. Green cells show score gains and red cells show losses. Motor-strength training gained 0.5 points on low friction and lost 1.5 on payload across six parents." width="1250" height="1158" loading="lazy" decoding="async">
+        <figcaption><strong>Transfer on the probe scenarios.</strong> Each cell averages the score change relative to the parent policy, in points out of 100. For example, across six parent checkpoints, motor-strength training averaged +0.5 on low friction and −1.5 on payload. The <var>n</var> in each cell counts parent checkpoints. <a href="heatmap_T_probe.svg">Full-size transfer heatmap</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section research-reading" id="experiments" aria-labelledby="experiments-heading">
+      <h2 id="experiments-heading">Experimental setup</h2>
+      <p>The pilot ran 324 matched branches across three training lineages, six branching methods, and six generations, with three branches per generation. An unbranched domain-randomization baseline varied simulation conditions during training and had the same total training budget as AFTER.</p>
+      <h3>Protected test</h3>
+      <p>The final policies were scored on a sealed test battery after the protocol and checkpoints were frozen. The battery included unseen fault combinations, severities outside the training range, and parameter variants of the simulated Go2. It measured robustness on cases held out from training and selection. The score combines command tracking, survival, and energy use. Protected-test utility weights the mean condition score at 70% and the mean of the worst quarter at 30%.</p>
+      <h3>Independent teacher evaluation</h3>
+      <p>Frozen teachers chose one training condition from the same pool at each of three checkpoints from an independently trained bank student. Each distinct choice received the same branch budget. Its gain was then measured on the sealed test. This put the teachers on common starting policies outside their own training lineages and tested the quality of their choices separately from the final policies they had produced.</p>
+    </section>
+
+    <section class="research-section" id="results" aria-labelledby="results-heading">
+      <div class="research-reading">
+        <h2 id="results-heading">Results</h2>
+        <h3>Student performance</h3>
+        <p>Every final AFTER policy improved over its own starting policy, by 3.94 points out of 100 on average. Domain randomization led AFTER by 2.32 points on average at the same total training budget. Seed 1 accounted for the gap, with domain randomization ahead by 7.19 points. The other two lineages were within 0.17 points.</p>
+        <table class="after-results">
+          <caption>Paired protected-test utility differences in points out of 100, with domain randomization matched on total training budget. Positive values favor AFTER.</caption>
+          <thead>
+            <tr><th scope="col">Lineage</th><th scope="col">vs. starting policy</th><th scope="col">vs. domain randomization</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Seed 0</th><td>+5.05</td><td>+0.06</td></tr>
+            <tr><th scope="row">Seed 1</th><td>+2.99</td><td>−7.19</td></tr>
+            <tr><th scope="row">Seed 2</th><td>+3.77</td><td>+0.17</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Mean</th><td>+3.94</td><td>−2.32</td></tr>
+          </tfoot>
+        </table>
+
+        <h3>Teacher performance</h3>
+        <p>The final teacher’s choices gained 0.81 more points out of 100 than the initial teacher’s choices on average. The 95% lineage-bootstrap interval ran from −0.53 to +2.32 points. The strategy loop accepted zero changes and tied in 17 of 18 comparisons. The pilot did not establish teacher self-improvement. The small-data predictor modeled each training candidate’s effect additively across evaluation conditions, so changes to the selection rule rarely reordered the top candidates. In a sensitivity check, only 4.2% of rule tweaks changed the first pick on average.</p>
+      </div>
+      <figure class="research-figure">
+        <img src="paired_pilot_results.svg" alt="Paired pilot results. AFTER improved on its starting policy in all three lineages. One lineage accounts for the matched-budget domain randomization advantage. All teacher comparison intervals span zero." width="1367" height="1007" loading="lazy" decoding="async">
+        <figcaption><strong>Paired MuJoCo results.</strong> The top panel compares final student utility with the starting policy and two domain-randomization budgets. The bottom panel compares teacher-selected training gains, averaged over three checkpoints from one independent student. Dots show the three lineage differences, diamonds the mean, and bars the 95% lineage-bootstrap intervals for the teacher comparisons. <a href="paired_pilot_results.svg">Full-size paired results chart</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section research-reading" id="limitations" aria-labelledby="limitations-heading">
+      <h2 id="limitations-heading">Limitations</h2>
+      <p>There were three training lineages. The three bank checkpoints came from one independently trained student, so the teacher interval describes variation across lineages for that bank. Repeating the same practice with different branch seeds shifted individual transfer measurements by about three points, roughly the size of a typical measured effect.</p>
+      <p>All empirical results are from CPU MuJoCo simulation of the Unitree Go2. The larger Isaac Lab study is still pending.</p>
+    </section>
+
+    <section class="research-section research-reading" id="references" aria-labelledby="references-heading">
+      <h2 id="references-heading">References</h2>
+      <ul class="after-links" role="list">
+        <li><a href="https://github.com/rishabht22/AFTER">Source repository</a></li>
+        <li><a href="https://github.com/rishabht22/AFTER/blob/main/research/RESULTS.md">Pilot results</a></li>
+        <li><a href="https://github.com/rishabht22/AFTER/blob/main/research/METHODOLOGY.md">Methodology</a></li>
+        <li><a href="https://github.com/rishabht22/AFTER/blob/main/research/LIMITATIONS.md">Study limitations</a></li>
+        <li><a href="https://github.com/rishabht22/AFTER/blob/main/docs/RESEARCH_BLOG.md">Research log</a></li>
+        <li><a href="https://github.com/rishabht22/AFTER/blob/main/results/aggregate/mujoco-pilot-e1d9ce273f25/test_results.csv">Student scores (CSV)</a></li>
+        <li><a href="https://github.com/rishabht22/AFTER/blob/main/results/aggregate/mujoco-pilot-e1d9ce273f25/meta_eval.csv">Teacher scores (CSV)</a></li>
+        <li><a href="lab/data/audit_mujoco-pilot-e1d9ce273f25.json">Paired results data</a></li>
+        <li><a href="lab/">Standalone research site</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Rishabh Thakur</p>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="https://github.com/rishabht22" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/rishabhthakur0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:rishabh.thakur@berkeley.edu">Email</a>
+      </nav>
+      <p class="footer-clock" data-clock aria-label="Local time in Berkeley"></p>
+    </div>
+  </footer>
+  <!-- Floating dock -->
+  <nav class="dock" aria-label="Elsewhere">
+    <a href="https://github.com/rishabht22" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/rishabhthakur0" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+    </a>
+    <a href="mailto:rishabh.thakur@berkeley.edu" aria-label="Email" title="Email">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    </a>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <a href="#project-content" class="dock-top" aria-label="Back to top" title="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </a>
+  </nav>
+</body>
+</html>
