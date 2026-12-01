@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
-  <link rel="stylesheet" href="/stylesheet.css?v=36">
+  <link rel="stylesheet" href="/stylesheet.css?v=38">
   <script>document.documentElement.classList.add('js');</script>
   <script src="/motion.js?v=29" defer></script>
   <script src="/site.js?v=30" defer></script>
@@ -40,42 +40,29 @@
       <h1 class="page-heading" id="projects-heading">Projects<span class="dot">.</span></h1>
     </header>
 
-    <ul class="project-list">
+    <ul class="rows" role="list">
       <li>
-        <a class="feature feature-min" href="/projects/arm-skill-comp/" data-hover-video>
-          <div class="feature-media is-contain">
-            <img src="/projects/arm-skill-comp/showcase-side-by-side.webp" alt="Two MuJoCo rollouts side by side: a Panda arm moving carriers between a feed station, an optical reader, and a rotary fixture." width="1920" height="1080" fetchpriority="high" decoding="async">
+        <a class="row" href="/projects/arm-skill-comp/" data-hover-video>
+          <div class="feature-media is-contain row-thumb">
+            <img src="/projects/arm-skill-comp/showcase-side-by-side.webp" alt="Two MuJoCo rollouts showing a Panda arm moving carriers." width="1920" height="1080" decoding="async">
             <video muted loop playsinline preload="none" data-src="/projects/arm-skill-comp/showcase-side-by-side.mp4" aria-hidden="true" tabindex="-1"></video>
           </div>
-          <div class="feature-body">
-            <h2 class="feature-title" style="view-transition-name: title-arm">ArmSkillComp</h2>
-            <p class="feature-summary">Learned robot-arm skill sequencing</p>
-            <span class="feature-cta">Read the write-up <span class="arrow" aria-hidden="true">↗</span></span>
-          </div>
+          <h2 class="row-name" style="view-transition-name: title-arm">ArmSkillComp</h2>
+          <span class="row-desc">Learned robot-arm skill sequencing</span>
         </a>
       </li>
       <li>
-        <a class="feature feature-min is-reversed" href="/projects/cupid/">
-          <div class="feature-media is-contain cad-preview">
-            <img src="/projects/cupid/cupid-dark.webp?v=30" alt="" width="1200" height="900" loading="lazy" decoding="async">
-          </div>
-          <div class="feature-body">
-            <h2 class="feature-title" style="view-transition-name: title-cupid">Cupid</h2>
-            <p class="feature-summary">FTC Decode Season 2025-2026</p>
-            <span class="feature-cta">Read the write-up <span class="arrow" aria-hidden="true">↗</span></span>
-          </div>
+        <a class="row" href="/projects/cupid/">
+          <img class="row-thumb" src="/projects/cupid/cupid-dark.webp?v=30" alt="" width="64" height="40" decoding="async">
+          <h2 class="row-name" style="view-transition-name: title-cupid">Cupid</h2>
+          <span class="row-desc">FTC Decode Season 2025-2026</span>
         </a>
       </li>
       <li>
-        <a class="feature feature-min" href="/projects/purple-emperor/">
-          <div class="feature-media is-contain cad-preview">
-            <img src="/projects/purple-emperor/purple-emperor.webp?v=32" alt="" width="1200" height="900" loading="lazy" decoding="async">
-          </div>
-          <div class="feature-body">
-            <h2 class="feature-title" style="view-transition-name: title-purple">Purple Emperor</h2>
-            <p class="feature-summary">FTC Into the Deep Season 2024-2025</p>
-            <span class="feature-cta">Read the write-up <span class="arrow" aria-hidden="true">↗</span></span>
-          </div>
+        <a class="row" href="/projects/purple-emperor/">
+          <img class="row-thumb" src="/projects/purple-emperor/purple-emperor.webp?v=32" alt="" width="64" height="40" decoding="async">
+          <h2 class="row-name" style="view-transition-name: title-purple">Purple Emperor</h2>
+          <span class="row-desc">FTC Into the Deep Season 2024-2025</span>
         </a>
       </li>
     </ul>
