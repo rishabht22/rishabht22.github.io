@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
   <link rel="stylesheet" href="/stylesheet.css?v=36">
   <link rel="stylesheet" href="../research.css?v=1">
-  <link rel="stylesheet" href="project.css?v=1">
+  <link rel="stylesheet" href="project.css?v=2">
   <script>document.documentElement.classList.add('js');</script>
   <script src="/motion.js?v=30" defer></script>
   <script src="/site.js?v=30" defer></script>
@@ -169,10 +169,18 @@
         <h2 id="sorting-heading">Passive spindexer</h2>
         <p>The three-slot wheel sorts in one direction and feeds in the other. Angled guides pinch each piece against a one-way flap and lift it toward the flywheel. In reverse, the flap swings clear for sorting.</p>
         <p>The sorting algorithm ranks the three cyclic rotations against the requested color pattern. A finite-state controller handles intake, staging, and feeding, with distance sensors checking which slots are occupied.</p>
+        <figure class="cupid-figure cupid-spindexer-photo">
+          <img src="media/loaded-spindexer.webp" alt="Top-down view of the spindexer holding two purple game pieces and one green game piece." width="850" height="850" loading="lazy" decoding="async">
+          <figcaption>Three game pieces loaded in the spindexer.</figcaption>
+        </figure>
       </div>
-      <figure class="cupid-figure">
-        <img src="media/loaded-spindexer.webp" alt="Top-down view of the spindexer holding two purple game pieces and one green game piece." width="850" height="850" loading="lazy" decoding="async">
-        <figcaption>Three game pieces loaded in the spindexer.</figcaption>
+      <figure class="cupid-demo">
+        <video controls playsinline preload="none" width="720" height="1280" poster="media/spindexer-demo.webp"
+          aria-label="Cupid spindexer test" aria-describedby="spindexer-caption">
+          <source src="media/spindexer-demo.mp4" type="video/mp4">
+          <a href="media/spindexer-demo.mp4">Download the spindexer demo</a>
+        </video>
+        <figcaption id="spindexer-caption">The spindexer feeds the flywheel, then the camera follows the game pieces into the goal.</figcaption>
       </figure>
     </section>
 
