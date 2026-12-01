@@ -16,17 +16,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
-  <link rel="stylesheet" href="/stylesheet.css?v=36">
+  <link rel="stylesheet" href="/stylesheet.css?v=37">
   <link rel="stylesheet" href="/hero-arm.css?v=7">
   <script>document.documentElement.classList.add('js');</script>
   <script src="/motion.js?v=29" defer></script>
   <script src="/site.js?v=30" defer></script>
   <script src="/textpoints.js?v=29" defer></script>
   <script src="/arm.js?v=31" defer></script>
-  <script src="/home.js?v=36" defer></script>
+  <script src="/home.js?v=37" defer></script>
   <script src="/hero-arm.js?v=6" defer></script>
   <script src="/demos.js?v=29" defer></script>
-  <script src="/fx.js?v=29" defer></script>
+  <script src="/fx.js?v=30" defer></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -84,7 +84,7 @@
 
     <!-- Work: present and past ============================================ -->
     <section class="sec wrap" id="work" aria-labelledby="work-title">
-      <h2 class="sec-title" id="work-title" data-reveal>Work<span class="dot">.</span></h2>
+      <h2 class="visually-hidden" id="work-title">Work</h2>
       <div class="work-cols" data-reveal>
         <div>
           <h3 class="col-label">Present</h3>
@@ -108,10 +108,11 @@
 
     <!-- Things I've built ================================================= -->
     <section class="sec wrap" id="projects" aria-labelledby="built-title">
-      <h2 class="sec-title" id="built-title" data-reveal>Things I’ve built<span class="dot">.</span></h2>
+      <h2 class="visually-hidden" id="built-title">Things I’ve built</h2>
       <ul class="rows" data-reveal>
         <li>
           <a class="row" href="/projects/arm-skill-comp/" data-preview="/projects/arm-skill-comp/showcase-side-by-side.webp">
+            <img class="row-thumb" src="/projects/arm-skill-comp/showcase-side-by-side.webp" alt="" width="88" height="54" loading="lazy">
             <span class="row-name" style="view-transition-name: title-arm">ArmSkillComp</span>
             <span class="row-desc">Learned robot-arm skill sequencing</span>
             <span class="row-arrow" aria-hidden="true">↗</span>
@@ -119,6 +120,7 @@
         </li>
         <li>
           <a class="row" href="/projects/cupid/" data-preview="/projects/cupid/cupid-dark.webp?v=30">
+            <img class="row-thumb" src="/projects/cupid/cupid-dark.webp?v=30" alt="" width="88" height="54" loading="lazy">
             <span class="row-name" style="view-transition-name: title-cupid">Cupid</span>
             <span class="row-desc">FTC Decode Season 2025-2026</span>
             <span class="row-arrow" aria-hidden="true">↗</span>
@@ -126,6 +128,7 @@
         </li>
         <li>
           <a class="row" href="/projects/purple-emperor/" data-preview="/projects/purple-emperor/purple-emperor.webp?v=32">
+            <img class="row-thumb" src="/projects/purple-emperor/purple-emperor.webp?v=32" alt="" width="88" height="54" loading="lazy">
             <span class="row-name" style="view-transition-name: title-purple">Purple Emperor</span>
             <span class="row-desc">FTC Into the Deep Season 2024-2025</span>
             <span class="row-arrow" aria-hidden="true">↗</span>
@@ -137,7 +140,7 @@
 
     <!-- Awards and honors ================================================= -->
     <section class="sec wrap" id="awards" aria-labelledby="awards-title">
-      <h2 class="sec-title" id="awards-title" data-reveal>Awards &amp; Honors<span class="dot">.</span></h2>
+      <h2 class="visually-hidden" id="awards-title">Awards &amp; Honors</h2>
       <ul class="highlights" role="list" data-reveal>
         <li>
           <span class="highlight-figure">1st</span>
@@ -168,7 +171,7 @@
 
     <!-- Personal notes ==================================================== -->
     <section class="sec wrap" id="writing" aria-labelledby="writing-title">
-      <h2 class="sec-title" id="writing-title" data-reveal>Personal notes<span class="dot">.</span></h2>
+      <h2 class="visually-hidden" id="writing-title">Personal notes</h2>
       <ul class="notes3" data-reveal>
         <li>
           <a href="/notes/residual-denoising/" data-demo="diffusion">
@@ -187,7 +190,7 @@
 
     <!-- Contact =========================================================== -->
     <section class="sec wrap contact3" id="contact" aria-labelledby="contact-title">
-      <h2 class="contact3-title" id="contact-title" data-reveal>Let’s <em>talk</em><span>.</span></h2>
+      <h2 class="visually-hidden" id="contact-title">Contact</h2>
       <div class="email-row" data-reveal>
         <a class="email-link" href="mailto:rishabh.thakur@berkeley.edu">rishabh.thakur@berkeley.edu</a>
         <button class="copy-button" type="button" data-copy="rishabh.thakur@berkeley.edu" aria-describedby="copy-status">

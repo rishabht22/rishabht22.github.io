@@ -117,7 +117,7 @@
         const r = Math.round(92 + (91 - 92) * g);
         const gr = Math.round(92 + (147 - 92) * g);
         const b = Math.round(100 + (255 - 100) * g);
-        ctx.fillStyle = `rgba(${r}, ${gr}, ${b}, ${.6 + g * .4})`;
+        ctx.fillStyle = `rgba(${r}, ${gr}, ${b}, ${.44 + g * .56})`;
         ctx.beginPath();
         ctx.arc(d.px, d.py, 1.35 + g * 1.3, 0, Math.PI * 2);
         ctx.fill();
