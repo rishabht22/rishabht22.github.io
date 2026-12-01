@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Rishabh Thakur">
-  <meta name="description" content="Interactive 3D CAD assembly of Cupid, our robot for the 2025–2026 FTC DECODE season.">
+  <meta name="description" content="Cupid, our FTC DECODE robot, uses a motion-compensated turret and a passive three-slot sorter.">
   <meta name="theme-color" content="#0E0E0F">
   <meta name="color-scheme" content="dark">
   <title>Cupid | Rishabh Thakur</title>
@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
   <link rel="stylesheet" href="/stylesheet.css?v=36">
+  <link rel="stylesheet" href="../research.css?v=1">
   <script>document.documentElement.classList.add('js');</script>
   <script src="/motion.js?v=30" defer></script>
   <script src="/site.js?v=30" defer></script>
@@ -43,14 +44,29 @@
     </div>
   </header>
 
-  <main class="page project-detail project-brief" id="project-content" aria-labelledby="project-heading">
+  <main class="page project-detail research-page" id="project-content" aria-labelledby="project-heading">
     <a class="project-back" href="../"><span class="arrow-left" aria-hidden="true">←</span> Projects</a>
-    <div class="brief-overview">
-      <header class="project-header">
-        <h1 class="page-heading" id="project-heading" style="view-transition-name: title-cupid">Cupid</h1>
-        <p class="project-lead">FTC Decode Season 2025-2026</p>
-      </header>
-      <div class="brief-cad">
+    <header class="project-header">
+      <p class="project-meta">FTC DECODE · 2025–2026</p>
+      <h1 class="page-heading" id="project-heading" style="view-transition-name: title-cupid">Cupid</h1>
+      <p class="project-lead">A competition robot built to sort and shoot on the move.</p>
+    </header>
+
+    <nav class="research-nav" aria-label="On this page">
+      <a href="#abstract">Abstract</a>
+      <a href="#cad">3D model</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+    </nav>
+
+    <section class="research-section research-reading" id="abstract" aria-labelledby="abstract-heading">
+      <h2 id="abstract-heading">Abstract</h2>
+      <p>Cupid was our robot for FTC DECODE. A three-slot spindexer sorts the game pieces and feeds the flywheel. The turret compensates for chassis motion, so we can take a shot without stopping.</p>
+    </section>
+
+    <section class="research-section" id="cad" aria-labelledby="cad-heading">
+      <div class="research-reading"><h2 id="cad-heading">3D model</h2></div>
+      <figure class="research-media">
         <dialog class="cad-stage" id="cad-stage" open role="region" aria-label="Cupid 3D model">
           <span class="cad-label">3D CAD</span>
           <model-viewer id="cupid-viewer" data-src="cupid-final.glb" poster="cupid-dark.webp?v=30"
@@ -76,12 +92,23 @@
             </button>
           </div>
         </dialog>
-        <div class="cad-caption">
-          <p>Drag to orbit · Scroll or pinch to zoom</p>
-        </div>
         <p class="cad-error" id="cad-error" hidden role="status">The 3D model couldn’t load. <button type="button" id="retry-model">Try again</button></p>
-      </div>
-    </div>
+        <figcaption>Drag to orbit. Scroll or pinch to zoom.</figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section research-reading" id="method" aria-labelledby="method-heading">
+      <h2 id="method-heading">Method</h2>
+      <h3>Shooting on the move</h3>
+      <p>We use odometry to split chassis velocity into motion toward the goal and motion across it. A ballistic model converts that correction into turret yaw, hood angle, and flywheel RPM. We calibrated the RPM-to-exit-speed curve from test shots.</p>
+      <h3>Direction-dependent sorting</h3>
+      <p>The spindexer sorts in one direction and feeds in the other. Angled guides and a one-way flap route the pieces as the wheel turns. Color and distance sensors track what’s in each slot so the controller can choose a rotation.</p>
+    </section>
+
+    <section class="research-section research-reading" id="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">Results</h2>
+      <p>At regionals, we reported sorting in under 0.2 seconds and firing three pieces in about 0.25 seconds.</p>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
