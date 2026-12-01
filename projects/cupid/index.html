@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Rishabh Thakur">
-  <meta name="description" content="Cupid, our FTC DECODE robot, uses a motion-compensated turret and a passive three-slot sorter.">
+  <meta name="description" content="An FTC DECODE robot with motion-compensated shooting, field vision, and a passive three-slot spindexer.">
   <meta name="theme-color" content="#0E0E0F">
   <meta name="color-scheme" content="dark">
   <title>Cupid | Rishabh Thakur</title>
@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
   <link rel="stylesheet" href="/stylesheet.css?v=36">
   <link rel="stylesheet" href="../research.css?v=1">
+  <link rel="stylesheet" href="project.css?v=1">
   <script>document.documentElement.classList.add('js');</script>
   <script src="/motion.js?v=30" defer></script>
   <script src="/site.js?v=30" defer></script>
@@ -53,16 +54,13 @@
     </header>
 
     <nav class="research-nav" aria-label="On this page">
-      <a href="#abstract">Abstract</a>
       <a href="#cad">3D model</a>
-      <a href="#method">Method</a>
+      <a href="#localization">Localization</a>
+      <a href="#shooting">Shooting</a>
+      <a href="#vision">Vision</a>
+      <a href="#sorting">Sorting</a>
       <a href="#results">Results</a>
     </nav>
-
-    <section class="research-section research-reading" id="abstract" aria-labelledby="abstract-heading">
-      <h2 id="abstract-heading">Abstract</h2>
-      <p>Cupid was our robot for FTC DECODE. A three-slot spindexer sorts the game pieces and feeds the flywheel. The turret compensates for chassis motion, so we can take a shot without stopping.</p>
-    </section>
 
     <section class="research-section" id="cad" aria-labelledby="cad-heading">
       <div class="research-reading"><h2 id="cad-heading">3D model</h2></div>
@@ -97,17 +95,90 @@
       </figure>
     </section>
 
-    <section class="research-section research-reading" id="method" aria-labelledby="method-heading">
-      <h2 id="method-heading">Method</h2>
-      <h3>Shooting on the move</h3>
-      <p>We use odometry to split chassis velocity into motion toward the goal and motion across it. A ballistic model converts that correction into turret yaw, hood angle, and flywheel RPM. We calibrated the RPM-to-exit-speed curve from test shots.</p>
-      <h3>Direction-dependent sorting</h3>
-      <p>The spindexer sorts in one direction and feeds in the other. Angled guides and a one-way flap route the pieces as the wheel turns. Color and distance sensors track what’s in each slot so the controller can choose a rotation.</p>
+    <section class="research-section cupid-topic cupid-detail" id="localization" aria-labelledby="localization-heading">
+      <div class="research-reading">
+        <h2 id="localization-heading">State estimation</h2>
+        <p>The match code uses a goBILDA Pinpoint localizer with two tracking pods. The field pose drives the autonomous path follower and gives the turret a heading reference.</p>
+        <p>Our regionals design notes also describe a Kalman filter for autonomous localization. A motion model predicts the next state, then the filter corrects it by how far the measurement is from that prediction.</p>
+        <div class="cupid-equations">
+          <math display="block" aria-label="The Kalman gain is prior covariance times H transpose times the inverse of innovation covariance.">
+            <mi>K</mi><mo>=</mo><msup><mi>P</mi><mo>−</mo></msup><msup><mi>H</mi><mi mathvariant="normal">T</mi></msup>
+            <msup><mrow><mo>(</mo><mi>H</mi><msup><mi>P</mi><mo>−</mo></msup><msup><mi>H</mi><mi mathvariant="normal">T</mi></msup><mo>+</mo><mi>R</mi><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup>
+          </math>
+          <math display="block" aria-label="The corrected state equals the predicted state plus the gain times the measurement residual.">
+            <msup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>+</mo></msup><mo>=</mo>
+            <msup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>−</mo></msup><mo>+</mo><mi>K</mi><mo>(</mo><mi>z</mi><mo>−</mo><mi>H</mi><msup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>−</mo></msup><mo>)</mo>
+          </math>
+        </div>
+        <p>In this linearized update, <var>P<sup>−</sup></var> is the predicted covariance, <var>R</var> is measurement noise covariance, and <var>H</var> maps the state into measurement space. The gain <var>K</var> determines how much the estimate moves toward the new reading <var>z</var>.</p>
+      </div>
+      <figure class="cupid-figure">
+        <img src="media/kalman-update.webp" alt="Three distributions illustrate a predicted state, a sensor measurement, and the narrower corrected estimate." width="258" height="195" loading="lazy" decoding="async">
+        <figcaption>The regionals poster’s schematic of a Kalman measurement update. The curves illustrate uncertainty.</figcaption>
+      </figure>
     </section>
 
-    <section class="research-section research-reading" id="results" aria-labelledby="results-heading">
+    <section class="research-section cupid-topic cupid-detail" id="shooting" aria-labelledby="shooting-heading">
+      <div class="research-reading">
+        <h2 id="shooting-heading">Shooting on the move</h2>
+        <p>A game piece leaves the flywheel with both its launch velocity and the chassis velocity. In the field frame, the horizontal correction subtracts chassis motion from the velocity the piece needs. The vertical model relates flight time <var>t</var> to the height difference <var>Δz</var> under gravity <var>g</var>.</p>
+        <div class="cupid-equations">
+          <math display="block" aria-label="Horizontal launch velocity relative to the robot equals the desired field-relative velocity minus the chassis velocity.">
+            <msub><mi mathvariant="bold">v</mi><mtext>launch</mtext></msub><mo>=</mo><msub><mi mathvariant="bold">v</mi><mtext>field</mtext></msub><mo>−</mo><msub><mi mathvariant="bold">v</mi><mtext>chassis</mtext></msub>
+          </math>
+          <math display="block" aria-label="Height difference equals vertical launch velocity times flight time minus one half g times flight time squared.">
+            <mi mathvariant="normal">Δ</mi><mi>z</mi><mo>=</mo><msub><mi>v</mi><mi>z</mi></msub><mi>t</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup>
+          </math>
+        </div>
+        <p>On the robot, a fitted range-to-RPM curve and a hood lookup table set the shot. An encoder-based velocity PID loop adds feedforward to hold the flywheel near its setpoint through a burst.</p>
+        <p>Two servos turn the geared turret. Six bearing-stack modules support its rotation, and a cutout in the turret gear lets the shooter sit lower, shortening the feed path to the flywheel.</p>
+      </div>
+      <div class="cupid-figures">
+        <figure class="cupid-figure">
+          <img src="media/turret-and-flywheel.webp" alt="Assembled shooter showing the flywheel and curved hood mounted in the robot." width="950" height="713" loading="lazy" decoding="async">
+          <figcaption>The flywheel and adjustable hood sit inside the turret plate.</figcaption>
+        </figure>
+        <figure class="cupid-figure">
+          <img src="media/shot-trajectory.webp" alt="A field-view diagram sits beside a plot of the game piece’s curved flight path." width="1000" height="418" loading="lazy" decoding="async">
+          <figcaption>Field geometry and a modeled shot from the regionals portfolio.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="research-section cupid-topic cupid-detail" id="vision" aria-labelledby="vision-heading">
+      <div class="research-reading">
+        <h2 id="vision-heading">Field vision</h2>
+        <p>An OpenCV prototype used the Hough circle transform to find partly obscured game pieces. In autonomous, the zone detector bins purple and green centers into six regions. It scores neighboring pairs and selects the window with the most pieces.</p>
+        <div class="cupid-equations">
+          <math display="block" aria-label="Select the first region of the neighboring pair with the largest total count.">
+            <msup><mi>i</mi><mo>∗</mo></msup><mo>=</mo>
+            <munder><mi mathvariant="normal">arg max</mi><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mn>5</mn></mrow></munder>
+            <mo>(</mo><msub><mi>n</mi><mi>i</mi></msub><mo>+</mo><msub><mi>n</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo>
+          </math>
+        </div>
+        <p><var>n<sub>i</sub></var> counts detections centered in region <var>i</var>.</p>
+      </div>
+      <figure class="cupid-figure">
+        <img src="media/field-vision.webp" alt="Camera view of purple and green game pieces, with colored field regions and detection overlays." width="990" height="660" loading="lazy" decoding="async">
+        <figcaption>Camera detections and region boundaries on the practice field.</figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section cupid-topic cupid-detail" id="sorting" aria-labelledby="sorting-heading">
+      <div class="research-reading">
+        <h2 id="sorting-heading">Passive spindexer</h2>
+        <p>The three-slot wheel sorts in one direction and feeds in the other. Angled guides pinch each piece against a one-way flap and lift it toward the flywheel. In reverse, the flap swings clear for sorting.</p>
+        <p>The sorting algorithm ranks the three cyclic rotations against the requested color pattern. A finite-state controller handles intake, staging, and feeding, with distance sensors checking which slots are occupied.</p>
+      </div>
+      <figure class="cupid-figure">
+        <img src="media/loaded-spindexer.webp" alt="Top-down view of the spindexer holding two purple game pieces and one green game piece." width="850" height="850" loading="lazy" decoding="async">
+        <figcaption>Three game pieces loaded in the spindexer.</figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section cupid-topic research-reading" id="results" aria-labelledby="results-heading">
       <h2 id="results-heading">Results</h2>
-      <p>At regionals, we reported sorting in under 0.2 seconds and firing three pieces in about 0.25 seconds.</p>
+      <p>Our regionals materials report sorting in under <strong>0.2 s</strong> and firing three pieces in about <strong>0.25 s</strong>.</p>
     </section>
   </main>
   <footer class="site-footer">
