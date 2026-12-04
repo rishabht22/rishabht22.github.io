@@ -1,110 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="AFTER — Adaptive Failure Training for Evolving Robots. A simulated quadruped that measures which failure experiences are worth training on." />
-    <title>AFTER — Adaptive Failure Training for Evolving Robots</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-GCAgWkB9.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B9MGcYIV.css">
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="AFTER home">AFTER</a>
-      <nav aria-label="Sections">
-        <a href="#results">Results</a>
-        <a href="#lab">Replay lab</a>
-        <a href="#branches">Dream branches</a>
-        <a href="#transfer">Transfer</a>
-        <a href="#method">Method</a>
-        <a href="https://github.com/rishabht22/AFTER">Source</a>
-      </nav>
-    </header>
-    <main id="main">
-      <section id="top" class="hero" aria-labelledby="hero-title">
-        <div class="hero-text">
-          <p class="eyebrow">Adaptive Failure Training for Evolving Robots</p>
-          <h1 id="hero-title">AFTER</h1>
-          <p class="headline">Learning from failures that haven’t happened yet.</p>
-          <p class="lede">
-            Which failures are worth training for? AFTER clones a simulated Go2’s walking policy, gives each
-            copy a different fault to practice, and measures which lessons carry over to unfamiliar failures.
-          </p>
-          <div class="hero-actions"><a href="#results">See the results</a><a href="#lab">Compare recorded policies</a></div>
-          <p id="status" class="caption" role="status">Loading study status…</p>
-        </div>
-        <figure class="hero-visual">
-          <canvas id="hero-canvas" width="640" height="360" aria-describedby="hero-caption"></canvas>
-          <figcaption id="hero-caption">Loading…</figcaption>
-        </figure>
-      </section>
-
-      <section id="results" aria-labelledby="results-title">
-        <h2 id="results-title">What the pilot found</h2>
-        <div id="pilot-audit"></div>
-        <details class="results-details">
-          <summary>All study results and figures</summary>
-          <div id="results-body"></div>
-        </details>
-      </section>
-
-      <section id="lab" aria-labelledby="lab-title">
-        <h2 id="lab-title">Replay lab</h2>
-        <p class="section-lede">Compare two policies on the same recorded terrain, command and fault schedule.
-          The maps are schematics drawn from MuJoCo poses and terrain heights.</p>
-        <div id="lab-body"></div>
-      </section>
-
-      <section id="branches" aria-labelledby="branches-title">
-        <h2 id="branches-title">Dream branches</h2>
-        <p class="section-lede">Each generation, the parent policy is cloned and every clone trains on a different
-          candidate failure for exactly the same budget. All branches are shown — including rejected and failed ones.</p>
-        <div id="branches-body"></div>
-      </section>
-
-      <section id="transfer" aria-labelledby="transfer-title">
-        <h2 id="transfer-title">Failure-transfer explorer</h2>
-        <p class="section-lede">How much training on one failure family changed the score under each evaluation condition,
-          averaged over parent checkpoints (the replication unit). Grey cells were never measured.</p>
-        <div id="transfer-body"></div>
-      </section>
-
-      <section id="recursion" aria-labelledby="recursion-title">
-        <h2 id="recursion-title">Three levels of learning</h2>
-        <div class="levels" role="list">
-          <article role="listitem"><h3>Level 1 · the robot learns</h3><p>PPO trains the locomotion policy on whatever experience it is given. Improvement here is ordinary policy learning.</p></article>
-          <article role="listitem"><h3>Level 2 · the teacher learns training value</h3><p>An ensemble predicts how much a training condition will change performance on every probe condition, from matched branch measurements — including negative transfer.</p></article>
-          <article role="listitem"><h3>Level 3 · the teacher's strategy evolves</h3><p>Six bounded acquisition coefficients are mutated one challenger at a time and accepted only if they win paired comparisons on development scenarios. Whether this helps is tested on unseen students.</p></article>
-        </div>
-        <figure><img src="./img/levels.svg" alt="Conceptual diagram: parent policy cloned into failure branches; measured transfer trains a value predictor; an acquisition rule picks branches; a strategy-evolution loop tunes that rule" style="width:100%;height:auto"><figcaption>Conceptual diagram (no data).</figcaption></figure>
-        <p class="note">Only Level 3, evaluated on independent frozen students against frozen and predictor-only teachers, can support a (bounded) recursive-improvement claim. Student improvement alone is not evidence of it.</p>
-      </section>
-
-      <section id="method" aria-labelledby="method-title">
-        <h2 id="method-title">Method and limits</h2>
-        <div id="method-body" class="prose"></div>
-        <details id="worlds" class="results-details">
-          <summary>Procedural terrains and fault settings</summary>
-          <figure><img src="./img/worlds.png" alt="Height maps of the four simulated worlds at difficulty levels 1 to 3" loading="lazy" width="1161" height="1517">
-            <figcaption>Height in metres across four generated terrains at seed 3. Blue outlines show ice tiles. Whiteout’s slopes prevented ice placement at the pilot settings. Friction faults produce slippery conditions in all worlds.</figcaption>
-          </figure>
-          <figure><img src="./img/failure_taxonomy.png" alt="Eight failure families and their severity levels" loading="lazy">
-            <figcaption>Training uses levels 1–3. Level 4 is reserved for protected evaluation.</figcaption>
-          </figure>
-        </details>
-      </section>
-
-      <section id="journal" aria-labelledby="journal-title">
-        <h2 id="journal-title">Research journal</h2>
-        <div id="journal-body" class="prose"></div>
-      </section>
-    </main>
-    <footer>
-      <p>AFTER is an independent research project. All results are from physics simulation; no real-robot trials.
-        Implemented with the help of an AI coding agent (Claude Code); see the repository for details.</p>
-      <p><a href="../">Portfolio case study</a> · <a href="https://github.com/rishabht22/AFTER">Source on GitHub</a></p>
-    </footer>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <title>Page moved</title>
+  <link rel="canonical" href="https://rishabht.com/test3/projects/after/lab/">
+  <script>location.replace('/test3/projects/after/lab/' + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url=/test3/projects/after/lab/">
+</head>
+<body>
+  <p><a href="/test3/projects/after/lab/">Continue to the new address</a></p>
+</body>
 </html>

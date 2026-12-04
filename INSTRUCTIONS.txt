@@ -8,7 +8,7 @@ this site the way Rishabh wants it. Read all of it before changing anything.
 1. WHAT THIS IS
 ---------------
 - Repo: rishabht22/rishabht22.github.io, served by GitHub Pages at rishabht.com.
-- The redesign is served at the repository root.
+- The repository root serves an under-construction page. The redesign is served at /test3/.
 - The light-colored site is served at /test/ with noindex and has an earlier archive at /old/.
 - Plain HTML + CSS + vanilla JS. No framework, no build step, no bundler.
   Edit a file, refresh, done.
@@ -106,7 +106,8 @@ No resume PDF exists in the repo yet.
 
 5. FILE MAP
 -------------------
-index.html            Homepage: hero (dot field + arm + name), Work, Things
+Paths below are relative to test3/.
+index.html            Portfolio homepage: hero (dot field + arm + name), Work, Things
                       I've built, Personal notes, Let's talk, footer, dock.
 stylesheet.css        All styles for every redesigned page. Newer sections are
                       appended at the bottom (v3, v4, v5 blocks...).
