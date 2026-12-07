@@ -1,0 +1,453 @@
+/* Homepage. Two layouts from one document:
+   - html.world: the 3D lab. <main> becomes a fixed viewport and each panel is
+     placed in the world by js/world/panels.js; a tall empty .track gives the
+     page its scroll, which flies the camera.
+   - otherwise (no JS, no WebGL, or a failed load): the panels are an ordinary
+     column on black. */
+
+html { scroll-behavior: auto; }
+
+/* Shared panel content ------------------------------------------------------------ */
+
+.panel { color: var(--text-2); }
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+  color: var(--muted);
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.tag-n { color: var(--text); }
+.tag::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--hair), rgba(238, 240, 246, 0));
+}
+
+.kicker {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.intro-name {
+  color: var(--text);
+  font-size: clamp(44px, 5.4vw, 76px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+
+.intro-line {
+  max-width: 26em;
+  margin-top: 20px;
+  color: var(--text-2);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+}
+
+.intro-meta {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 34px;
+  color: var(--muted);
+  font: 400 12px/1 var(--mono);
+  letter-spacing: .06em;
+  text-decoration: none;
+}
+.scroll-hint::before {
+  content: "";
+  width: 18px; height: 1px;
+  background: var(--accent);
+}
+.scroll-hint:hover { color: var(--text); }
+
+/* Work */
+.work { display: grid; gap: 30px; }
+.work-when {
+  margin-bottom: 8px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+}
+.work-list { margin: 0; padding: 0; list-style: none; }
+.work-list li {
+  position: relative;
+  padding: 6px 0 6px 20px;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.work-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 1.05em;
+  width: 7px; height: 1px;
+  background: var(--muted);
+}
+
+/* Projects */
+.project-meta {
+  color: var(--muted);
+  font: 400 12px/1.5 var(--mono);
+  letter-spacing: .02em;
+}
+.project-name {
+  margin-top: 10px;
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.025em;
+}
+.project-name a { color: var(--text); text-decoration: none; }
+.project-name a:hover { color: var(--accent-hover); }
+.project-full { margin-top: 8px; color: var(--text); font-size: 15px; }
+.project-desc { margin-top: 12px; font-size: 16px; line-height: 1.55; }
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 22px;
+  font-size: 14px;
+}
+.project-links a { color: var(--text-2); }
+.project-links a::after { content: " →"; }
+.project-links a:hover { color: var(--text); }
+
+/* Honors */
+.honors > li {
+  display: grid;
+  grid-template-columns: 3.4em 1fr;
+  gap: 14px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.honors > li:last-child { border-bottom: 1px solid var(--line-soft); }
+.honor-figure { color: var(--text); font: 500 15px/1.5 var(--mono); }
+.honor-text { color: var(--text); font-size: 15.5px; }
+.honor-detail { display: block; color: var(--muted); font-size: 13.5px; }
+.honors-more {
+  margin-top: 20px;
+  display: grid;
+  gap: 5px;
+  font-size: 14.5px;
+}
+.honors-more li { position: relative; padding-left: 20px; }
+.honors-more li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: .8em;
+  width: 7px; height: 1px;
+  background: var(--muted);
+}
+
+/* Contact */
+.email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+.email {
+  color: var(--text);
+  font-size: clamp(20px, 2vw, 25px);
+  letter-spacing: -.01em;
+}
+.copy {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--text-2);
+  font: 500 12px/1 var(--mono);
+  cursor: pointer;
+  transition: border-color .2s var(--ease), color .2s var(--ease);
+}
+.copy:hover { border-color: var(--text-2); color: var(--text); }
+.copy.is-copied { border-color: var(--accent-line); color: var(--accent-hover); }
+.elsewhere {
+  display: flex;
+  gap: 24px;
+  margin-top: 22px;
+  font-size: 15px;
+}
+.elsewhere a { color: var(--text-2); }
+.elsewhere a:hover { color: var(--text); }
+.panel-contact .site-footer { margin-top: 40px; }
+
+/* HUD: what the lab is showing, and where you are in it. -------------------------- */
+
+.hud { display: none; }
+
+.loader { display: none; }
+
+/* Plain layout (no lab) ------------------------------------------------------------- */
+
+html:not(.world) .stage { display: none; }
+html.world .backdrop { display: none; }
+
+/* A still of the lab's first scene, dimmed, with the column of text over it. */
+html:not(.world) .backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+html:not(.world) .backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  opacity: .5;
+}
+html:not(.world) .backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .78) 36%, rgba(0, 0, 0, .25) 62%, rgba(0, 0, 0, 0) 80%);
+}
+
+html:not(.world) main {
+  position: relative;
+  z-index: 1;
+  max-width: calc(var(--col) + 2 * var(--gutter));
+  padding: 0 var(--gutter);
+}
+html:not(.world) .station-wrap { display: block; }
+/* Panels start below the header, so jumping to one never hides its title. */
+html:not(.world) .panel { padding: calc(var(--header-h) + 7vh) 0 7vh; }
+html:not(.world) .panel-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 82vh; min-height: 82svh;
+  padding-bottom: 12vh;
+}
+html:not(.world) .scroll-hint { display: none; }
+html:not(.world) .panel-project .tag { display: none; }
+html:not(.world) .panel-project#projects .tag { display: flex; }
+html:not(.world) .panel-project + .panel-project { padding-top: calc(var(--header-h) + 2vh); }
+html:not(.world) .panel-contact { padding-bottom: 48px; }
+html:not(.world) .track { display: none; }
+
+@media (max-width: 760px) {
+  html:not(.world) .backdrop img { object-position: 50% 0; opacity: .4; }
+  html:not(.world) .backdrop::after {
+    background: linear-gradient(0deg, rgba(0, 0, 0, .94) 0%, rgba(0, 0, 0, .8) 45%, rgba(0, 0, 0, .2) 75%, rgba(0, 0, 0, 0) 100%);
+  }
+}
+
+/* The lab ------------------------------------------------------------------------------- */
+
+html.world body { overscroll-behavior-y: none; }
+
+html.world .stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100vh; height: 100lvh;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+html.world-ready .stage { opacity: 1; }
+
+html.world main {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 100vh; height: 100lvh;
+  overflow: hidden;
+  overflow: clip; /* not a scroll container, so focusing a link can't scroll it */
+  pointer-events: none;
+}
+html.world main:focus { outline: none; }
+
+.world-view {
+  position: absolute;
+  top: 0; left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.world-camera {
+  position: absolute;
+  top: 0; left: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+html.world .station-wrap {
+  position: absolute;
+  top: 0; left: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+html.world .panel {
+  position: absolute;
+  top: 0; left: 0;
+  width: min(30rem, calc(100vw - 2 * var(--gutter)));
+  opacity: 0;
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+html.world .panel.is-live { pointer-events: auto; }
+html.world .panel-hero {
+  width: min(40rem, calc(100vw - 2 * var(--gutter)));
+  text-align: center;
+}
+html.world .panel-hero .intro-line { margin-left: auto; margin-right: auto; }
+
+/* Each panel carries its own dark halo so text stays legible over the glow,
+   and four corner ticks, like a frame on a drawing. */
+html.world .panel::before {
+  content: "";
+  position: absolute;
+  inset: -56px -72px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .78), rgba(0, 0, 0, .62) 55%, rgba(0, 0, 0, 0));
+}
+html.world .panel::after {
+  --c: rgba(238, 240, 246, .34);
+  --k: 12px;
+  content: "";
+  position: absolute;
+  inset: -22px -26px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--k) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left top / 1px var(--k) no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / var(--k) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 1px var(--k) no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / var(--k) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 1px var(--k) no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / var(--k) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 1px var(--k) no-repeat;
+}
+html.world .panel-hero::after { display: none; }
+html.world .panel-hero::before {
+  inset: -40px -90px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, .3) 60%, rgba(0, 0, 0, 0));
+}
+
+.track { position: relative; z-index: -1; pointer-events: none; }
+.spacer { width: 1px; }
+
+/* Loader: a thin line while the lab downloads. */
+html.world .loader {
+  position: fixed;
+  left: 50%; top: 50%;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  transform: translate(-50%, -50%);
+  color: var(--muted);
+  font: 400 11.5px/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: opacity .6s var(--ease), visibility 0s linear .6s;
+}
+.loader-bar { position: relative; width: 120px; height: 1px; background: var(--line); overflow: hidden; }
+.loader-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--text);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+html.world-ready .loader { opacity: 0; visibility: hidden; }
+
+/* HUD */
+html.world .hud {
+  position: fixed;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  color: var(--muted);
+  font: 400 11.5px/1.5 var(--mono);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s var(--ease) .4s;
+}
+html.world-ready .hud { opacity: 1; }
+/* A soft floor of black under the readout, so panel text slides under it
+   instead of colliding with it. */
+html.world .hud::before {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 130px;
+  background: linear-gradient(to top, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .72) 45%, rgba(0, 0, 0, 0) 100%);
+}
+.hud-caption {
+  display: grid;
+  gap: 2px;
+  max-width: 46ch;
+  transition: opacity .3s var(--ease);
+}
+.hud-caption.is-changing { opacity: 0; }
+.hud-text { color: var(--text-2); }
+.hud-source::before {
+  content: "";
+  display: inline-block;
+  width: 5px; height: 5px;
+  margin: 0 8px 1px 0;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+.hud-progress {
+  display: grid;
+  grid-template-columns: auto 120px;
+  align-items: center;
+  gap: 4px 14px;
+  justify-items: end;
+  white-space: nowrap;
+}
+.hud-count { color: var(--text); }
+.hud-bar { position: relative; width: 120px; height: 1px; background: var(--line); }
+.hud-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.hud-coords { grid-column: 1 / -1; font-size: 10.5px; color: var(--muted); opacity: .8; white-space: pre; }
+
+@media (max-width: 760px) {
+  html.world .hud { bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
+  .hud-text { display: none; }
+  .hud-coords { display: none; }
+  .hud-progress { grid-template-columns: auto 64px; }
+  .hud-bar { width: 64px; }
+  .row { grid-template-columns: 1fr; }
+  html.world .panel-hero { text-align: left; }
+  html.world .panel-hero::before { inset: -40px -40px; }
+}
+
+html.reduced .stage, html.reduced .loader, html.reduced .hud { transition: none; }
+.panel [tabindex="-1"]:focus { outline: none; }

@@ -1,13 +1,15 @@
 """Export the menagerie Panda for the website.
 
 Writes sim/out/panda-raw.glb (one node per body, meshes in body frames,
-colours baked into vertex colours) and test5/assets/robot/panda.json
-(the kinematic tree the browser uses for forward kinematics).
+colours baked into vertex colours) and <site>/assets/robot/panda.json
+(the kinematic tree the browser uses for forward kinematics), where <site> is
+$SITE (default test6).
 Compress the GLB afterwards with build_assets.sh.
 """
 from __future__ import annotations
 
 import json
+import os
 import xml.etree.ElementTree as ET
 
 import fast_simplification
@@ -19,7 +21,7 @@ from panda import MENAGERIE, PANDA_XML, ROOT, TCP_OFFSET, panda_spec, require_me
 
 OUT = ROOT / "out"
 REDUCTION = 0.62  # fraction of triangles removed from each larger part
-SITE = ROOT.parent / "test5" / "assets" / "robot"
+SITE = ROOT.parent / os.environ.get("SITE", "test6") / "assets" / "robot"
 
 # Panda materials mapped onto the site palette (sRGB hex). The tiny light_blue
 # and green status parts on link6 both become the accent blue.

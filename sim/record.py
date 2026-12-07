@@ -11,11 +11,13 @@ These clips are illustrative. They are not results from any research project.
     python record.py            # all clips
     python record.py relay      # one clip
 
-Output: test5/assets/sim/<clip>.json
+Output: <site>/assets/sim/<clip>.json, where <site> is $SITE (default test6;
+SITE=test5 rebuilds the copies test5 shipped with, which has no handover).
 """
 from __future__ import annotations
 
 import json
+import os
 import sys
 from dataclasses import dataclass, field
 from typing import Callable, Iterator
@@ -31,7 +33,7 @@ STEP_PER_FRAME = RATE // FPS
 TABLE_TOP = 0.76
 CUBE = 0.025        # half size
 OPEN, CLOSED = 255.0, 0.0
-OUT = ROOT.parent / "test5" / "assets" / "sim"
+OUT = ROOT.parent / os.environ.get("SITE", "test6") / "assets" / "sim"
 
 IK = PandaIK()
 
@@ -67,6 +69,11 @@ class Cell:
     export: tuple = (0.0, None)   # (start, end) seconds of the exported window
     notes: str = ""
     marks: list = field(default_factory=list)  # [(x, y)] place targets drawn on the table
+    sizes: list | None = None  # half extents per object; default: CUBE on every side
+    lift: list | None = None   # per object start height above the table top (default: resting)
+
+    def size(self, j: int) -> list:
+        return list(self.sizes[j]) if self.sizes else [CUBE] * 3
 
 
 class World:
@@ -89,10 +96,12 @@ class World:
             frame = wb.add_frame(pos=[x, y, TABLE_TOP], quat=[np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)])
             spec.attach(panda_spec(), prefix=f"a{i}/", frame=frame)
         for j, (x, y, yaw) in enumerate(cell.cubes):
-            b = wb.add_body(name=f"cube{j}", pos=[x, y, TABLE_TOP + CUBE],
+            half = cell.size(j)
+            z = TABLE_TOP + (cell.lift[j] if cell.lift else half[2])
+            b = wb.add_body(name=f"cube{j}", pos=[x, y, z],
                             quat=[np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)])
             b.add_freejoint()
-            b.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[CUBE] * 3, mass=0.08,
+            b.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=half, mass=0.08,
                        friction=[1.2, 0.01, 0.0002], condim=4)
         for i in range(len(cell.arms)):
             for j in range(len(cell.cubes)):
@@ -384,7 +393,78 @@ def recover() -> World:
     return w
 
 
-CLIPS = {"solo": solo, "relay": relay, "recover": recover}
+def handover() -> World:
+    """Two arms facing each other pass a bar back and forth in mid-air.
+
+    Each arm only ever holds its own end of the bar from above, so both keep
+    the usual top-down grasp. The receiving arm closes first, then the giving
+    arm lets go, so the bar is never free."""
+    BASE, G = 0.62, 0.085            # arm bases at x = -BASE / +BASE; grasp G from the bar centre
+    half = [0.12, 0.02, 0.02]
+    H = np.array([0.0, 0.0, TABLE_TOP + 0.40])   # bar centre at the hand-off
+    x = np.array([1.0, 0.0, 0.0])
+    # Start: the left arm at its ready pose, holding the bar's left end.
+    p_ready, _ = IK.fk(READY)
+    tcp_a = np.array([-BASE + p_ready[0], 0.0, TABLE_TOP + p_ready[2]])
+    start = tcp_a + G * x
+    cell = Cell("handover", arms=[(-BASE, 0, 0), (BASE, 0, np.pi)], tables=[],
+                cubes=[(start[0], start[1], 0)], sizes=[half], lift=[start[2] - TABLE_TOP],
+                seconds=None,
+                notes="Two arms pass a bar back and forth. The receiver closes before the giver opens.")
+    w = World(cell)
+    A, B = w.arms
+    m, d = w.model, w.data
+    # Hold the bar from the first step: fingers closed on it, weld on.
+    for arm in (A,):
+        d.qpos[arm.qadr + 7:arm.qadr + 9] = half[1]
+        arm.grip = CLOSED
+        arm.apply()
+    mujoco.mj_forward(m, d)
+    w.weld(A, 0, True)
+    A.held = 0
+
+    def bar_yaw(arm: Arm) -> float:
+        # Fingers must close across the bar (world y), so the hand yaw is 0 or pi.
+        return min((0.0, np.pi), key=lambda y: abs(wrap(arm.ryaw - y)))
+
+    def give(giver: Arm, taker: Arm, sign: float):
+        """giver holds the bar end at centre - sign*G; taker grabs centre + sign*G."""
+        def giver_job():
+            yaw = bar_yaw(giver)
+            yield from giver.wait(0.4)
+            yield from giver.move(H - sign * G * x, yaw, 1.8, lift=0.05)      # 0.4 -> 2.2
+            yield from giver.wait(1.25)                                         # taker closes by 3.42
+            yield from giver.open(dur=0.32)                                     # -> 3.77
+            yield from giver.move(H - sign * (G + 0.10) * x + [0, 0, 0.12], yaw, 0.7)
+            yield from giver.home(1.4)
+
+        def taker_job():
+            yaw = bar_yaw(taker)
+            grab = H + sign * G * x
+            yield from taker.wait(1.0)
+            yield from taker.move(grab + [0, 0, 0.10], yaw, 1.4, lift=0.02)    # 1.0 -> 2.4
+            yield from taker.move(grab, yaw, 0.6)                               # -> 3.0
+            yield from taker.close(0)                                           # -> 3.42
+            yield from taker.wait(0.45)                                         # giver lets go
+            # Swing the bar out to the taker's side and settle at its ready pose.
+            p, _ = IK.fk(READY)
+            side = np.array([sign * (BASE - p[0]), 0.0, TABLE_TOP + p[2]])
+            yield from taker.move(side, yaw, 1.8, lift=0.08)
+            yield from taker.home(0.8)
+            yield from taker.wait(0.6)
+        return giver_job, taker_job
+
+    T = 7.8
+    g, t = give(A, B, 1.0)
+    w.schedule(0.0, A, g)
+    w.schedule(0.0, B, t)
+    g, t = give(B, A, -1.0)
+    w.schedule(T, B, g)
+    w.schedule(T, A, t)
+    return w
+
+
+CLIPS = {"solo": solo, "relay": relay, "recover": recover, "handover": handover}
 
 
 def export(world: World, frames: dict) -> None:
@@ -421,6 +501,7 @@ def export(world: World, frames: dict) -> None:
         "frames": n,
         "tableTop": TABLE_TOP,
         "cube": CUBE,
+        "sizes": [cell.size(j) for j in range(len(cell.cubes))],
         "arms": [{"base": [round(x, 4), round(y, 4), TABLE_TOP], "yaw": round(yaw, 5)}
                  for x, y, yaw in cell.arms],
         "tables": [{"pos": list(t.pos), "size": list(t.size), "round": t.round} for t in cell.tables],

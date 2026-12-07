@@ -17,6 +17,9 @@ this site the way Rishabh wants it. Read all of it before changing anything.
 - A scroll-driven version set in a simulated robot lab is served at /test5/
   (noindex), with its own projects/, notes/ and coursework/ pages. See
   section 9. The tools that build its robot model and motions live in sim/.
+- A 3D-world version of that lab is served at /test6/ (noindex): black, x-ray
+  robots made of hairlines and dots, and the page's text hanging in the world.
+  See section 10.
 - Plain HTML + CSS + vanilla JS. No framework, no build step, no bundler.
   Edit a file, refresh, done.
 
@@ -255,3 +258,79 @@ Testing test5 (in addition to section 8):
   the first scene's caption. Reduced motion shows still frames and cuts
   between sections.
 
+
+10. /test6/: THE 3D WORLD VERSION
+---------------------------------
+The homepage is a black 3D world, not a column of text over a background.
+Scrolling flies one camera through ten stops. At each stop an x-ray subject
+stands on the floor and that section's HTML hangs in the world beside it,
+facing the camera and sized so its text is exactly 1:1 on screen when you
+arrive. Between stops the panels are seen in perspective as you fly past.
+The look follows kevinhuang.dev's x-ray arms (inspired by, not copied):
+additive white hairlines and grain, black background, blue only for paths,
+accents and active states.
+
+What stands where (js/world/stations.js, STATIONS):
+  01 top         two Pandas passing a bar (sim: handover)
+  02 work        three arms around a round table (sim: relay)
+  03 projects    AFTER: the recorded base path of one pilot episode over its
+                 recorded terrain, ending in a fall (real data, not re-run;
+                 the body is drawn as a box)
+  04 armskill    one arm, pick and place (sim: solo; NOT the project's workcell)
+  05 cupid       Cupid's CAD on a turning plinth
+  06 purple      Purple Emperor's CAD on a turning plinth
+  07 honors      stack, slip, re-grasp (sim: recover)
+  08 notes       one arm dissolving into noise and settling back (decorative)
+  09 coursework  the stacking cell from above
+  10 contact     the whole lab from high up
+Every stop's caption and source label (bottom left) says which of these it
+is: simulated and illustrative, recorded telemetry, team CAD, or decorative.
+Keep it that way.
+
+How it fits together (test6/js/):
+- scroll.js   ScrollDirector, as in test5, plus a per-section `split`
+              (how much of its scroll is reading vs travelling) and a final
+              knot so the last panel can be read too. Reduced motion cuts
+              between stops instead of flying.
+- home.js     Spacers in .track give each stop its share of the scroll (more
+              when its panel is taller than the window: the camera then
+              slides down the panel while you read). Nav, history, hash,
+              caption, focus (tabbing into a far panel flies there), and the
+              fallback to the plain layout.
+- world/world.js     Renderer, dust, floor, build-in, fog, LOD, parallax,
+              governor, loop.
+- world/stations.js  STATIONS (subject, shots a/b, via points, panel side) and
+              the subjects: CellSubject (x-ray arms, tables, blocks, blue
+              fingertip trails), AfterSubject, CadSubject, DenoiseSubject.
+- world/rig.js       Camera path through every a, b and via key. Lens shift
+              uses camera.setViewOffset so the text layer and the 3D agree.
+- world/panels.js    The 3D text layer: three.js's CSS3DRenderer maths, but
+              the panels stay where they are in the document (screen readers
+              and Tab order are untouched).
+- world/xray.js      Loader for sim/xray.py's format, the line/dot/trail/dust
+              shaders, and the PandaXRay rig.
+The head script adds html.world when WebGL2 exists. Without it (or if an
+asset fails) home.js removes it and the same HTML is a plain column on black
+over a still of the first scene (assets/poster/).
+
+Adding things:
+- Project: add an <article class="panel panel-project" id="x" data-station
+  data-source="..." data-caption="..."> inside the projects section of
+  test6/index.html, a matching entry in STATIONS (same position in the list),
+  and a subject (or subject: null).
+- Note / course: as in test5, under test6/notes/ and test6/coursework/.
+- After changing what the lab draws, re-render the poster:
+  node sim/web/render-posters.mjs test6
+
+Testing test6 (in addition to section 8):
+- /test6/?debug exposes window.__lab = { world, director }.
+  world.freeze(u) holds the camera at u (2i = stop i's arrival),
+  world.buildAll() skips the build-in. Screenshot every stop's a and b at
+  1440x900, 1280x800, ~900px and 390x844.
+- Headless Chrome: enable Emulation.setFocusEmulationEnabled or focus events
+  never fire, and use --disable-gpu-vsync --disable-frame-rate-limit for real
+  frame times.
+- Check: nav (one click, rapid clicks, back/forward, #hash load), Tab into a
+  far panel, links clickable where drawn, resize keeps the stop, reduced
+  motion (no idle frames, cuts), no WebGL2 and a failed asset (plain layout
+  with poster), no console errors.

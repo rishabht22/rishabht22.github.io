@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-01T08:04:47Z",
+  "journal": "journal.json",
+  "schema_version": "1",
+  "status": {
+    "gpu": "not used \u2014 every server GPU was occupied at each check; the Isaac Lab path is implemented in part and has never run",
+    "headline": "CPU MuJoCo pilot complete \u2014 null result on teacher self-improvement",
+    "notes": [
+      "All results are from MuJoCo CPU physics simulation of a Unitree Go2; nothing ran on real hardware.",
+      "3 independent lineages x 6 branch-matched teaching methods x 6 generations, plus a domain-randomization baseline, a sealed test set and an independent teacher meta-evaluation.",
+      "The strategy-evolution loop never accepted a change (17 of 18 comparisons were ties), so recursive teacher improvement was not established.",
+      "Single-branch transfer measurements were about as noisy as the effects they measure (seed-to-seed SD about 3 score points)."
+    ]
+  },
+  "studies": [
+    {
+      "backend": "mujoco-cpu",
+      "evidence": "pilot",
+      "files": {
+        "branches": "branches_mujoco-pilot-e1d9ce273f25.json",
+        "replays": "replays_mujoco-pilot-e1d9ce273f25.json",
+        "results": "results_mujoco-pilot-e1d9ce273f25.json",
+        "transfer": "transfer_mujoco-pilot-e1d9ce273f25.json"
+      },
+      "id": "mujoco-pilot-e1d9ce273f25",
+      "label": "mujoco-cpu pilot (study mujoco-pilot-e1d9ce273f25)",
+      "tier": "pilot"
+    }
+  ]
+}

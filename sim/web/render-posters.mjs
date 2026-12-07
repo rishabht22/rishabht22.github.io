@@ -1,12 +1,12 @@
 // Renders the still images shown before (or instead of) the live 3D lab:
-//   test5/assets/poster/lab.webp           desktop, 1600x1000
-//   test5/assets/poster/lab-portrait.webp  phones, 390x844 @2x
+//   <site>/assets/poster/lab.webp           desktop, 1600x1000
+//   <site>/assets/poster/lab-portrait.webp  phones, 390x844 @2x
 // They are frames of the real scene with the page chrome hidden, so re-run
-// this after changing the lab's look (lights, materials, camera shots).
+// this after changing the lab's look (materials, camera shots).
 //
 // Needs Google Chrome and the local server running from the repo root:
 //   python3 -m http.server 8765
-//   node sim/web/render-posters.mjs
+//   node sim/web/render-posters.mjs test6      (or test5)
 import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import fs from 'node:fs';
@@ -14,12 +14,18 @@ import os from 'node:os';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-const out = path.join(root, 'test5/assets/poster');
+const version = process.argv[2] || 'test6';
+const out = path.join(root, version, 'assets/poster');
 const site = process.env.SITE || 'http://localhost:8765';
 const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-// Must match START_TIME in test5/js/world/world.js, so the live lab's first
-// frame is the poster.
-const TIME = 2.6;
+// test5: must match START_TIME in test5/js/world/world.js, so the live lab's
+// first frame is the poster. test6 adds each clip's STILL moment itself.
+const TIME = version === 'test5' ? 2.6 : 0;
+// What to hide so only the scene is left, per site version.
+const HIDE = {
+  test5: 'main,.site-header,.scene-caption,body::after,.stage::after,.stage-poster{display:none!important}.stage-canvas{opacity:1!important;transition:none!important}',
+  test6: 'main,.site-header,.hud,.loader,body::after{display:none!important}.stage{opacity:1!important;transition:none!important}',
+}[version];
 
 const port = 9400 + Math.floor(Math.random() * 400);
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'posters-'));
@@ -59,7 +65,7 @@ try {
   for (const [width, height, mobile, name] of [[1600, 1000, false, 'lab'], [390, 844, true, 'lab-portrait']]) {
     const dpr = mobile ? 2 : 1;
     await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile });
-    await send('Page.navigate', { url: `${site}/test5/?debug` });
+    await send('Page.navigate', { url: `${site}/${version}/?debug` });
     let state = '';
     for (let i = 0; i < 80 && !state.includes('world-'); i++) {
       await sleep(250);
@@ -70,9 +76,10 @@ try {
     // governor would otherwise probe lower resolutions), and hold one frame.
     await evaluate(`(() => {
       const s = document.createElement('style');
-      s.textContent = 'main,.site-header,.scene-caption,body::after,.stage::after,.stage-poster{display:none!important}.stage-canvas{opacity:1!important;transition:none!important}';
+      s.textContent = ${JSON.stringify(HIDE)};
       document.head.append(s);
       const { world } = window.__lab;
+      world.buildAll?.();
       world.governor.sample = () => {};
       world.governor.set(${dpr});
       world.hold(${TIME});

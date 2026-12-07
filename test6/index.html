@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rishabh Thakur</title>
+  <meta name="description" content="Rishabh Thakur is an EECS student at UC Berkeley who builds software, machine learning systems, AI tools, and robots.">
+  <meta name="author" content="Rishabh Thakur">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://rishabht.com/test6/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/test6/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/test6/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/test6/css/site.css?v=1">
+  <link rel="stylesheet" href="/test6/css/home.css?v=1">
+  <link rel="modulepreload" href="/test6/js/home.js?v=1">
+  <script>
+    (() => {
+      const cl = document.documentElement.classList;
+      cl.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) cl.add('motion');
+      // The 3D lab needs WebGL 2. Decide now, before first paint, so the page
+      // never flashes its plain layout on the way into the lab.
+      try {
+        if (window.WebGL2RenderingContext && document.createElement('canvas').getContext('webgl2')) cl.add('world');
+      } catch {}
+    })();
+  </script>
+  <script src="/test6/js/site.js?v=1" defer></script>
+  <script type="module" src="/test6/js/home.js?v=1"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="/test6/" data-section-link="top">Rishabh Thakur</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/test6/#work" data-section-link="work">Work</a>
+      <a href="/test6/#projects" data-section-link="projects">Projects</a>
+      <a href="/test6/#notes" data-section-link="notes">Notes</a>
+      <a href="/test6/#coursework" data-section-link="coursework">Coursework</a>
+      <a href="/test6/#contact" data-section-link="contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- The 3D lab. Decorative: every word of the page is in the HTML below. -->
+  <canvas class="stage" aria-hidden="true"></canvas>
+  <!-- Without the lab: a still of its first scene behind the plain page. -->
+  <picture class="backdrop" aria-hidden="true">
+    <source media="(max-width: 760px)" srcset="/test6/assets/poster/lab-portrait.webp?v=1" width="780" height="1688">
+    <img src="/test6/assets/poster/lab.webp?v=1" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+  </picture>
+  <div class="loader" aria-hidden="true">
+    <span class="loader-text">Assembling the lab</span>
+    <span class="loader-bar"><i></i></span>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <section class="station-wrap" aria-labelledby="intro-title">
+      <div class="panel panel-hero" id="top" data-station data-source="sim"
+           data-caption="Two Franka Pandas passing a bar back and forth. The receiver closes before the giver lets go.">
+        <p class="kicker">EECS · UC Berkeley</p>
+        <h1 class="intro-name" id="intro-title">Rishabh Thakur</h1>
+        <p class="intro-line">I build software, machine learning systems, AI tools, and robots.</p>
+        <p class="intro-meta">Regents’ and Chancellor’s Scholar</p>
+        <a class="scroll-hint" href="#work" data-section-link="work">Scroll to walk through the lab</a>
+      </div>
+    </section>
+
+    <section class="station-wrap" data-nav="work" aria-labelledby="work-title">
+      <div class="panel" id="work" data-station data-source="sim"
+           data-caption="Three arms passing two blocks around a ring of spots.">
+        <h2 class="tag" id="work-title"><span class="tag-n" aria-hidden="true">02</span>Work</h2>
+        <div class="work">
+          <div class="work-group">
+            <h3 class="work-when">Present</h3>
+            <ul class="work-list">
+              <li>Working on how robots learn together at <a href="https://iconlab.negarmehr.com/" target="_blank" rel="noopener noreferrer">ICON Lab</a>.</li>
+              <li>Robot facial cues with the <a href="https://ember-center.eecs.berkeley.edu/" target="_blank" rel="noopener noreferrer">Berkeley Speech Group and EMBER Center</a>.</li>
+              <li>Studying for the Putnam.</li>
+              <li>Playing around with recursive self-improvement, especially in physical AI.</li>
+            </ul>
+          </div>
+          <div class="work-group">
+            <h3 class="work-when">Past</h3>
+            <ul class="work-list">
+              <li>Worked on autonomous drones for traffic management at <a href="https://www.grasp.upenn.edu/" target="_blank" rel="noopener noreferrer">UPenn’s GRASP Lab</a>.</li>
+              <li>Researched autonomous vehicle perception and safety at <a href="https://aiea-lab.github.io/" target="_blank" rel="noopener noreferrer">UC Santa Cruz</a>.</li>
+              <li>Led software for Innov8rz (#14 globally all-time in FTC, 2nd at <a href="https://www.firstchesapeake.org/mti" target="_blank" rel="noopener noreferrer" title="Maryland Tech Invitational">2024 MTI</a>).</li>
+              <li>BMT and SMT placements, 1st at Berkeley’s Integration Bee, 2× AIME qualifier.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="station-wrap" data-nav="projects" aria-labelledby="projects-title">
+      <article class="panel panel-project" id="projects" data-station data-source="after"
+               data-caption="One AFTER pilot episode: the base’s ground track over the recorded terrain, ending in a fall. Body drawn as a box.">
+        <h2 class="tag" id="projects-title"><span class="tag-n" aria-hidden="true">03</span>Projects</h2>
+        <p class="project-meta">CPU MuJoCo pilot · Simulated Unitree Go2</p>
+        <h3 class="project-name"><a href="/test6/projects/after/">AFTER</a></h3>
+        <p class="project-full">Adaptive Failure Training for Evolving Robots</p>
+        <p class="project-desc">Learning from failures that haven’t happened yet.</p>
+        <p class="project-links"><a href="/test6/projects/after/">Writeup</a><a href="/test6/projects/after/lab/">Replay lab</a></p>
+      </article>
+      <article class="panel panel-project" id="armskill" data-station data-source="sim"
+               data-caption="A Panda picking and placing between two marks. Illustrative; not the ArmSkillComp workcell.">
+        <p class="tag"><span class="tag-n" aria-hidden="true">04</span>Projects</p>
+        <p class="project-meta">Research · ICON Lab · Berkeley AI Research</p>
+        <h3 class="project-name"><a href="/test6/projects/arm-skill-comp/">ArmSkillComp</a></h3>
+        <p class="project-desc">Closed-loop skill selection for a simulated robot arm. It completed 1,021 of 1,024 seeded tasks in a MuJoCo workcell.</p>
+        <p class="project-links"><a href="/test6/projects/arm-skill-comp/">Writeup</a></p>
+      </article>
+      <article class="panel panel-project" id="cupid" data-station data-source="cad"
+               data-caption="Cupid’s CAD, turning on a plinth.">
+        <p class="tag"><span class="tag-n" aria-hidden="true">05</span>Projects</p>
+        <p class="project-meta">FTC Decode Season · 2025–2026</p>
+        <h3 class="project-name"><a href="/test6/projects/cupid/">Cupid</a></h3>
+        <p class="project-desc">A competition robot built to sort and shoot on the move.</p>
+        <p class="project-links"><a href="/test6/projects/cupid/">Writeup and 3D model</a></p>
+      </article>
+      <article class="panel panel-project" id="purple" data-station data-source="cad"
+               data-caption="Purple Emperor’s CAD, turning on a plinth.">
+        <p class="tag"><span class="tag-n" aria-hidden="true">06</span>Projects</p>
+        <p class="project-meta">FTC Into the Deep Season · 2024–2025</p>
+        <h3 class="project-name"><a href="/test6/projects/purple-emperor/">Purple Emperor</a></h3>
+        <p class="project-links"><a href="/test6/projects/purple-emperor/">3D model</a><a href="/test6/projects/">All projects</a></p>
+      </article>
+    </section>
+
+    <section class="station-wrap" aria-labelledby="honors-title">
+      <div class="panel" id="honors" data-station data-source="sim"
+           data-caption="Stacking blocks. One slips; the arm finds where it landed and tries again.">
+        <h2 class="tag" id="honors-title"><span class="tag-n" aria-hidden="true">07</span>Awards &amp; Honors</h2>
+        <ul class="honors" role="list">
+          <li><span class="honor-figure">1st</span><span class="honor-text">UC Berkeley Integration Bee <span class="honor-detail">2026</span></span></li>
+          <li><span class="honor-figure">#14</span><span class="honor-text">FTC Hall of Fame <span class="honor-detail">All-time among 30,000+ teams</span></span></li>
+          <li><span class="honor-figure">2×</span><span class="honor-text">AIME qualifier</span></li>
+          <li><span class="honor-figure">6×</span><span class="honor-text">NorCal FTC Regionals qualifier <span class="honor-detail">2024 regional champion</span></span></li>
+        </ul>
+        <ul class="honors-more" role="list">
+          <li>Regents’ and Chancellor’s Scholar</li>
+          <li>Jacobs Scholar</li>
+          <li>4th, Berkeley Math Tournament Power Round (2025)</li>
+          <li>Stanford Math Tournament Distinguished Honor Roll (7×)</li>
+          <li>Former FTC world record (2024)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="station-wrap" data-nav="notes" aria-labelledby="notes-title">
+      <div class="panel" id="notes" data-station data-source="decor"
+           data-caption="An arm dissolving into noise and settling back, the way a diffusion model draws a sample.">
+        <h2 class="tag" id="notes-title"><span class="tag-n" aria-hidden="true">08</span>Notes</h2>
+        <ul class="rows" role="list">
+          <li>
+            <a class="row" href="/test6/notes/residual-denoising/">
+              <span class="row-name">Residual Denoising vs. Action-Space Residuals in Diffusion Policies</span>
+              <time class="row-date" datetime="2026-10-16">Oct 2026</time>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="/test6/notes/gradient-clipping/">
+              <span class="row-name">Bias and Convergence in Gradient-Clipped SGD</span>
+              <time class="row-date" datetime="2026-09-25">Sep 2026</time>
+            </a>
+          </li>
+        </ul>
+        <p class="more"><a href="/test6/notes/">All notes</a></p>
+      </div>
+    </section>
+
+    <section class="station-wrap" data-nav="coursework" aria-labelledby="coursework-title">
+      <div class="panel" id="coursework" data-station data-source="sim"
+           data-caption="The stacking cell from above.">
+        <h2 class="tag" id="coursework-title"><span class="tag-n" aria-hidden="true">09</span>Coursework</h2>
+        <ul class="courses" role="list">
+          <li><span class="course-code">CS 189</span><span class="course-name">Introduction to Machine Learning</span></li>
+          <li><span class="course-code">EECS 127</span><span class="course-name">Optimization Models in Engineering</span></li>
+          <li><span class="course-code">CS 61B</span><span class="course-name">Data Structures</span></li>
+          <li><span class="course-code">CS 61A</span><span class="course-name">Structure and Interpretation of Computer Programs</span></li>
+          <li><span class="course-code">CS 70</span><span class="course-name">Discrete Mathematics and Probability Theory</span></li>
+          <li><span class="course-code">EE 66</span><span class="course-name">Signals, Dynamics, and Information</span></li>
+        </ul>
+        <p class="more"><a href="/test6/coursework/">All coursework</a></p>
+      </div>
+    </section>
+
+    <section class="station-wrap" data-nav="contact" aria-labelledby="contact-title">
+      <div class="panel panel-contact" id="contact" data-station data-source="lab"
+           data-caption="The whole lab: eight arms, a recorded episode and two robots’ CAD.">
+        <h2 class="tag" id="contact-title"><span class="tag-n" aria-hidden="true">10</span>Contact</h2>
+        <div class="email-row">
+          <a class="email" href="mailto:rishabh.thakur@berkeley.edu">rishabh.thakur@berkeley.edu</a>
+          <button class="copy" type="button" data-copy="rishabh.thakur@berkeley.edu">Copy</button>
+          <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
+        </div>
+        <ul class="elsewhere" role="list">
+          <li><a href="https://github.com/rishabht22" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/rishabhthakur0" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+        <footer class="site-footer">
+          <p>© 2026 Rishabh Thakur</p>
+          <p data-clock aria-label="Local time in Berkeley"></p>
+          <p class="credit">Robot model: Franka Emika Panda from <a href="https://github.com/google-deepmind/mujoco_menagerie" target="_blank" rel="noopener noreferrer">MuJoCo Menagerie</a> (Apache-2.0). The arms’ motions are simulated in MuJoCo and replayed here as x-rays; they illustrate the work and are not research results. The AFTER stop replays one recorded pilot episode, and the Cupid and Purple Emperor models are the teams’ CAD, reduced to edges and dots.</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="track" aria-hidden="true"></div>
+
+  <div class="hud" aria-hidden="true">
+    <p class="hud-caption">
+      <span class="hud-text" data-hud-caption>Two Franka Pandas passing a bar back and forth. The receiver closes before the giver lets go.</span>
+      <span class="hud-source" data-source-label>Simulated in MuJoCo · illustrative</span>
+    </p>
+    <p class="hud-progress">
+      <span class="hud-count" data-count>01 / 10</span>
+      <span class="hud-bar"><i data-progress></i></span>
+      <span class="hud-coords" data-coords></span>
+    </p>
+  </div>
+</body>
+</html>

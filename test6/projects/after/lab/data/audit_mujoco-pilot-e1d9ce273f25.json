@@ -1,0 +1,89 @@
+{
+  "counts": {
+    "bank_checkpoints": 3,
+    "branches": 324,
+    "generations": 108,
+    "lineages": 3,
+    "replay_scenarios": 10,
+    "replays": 30,
+    "strategy_acceptances": 0,
+    "strategy_comparisons": 18,
+    "strategy_ties": 17,
+    "student_results": 27
+  },
+  "source_sha256": {
+    "research/freezes/mujoco-pilot-e1d9ce273f25.json": "584a4e080b44949aa4d16ff289df11643be1c7d23d66c001460e6b07f8d2b23e",
+    "results/aggregate/mujoco-pilot-e1d9ce273f25/generations.csv": "f01c5f3d5282d70d5b97e18603a31bc65aa395c28b26d7ac47e1fa226e59af6d",
+    "results/aggregate/mujoco-pilot-e1d9ce273f25/meta_eval.csv": "471f93f4e4454f80313e0f0c813d62949c3e5f684a17a99c3972e08a31949634",
+    "results/aggregate/mujoco-pilot-e1d9ce273f25/summary.json": "15ffbafc23e2934fdd31ab0a82dc7239e0e24d3c2f077e5e694e92dd3f6b0502",
+    "results/aggregate/mujoco-pilot-e1d9ce273f25/test_results.csv": "fdb8c1fa8e1317cd6a1ee5b1a4f55d0afb0930f420f9ab3140ba77e9c08fe779"
+  },
+  "student": {
+    "W0": {
+      "label": "AFTER vs Starting policy",
+      "lineages": {
+        "0": 0.05051449894,
+        "1": 0.029902198408,
+        "2": 0.037745162591
+      },
+      "mean": 0.0393872866463,
+      "p_sign_flip": 0.25
+    },
+    "dr_lineage_matched": {
+      "label": "AFTER vs DR \u00b7 lineage budget",
+      "lineages": {
+        "0": 0.009908838162,
+        "1": -0.03128401654,
+        "2": 0.040741848571
+      },
+      "mean": 0.006455556731,
+      "p_sign_flip": 0.75
+    },
+    "dr_total_matched": {
+      "label": "AFTER vs DR \u00b7 total training budget",
+      "lineages": {
+        "0": 0.000552658289,
+        "1": -0.071927327964,
+        "2": 0.001661048211
+      },
+      "mean": -0.0232378738213,
+      "p_sign_flip": 1.0
+    }
+  },
+  "study": "mujoco-pilot-e1d9ce273f25",
+  "teacher": {
+    "after_final_vs_T0": {
+      "ci_high": 0.0231540139662,
+      "ci_low": -0.00527919646663,
+      "label": "Final AFTER vs initial teacher",
+      "lineages": {
+        "0": 0.0231540139662,
+        "1": -0.00527919646663,
+        "2": 0.0064730240239
+      },
+      "mean": 0.0081159471745
+    },
+    "after_final_vs_adaptive_final": {
+      "ci_high": 0.0445145621805,
+      "ci_low": -0.0234516174889,
+      "label": "Final AFTER vs predictor-only",
+      "lineages": {
+        "0": -0.00468274431753,
+        "1": -0.0234516174889,
+        "2": 0.0445145621805
+      },
+      "mean": 0.00546006679136
+    },
+    "after_mid_vs_T0": {
+      "ci_high": 0.0050162530707,
+      "ci_low": -0.0164284028517,
+      "label": "Midpoint AFTER vs initial teacher",
+      "lineages": {
+        "0": -0.0164284028517,
+        "1": 0.0050162530707,
+        "2": -0.00396630966626
+      },
+      "mean": -0.00512615314909
+    }
+  }
+}

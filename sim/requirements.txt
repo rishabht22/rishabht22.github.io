@@ -1,4 +1,4 @@
-# Python 3.12+. Versions used to record the /test5/ clips and robot model.
+# Python 3.12+. Versions used to record the /test5/ and /test6/ clips and robot models.
 mujoco==4.1.0
 numpy==2.5.5
 scipy==1.18.1
