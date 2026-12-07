@@ -1,0 +1,40 @@
+[
+  {
+    "body": [
+      "Every GPU on the shared server was busy when the project started, so the whole first phase ran on CPU: a MuJoCo version of the Go2, the experiment machinery, and a launcher that refuses to touch a GPU unless three consecutive checks show it completely idle.",
+      "The launcher masks the GPU by its UUID and pins the renderer as well, because hiding a GPU from CUDA does not stop a Vulkan renderer from using it."
+    ],
+    "date": "2026-11-30",
+    "source": "research/PROGRESS.md, research/DECISIONS.md D-001..D-006",
+    "title": "Starting on a crowded server"
+  },
+  {
+    "body": [
+      "The first training run learned to stand perfectly still and never walked. Standing scores reasonably on a velocity-tracking reward, so 'still' looked like progress for a while.",
+      "A step-response test with the robot suspended in the air found the cause: the official model adds a passive damping of 2 N\u00b7m\u00b7s/rad to every joint on top of the controller's own damping. A 0.5 rad leg swing took 0.22 s, about as long as a whole trot swing phase. Without it, the same swing took 0.065 s.",
+      "Isaac Lab's Go2 uses only the controller damping, so the CPU model now does too. The failed run is kept in the logs."
+    ],
+    "date": "2026-11-30",
+    "source": "research/DECISIONS.md D-013",
+    "title": "The robot that would only stand"
+  },
+  {
+    "body": [
+      "PPO's adaptive learning rate shrinks whenever one update changes the policy too much. With 128 simulated robots per update on CPU (GPU setups use thousands), the gradient estimates are noisy and the learning rate stayed near a tenth of its starting value.",
+      "Doubling the batch to 256 robots made each update steadier at the same cost per sample. The change was made before any teacher or comparison data existed, so it is a protocol amendment rather than a mid-experiment tweak."
+    ],
+    "date": "2026-11-30",
+    "source": "research/DECISIONS.md D-010, D-014",
+    "title": "Small batches, cautious steps"
+  },
+  {
+    "body": [
+      "AFTER's third loop proposes small changes to the teacher's selection rule and keeps one only if it wins head-to-head on the same robots and the same options. Across all three pilot lineages it never kept a change: 17 of the 18 head-to-head comparisons were ties, because the old and new rule picked exactly the same training experience.",
+      "Replaying the saved teacher states explained why. With only a few dozen measurements, the teacher's predictor is a simple linear model. A linear model cannot say 'this failure helps with ice but hurts with weak motors' \u2014 it can only say 'this failure is generally good or bad'. Under that model, the dials the third loop was allowed to turn mostly cannot change which option ranks first: 100 random dial changes altered the top choice only about 4% of the time.",
+      "So this pilot did not test whether self-improving the teacher helps. It found that, with this little data, there was nothing for the third loop to improve. That is a negative result about the design, recorded as such."
+    ],
+    "date": "2026-12-01",
+    "source": "research/EXPERIMENT_LOG.md O-2; results/aggregate (strategy_sensitivity)",
+    "title": "The teacher that never changed its mind"
+  }
+]

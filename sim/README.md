@@ -1,4 +1,4 @@
-# sim/: the robot labs behind /test5/ and /test6/
+# sim/: the robot labs behind /test5/, /test6/ and /test7/
 
 Everything here builds files that the site serves from `test6/assets/` and
 `test6/vendor/` (and, for the older version, `test5/`). Nothing in this folder
@@ -27,6 +27,11 @@ scripts). `.venv/`, `.cache/` and `out/` are local and git-ignored.
 ```bash
 cd sim && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && git clone --depth 1 --filter=blob:none --sparse https://github.com/google-deepmind/mujoco_menagerie.git .cache/menagerie && git -C .cache/menagerie sparse-checkout set franka_emika_panda && npm install --prefix .cache/node @gltf-transform/cli@4.5.1 esbuild@0.28.2 three@0.181.2 && cd ..
 ```
+
+`/test7/` (the cinematic deck) serves copies of test6's `assets/xray/` and
+`assets/sim/` files plus test5's `assets/robot/panda.glb`; to refresh them,
+rebuild as below and copy the outputs into `test7/assets/`, then run
+`node sim/web/build-three.mjs test7`. It has no poster.
 
 ## Rebuild test6
 

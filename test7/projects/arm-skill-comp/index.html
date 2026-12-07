@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Rishabh Thakur">
+  <meta name="description" content="ArmSkillComp is a goal-conditioned skill composition project at UC Berkeley’s ICON Lab. It learns to sequence scripted manipulation skills in MuJoCo.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>ArmSkillComp — Rishabh Thakur</title>
+  <link rel="canonical" href="https://rishabht.com/test7/projects/arm-skill-comp/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/test7/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/test7/css/site.css?v=1">
+  <link rel="stylesheet" href="/test7/css/page.css?v=1">
+  <link rel="stylesheet" href="../research.css?v=1">
+  <link rel="stylesheet" href="project.css?v=31">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/test7/js/site.js?v=1" defer></script>
+</head>
+<body class="subpage">
+  <a class="skip-link" href="#project-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/test7/">Rishabh Thakur</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/test7/#work">Work</a>
+      <a href="/test7/#projects" aria-current="page">Projects</a>
+      <a href="/test7/#notes">Notes</a>
+      <a href="/test7/#coursework">Coursework</a>
+      <a href="/test7/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page project-detail research-page" id="project-content" aria-labelledby="project-heading">
+    <a class="project-back" href="../"><span class="arrow-left" aria-hidden="true">←</span> Projects</a>
+    <header class="project-header">
+      <p class="project-meta">Research · UC Berkeley · ICON Lab · Berkeley AI Research</p>
+      <h1 class="page-heading" id="project-heading" style="view-transition-name: title-arm">ArmSkillComp</h1>
+      <p class="project-lead">Closed-loop skill selection for a simulated robot arm</p>
+      <a href="https://github.com/rishabht22/arm-skill-blender">Code on GitHub</a>
+    </header>
+
+    <nav class="research-nav" aria-label="On this page">
+      <a href="#abstract">Abstract</a>
+      <a href="#demos">Demos</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+    </nav>
+
+    <section class="research-section research-reading" id="abstract" aria-labelledby="abstract-heading">
+      <h2 id="abstract-heading">Abstract</h2>
+      <p>I trained a goal-conditioned policy to select one manipulation skill at a time in a MuJoCo workcell. A symbolic planner supplies shortest-path labels during training. At runtime, the policy re-scores its options after each move using the arm’s measured state. It completed 1,021 of 1,024 seeded tasks.</p>
+    </section>
+
+    <section class="research-section" id="demos" aria-labelledby="demos-heading">
+      <div class="research-reading">
+        <h2 id="demos-heading">Demos</h2>
+        <p>The workcell has a Panda arm, an optical reader, and an interlocked rotary fixture. Goals can specify inspections, index counts, final carrier locations, and the order of operations across carriers.</p>
+      </div>
+      <figure class="research-media">
+        <video controls playsinline preload="none" width="1920" height="1080" poster="showcase-side-by-side.webp"
+          aria-label="Side-by-side MuJoCo rollouts from two starting states" aria-describedby="rollout-caption">
+          <source src="showcase-side-by-side.mp4" type="video/mp4">
+          <a href="showcase-side-by-side.mp4">Download the side-by-side MuJoCo demo</a>
+        </video>
+        <figcaption id="rollout-caption"><strong>Same goal, different starting states.</strong> The policy selects seven skills from the feed station and six when the carrier is already loaded. Both runs index carrier B once and return it to feed.</figcaption>
+      </figure>
+
+      <figure class="research-media">
+        <video controls playsinline preload="none" width="1920" height="1080" poster="aster-inspect-and-index.webp"
+          aria-label="Eleven-skill MuJoCo rollout with a cross-carrier ordering constraint" aria-describedby="aster-caption">
+          <source src="aster-inspect-and-index.mp4" type="video/mp4">
+          <a href="aster-inspect-and-index.mp4">Download the inspect-and-index demo</a>
+        </video>
+        <figcaption id="aster-caption"><strong>Inspect A before indexing B.</strong> In this 11-skill rollout, the arm reads and sorts carrier A by grade, indexes B by 90°, and returns B to feed with the enclosure open and unlocked.</figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section" id="method" aria-labelledby="selector-heading">
+      <div class="research-reading">
+        <h2 id="selector-heading">Method</h2>
+        <h3>Closed-loop skill selection</h3>
+        <p>Each skill–carrier pair has 34 features covering measured and desired state, the candidate skill, ordering constraints, and fixture occupancy.</p>
+      </div>
+
+      <figure class="research-figure">
+        <ol class="arm-flow" aria-label="Closed-loop execution">
+          <li><strong>Observe the cell</strong><span>Current state and target outcome</span></li>
+          <li><strong>Score candidates</strong><span>12 skills × 4 carriers</span></li>
+          <li><strong>Run one skill</strong><span>Scripted MuJoCo controller</span></li>
+          <li><strong>Check the outcome</strong><span>Measure the state after motion</span></li>
+        </ol>
+        <figcaption class="arm-feedback"><span aria-hidden="true">↺</span> Re-score from the measured state after each successful skill until the goal is met.</figcaption>
+      </figure>
+
+      <div class="research-reading">
+        <p>A shared PyTorch MLP scores all 48 candidates with three 64-unit SiLU layers and 10,625 parameters. It executes the highest-scoring pair given measured state <var>s<sub>t</sub></var>, goal <var>g</var>, and features <var>ϕ</var>.</p>
+        <div class="arm-equation">
+          <math display="block" aria-label="Action at time t equals the arg max over all candidates of the scorer applied to state, goal, and candidate features.">
+            <msub><mi>a</mi><mi>t</mi></msub><mo>=</mo>
+            <munder><mi mathvariant="normal">arg max</mi><mrow><mi>a</mi><mo>∈</mo><mi>𝒜</mi></mrow></munder>
+            <mspace width="0.2em"></mspace><msub><mi>f</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>ϕ</mi><mo stretchy="false">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>,</mo><mi>g</mi><mo>,</mo><mi>a</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo>
+          </math>
+        </div>
+        <p>All candidates compete at inference time without a planner-provided action mask. The simulator checks preconditions and stops the rollout on a failed skill.</p>
+      </div>
+
+      <figure class="research-figure arm-scores">
+        <fieldset>
+          <legend>First-decision scores</legend>
+          <input class="visually-hidden" type="radio" name="arm-start" id="start-feed" aria-controls="feed-scores" checked>
+          <label for="start-feed">At feed station</label>
+          <input class="visually-hidden" type="radio" name="arm-start" id="start-loaded" aria-controls="loaded-scores">
+          <label for="start-loaded">Already loaded</label>
+
+          <ul class="arm-score-panel" id="feed-scores" aria-label="Top three scores from the feed station">
+            <li class="is-selected"><span>Load B</span><span class="arm-score-track" aria-hidden="true"><span class="arm-score-positive" style="--extent:26.64%"></span></span><strong>+7.46</strong></li>
+            <li><span>Load B into reader</span><span class="arm-score-track" aria-hidden="true"><span class="arm-score-negative" style="--extent:15.89%"></span></span><span>−4.45</span></li>
+            <li><span>Reseat B</span><span class="arm-score-track" aria-hidden="true"><span class="arm-score-negative" style="--extent:40.82%"></span></span><span>−11.43</span></li>
+          </ul>
+          <ul class="arm-score-panel" id="loaded-scores" aria-label="Top three scores with the carrier loaded">
+            <li class="is-selected"><span>Close enclosure</span><span class="arm-score-track" aria-hidden="true"><span class="arm-score-positive" style="--extent:36.75%"></span></span><strong>+10.29</strong></li>
+            <li><span>Unload B</span><span class="arm-score-track" aria-hidden="true"><span class="arm-score-negative" style="--extent:14.57%"></span></span><span>−4.08</span></li>
+            <li><span>Reseat B</span><span class="arm-score-track" aria-hidden="true"><span class="arm-score-negative" style="--extent:44.82%"></span></span><span>−12.55</span></li>
+          </ul>
+        </fieldset>
+        <figcaption>The top three of 48 raw scores from each rollout in the opening video. The center line marks zero.</figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section research-reading" aria-labelledby="training-heading">
+      <h2 id="training-heading">Training from a symbolic planner</h2>
+      <p>I used breadth-first search over discrete skill effects to label every action that starts a shortest path to the goal. The planner only permits an index operation when the enclosure is latched and any required inspection has happened.</p>
+      <p>Let <var>d<sub>g</sub>(s)</var> be the fewest skills needed to reach goal <var>g</var> from state <var>s</var>, and <var>T<sub>g</sub>(s, a)</var> the predicted state after a valid skill <var>a</var>. A skill is optimal if it reduces the remaining path by exactly one step.</p>
+      <div class="arm-equation">
+        <math display="block" aria-label="The shortest distance from the predicted next state to the goal equals the current distance minus one.">
+          <msub><mi>d</mi><mi>g</mi></msub><mo>(</mo><msub><mi>T</mi><mi>g</mi></msub><mo>(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo>)</mo><mo>)</mo>
+          <mo>=</mo><msub><mi>d</mi><mi>g</mi></msub><mo>(</mo><mi>s</mi><mo>)</mo><mo>−</mo><mn>1</mn>
+        </math>
+      </div>
+      <p>Several skills can satisfy that condition at the same state. The ranking term puts probability mass on the full set of optimal actions <var>𝒜<sup>*</sup></var>. With <var>z<sub>a</sub></var> as the network’s raw score for candidate <var>a</var>, the loss is the negative log of their combined softmax probability.</p>
+      <div class="arm-equation">
+        <math display="block" aria-label="Ranking loss equals log sum exp over all candidates minus log sum exp over the optimal candidates.">
+          <msub><mi>ℒ</mi><mtext>rank</mtext></msub><mo>=</mo>
+          <mi>log</mi><munder><mo>∑</mo><mrow><mi>a</mi><mo>∈</mo><mi>𝒜</mi></mrow></munder><msup><mi>e</mi><msub><mi>z</mi><mi>a</mi></msub></msup>
+          <mo>−</mo>
+          <mi>log</mi><munder><mo>∑</mo><mrow><mi>a</mi><mo>∈</mo><msup><mi>𝒜</mi><mo>∗</mo></msup></mrow></munder><msup><mi>e</mi><msub><mi>z</mi><mi>a</mi></msub></msup>
+        </math>
+      </div>
+      <p>The training objective averages this term across the batch and adds a binary term weighted by 0.2. It averages <span class="arm-math-inline">softplus(−<var>z<sub>a</sub></var>)</span> over optimal choices and <span class="arm-math-inline">softplus(<var>z<sub>a</sub></var>)</span> over the other choices, then adds the two means.</p>
+    </section>
+
+    <section class="research-section" id="results" aria-labelledby="benchmark-heading">
+      <div class="research-reading">
+        <h2 id="benchmark-heading">Results</h2>
+        <p>All three methods used the same 1,024 seeded MuJoCo resets. The planner replans after each skill. The fixed plan assumes all carriers start at feed, so it fails every already-loaded start.</p>
+      </div>
+
+      <figure class="research-figure">
+        <table class="arm-benchmark">
+          <caption class="visually-hidden">Completed tasks by benchmark suite out of 256 cases per suite</caption>
+          <thead>
+            <tr><th scope="col">Test suite</th><th scope="col">Learned</th><th scope="col">Planner</th><th scope="col">Fixed plan</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Novel goal combinations</th><td><span style="--completion:99.61%">255</span></td><td><span style="--completion:99.61%">255</span></td><td><span style="--completion:48.44%">124</span></td></tr>
+            <tr><th scope="row">Three goal carriers</th><td><span style="--completion:99.22%">254</span></td><td><span style="--completion:98.83%">253</span></td><td><span style="--completion:44.92%">115</span></td></tr>
+            <tr><th scope="row">Ordering constraints</th><td><span style="--completion:100%">256</span></td><td><span style="--completion:100%">256</span></td><td><span style="--completion:100%">256</span></td></tr>
+            <tr><th scope="row">Partial starts</th><td><span style="--completion:100%">256</span></td><td><span style="--completion:100%">256</span></td><td><span style="--completion:0%">0</span></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Overall success</th><td><strong>99.7%</strong><span>1,021 / 1,024</span></td><td><strong>99.6%</strong><span>1,020 / 1,024</span></td><td><strong>48.3%</strong><span>495 / 1,024</span></td></tr>
+          </tfoot>
+        </table>
+        <figcaption>Each bar shows completed tasks out of 256 matched starts for its suite.</figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section research-reading" aria-labelledby="failure-heading">
+      <h2 id="failure-heading">Carrier seating failures</h2>
+      <p>The transfer controller uses the measured grasp transform to align the carrier with the slot. A successful seat requires position error below 3.8 mm, rotation error below 0.14 rad (about 8°), and contact with the slot floor. The controller can make one guarded recentering pass before releasing the carrier.</p>
+      <p>The policy made zero invalid skill requests. All three failures were feed-slot seating failures. In one replay, a valid reseat action hit the slot wall at about 9.2° of rotation error.</p>
+    </section>
+  </main>
+  <footer class="site-footer page-footer">
+    <p>© 2026 Rishabh Thakur</p>
+    <nav class="footer-links" aria-label="Elsewhere">
+      <a href="https://github.com/rishabht22" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/rishabhthakur0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:rishabh.thakur@berkeley.edu">Email</a>
+    </nav>
+    <p data-clock aria-label="Local time in Berkeley"></p>
+  </footer>
+</body>
+</html>

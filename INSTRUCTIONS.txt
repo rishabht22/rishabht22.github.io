@@ -20,6 +20,9 @@ this site the way Rishabh wants it. Read all of it before changing anything.
 - A 3D-world version of that lab is served at /test6/ (noindex): black, x-ray
   robots made of hairlines and dots, and the page's text hanging in the world.
   See section 10.
+- A cinematic-deck version is served at /test7/ (noindex): one full-window
+  WebGL canvas, nine robot scenes, 24 beats, stepped with arrows/clicks and
+  joined by shader transitions. See section 11.
 - Plain HTML + CSS + vanilla JS. No framework, no build step, no bundler.
   Edit a file, refresh, done.
 
@@ -334,3 +337,70 @@ Testing test6 (in addition to section 8):
   far panel, links clickable where drawn, resize keeps the stop, reduced
   motion (no idle frames, cuts), no WebGL2 and a failed asset (plain layout
   with poster), no console errors.
+
+
+11. /test7/: THE CINEMATIC DECK
+-------------------------------
+The homepage is a presentation, not a page you scroll. One full-window
+canvas; each section is a scene, each scene has a few beats (camera moves
+and text changes), and arrow keys, space, clicks, swipes or one wheel
+gesture step one beat. Scenes are joined by full-screen shader transitions.
+The format was inspired by an interactive "cinematic slides" demo; nothing
+was copied from it.
+
+The scenes (js/main.js, makeScenes; index.html, one .slide each):
+  top       x-ray handover pair (sim: handover)            -> scan
+  work      three solid Pandas around a round table (relay) -> burn
+  after     AFTER's recorded terrain and base path at dusk
+            (real recording, replayed at 0.6x; the body is a box; the sky
+            is decoration)                                 -> tiles
+  armskill  one Panda (sim: solo), then 1,023 copies of it in a grid,
+            1,021 marked done and 3 marked failed: an illustration of a
+            batch of runs, NOT real ArmSkillComp results   -> iris
+  cupid     Cupid's CAD as an x-ray drawing on blueprint paper -> push
+  purple    Purple Emperor's CAD, same treatment            -> dip
+  honors    30,000 dots in a spiral, #14 lit gold: an illustration of scale,
+            not real rankings data                          -> static
+  notes     one x-ray arm dissolving into noise (decorative) -> burn
+  contact   the handover pair again, from further back
+Every slide's data-caption and data-source say which of these it is. Keep it
+that way; the counters (1,024 / 1,021, 30,000+, #14) come from the verified
+facts in section 4 or are labelled as illustration.
+
+How it fits together (test7/js/):
+- main.js     Deck: scenes, beats, hash (#scene or #scene-N, aliases
+              #projects/#coursework/#main), HUD, contents (O) and help (?)
+              dialogs, autoplay (A), fullscreen (F), input, preloading, and
+              the plain fallback. Text with data-at / data-until shows only
+              on those beats.
+- engine.js   Renderer. Every scene draws into its own HalfFloat target; a
+              composite shader maps it to the screen (mode 0 raw for x-ray
+              scenes, 1 PBR Neutral, 2 ACES) and runs the transition between
+              two targets (KINDS: fade scan burn tiles iris push static dip).
+              Includes test6's DPR governor.
+- scenes/base.js   DeckScene: per-beat shots (orbit target/az/el/dist, lens
+              shift, portrait overrides), eased moves, idle drift, parallax.
+- scenes/*.js      One file per scene type (xraylab, relay, after, cells,
+              blueprint, honors, notes).
+- lib/        Shared from test5/test6: clip.js, xray.js (with ink() so x-ray
+              colours look the same in a linear target), robot.js (PandaKit),
+              cell.js, subjects.js.
+- vendor/three.js  Built by node sim/web/build-three.mjs test7.
+The head script adds html.deck when WebGL2 exists (and not ?plain). If WebGL2
+is missing, the first scene fails or the context is lost, main.js switches to
+html.plain: the same slides as an ordinary page of text. There is no poster.
+
+Adding a scene: add a <section class="slide" data-scene="x" data-beats="n"
+data-title data-caption data-source> to index.html and a matching entry in
+makeScenes (same order), with one shot per beat and an `out` transition.
+
+Testing test7 (in addition to section 8):
+- /test7/?debug exposes window.__deck (go(i, beat, {instant}), next, prev,
+  scenes, engine). Screenshot every beat at 1440x900 and 390x844 and a few
+  transitions part way through.
+- Check: arrows/space/click/tap-left/swipe/wheel (one beat per gesture),
+  Home/End, #hash loads, contents and help dialogs, in-page links, reduced
+  motion (fades, still poses, no idle frames), ?plain, no console errors,
+  frame times with --disable-gpu-vsync --disable-frame-rate-limit.
+- After changing anything in test7/assets/ once it is live, bump ?v= in
+  test7/js/assets.js.

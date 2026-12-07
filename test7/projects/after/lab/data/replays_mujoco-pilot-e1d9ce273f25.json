@@ -1,0 +1,305 @@
+{
+  "replays": [
+    {
+      "condition": "actuator_strength:2+friction:2|A",
+      "condition_name": "actuator_strength+friction@2,2",
+      "file": "replays/after-sc-494cd8812f4265.json",
+      "generation": "final",
+      "id": "after-sc-494cd8812f4265",
+      "method": "after",
+      "seed": 2,
+      "world": "ruins"
+    },
+    {
+      "condition": "actuator_strength:3|A",
+      "condition_name": "actuator_strength@3",
+      "file": "replays/after-sc-727a7ead6cd643.json",
+      "generation": "final",
+      "id": "after-sc-727a7ead6cd643",
+      "method": "after",
+      "seed": 2,
+      "world": "whiteout"
+    },
+    {
+      "condition": "disturbance:3|A",
+      "condition_name": "disturbance@3",
+      "file": "replays/after-sc-b1e4a756786719.json",
+      "generation": "final",
+      "id": "after-sc-b1e4a756786719",
+      "method": "after",
+      "seed": 2,
+      "world": "blackout"
+    },
+    {
+      "condition": "friction:2+obs_dropout:2|A",
+      "condition_name": "friction+obs_dropout@2,2",
+      "file": "replays/after-sc-8cbfb6f58a174e.json",
+      "generation": "final",
+      "id": "after-sc-8cbfb6f58a174e",
+      "method": "after",
+      "seed": 2,
+      "world": "last_mile"
+    },
+    {
+      "condition": "friction:3|A",
+      "condition_name": "friction@3",
+      "file": "replays/after-sc-4302412d4c38e3.json",
+      "generation": "final",
+      "id": "after-sc-4302412d4c38e3",
+      "method": "after",
+      "seed": 2,
+      "world": "ruins"
+    },
+    {
+      "condition": "nominal|A",
+      "condition_name": "nominal",
+      "file": "replays/after-sc-09b9c0df2954d6.json",
+      "generation": "final",
+      "id": "after-sc-09b9c0df2954d6",
+      "method": "after",
+      "seed": 2,
+      "world": "whiteout"
+    },
+    {
+      "condition": "obs_delay:2+payload:2|A",
+      "condition_name": "obs_delay+payload@2,2",
+      "file": "replays/after-sc-213a571990cfe9.json",
+      "generation": "final",
+      "id": "after-sc-213a571990cfe9",
+      "method": "after",
+      "seed": 2,
+      "world": "blackout"
+    },
+    {
+      "condition": "obs_delay:3|A",
+      "condition_name": "obs_delay@3",
+      "file": "replays/after-sc-887d6de7060eef.json",
+      "generation": "final",
+      "id": "after-sc-887d6de7060eef",
+      "method": "after",
+      "seed": 2,
+      "world": "last_mile"
+    },
+    {
+      "condition": "obs_dropout:3|A",
+      "condition_name": "obs_dropout@3",
+      "file": "replays/after-sc-a5d7a6a500db3c.json",
+      "generation": "final",
+      "id": "after-sc-a5d7a6a500db3c",
+      "method": "after",
+      "seed": 2,
+      "world": "ruins"
+    },
+    {
+      "condition": "payload:3|A",
+      "condition_name": "payload@3",
+      "file": "replays/after-sc-c4894f11b80a03.json",
+      "generation": "final",
+      "id": "after-sc-c4894f11b80a03",
+      "method": "after",
+      "seed": 2,
+      "world": "whiteout"
+    },
+    {
+      "condition": "actuator_strength:2+friction:2|A",
+      "condition_name": "actuator_strength+friction@2,2",
+      "file": "replays/uniform-sc-494cd8812f4265.json",
+      "generation": "final",
+      "id": "uniform-sc-494cd8812f4265",
+      "method": "uniform",
+      "seed": 2,
+      "world": "ruins"
+    },
+    {
+      "condition": "actuator_strength:3|A",
+      "condition_name": "actuator_strength@3",
+      "file": "replays/uniform-sc-727a7ead6cd643.json",
+      "generation": "final",
+      "id": "uniform-sc-727a7ead6cd643",
+      "method": "uniform",
+      "seed": 2,
+      "world": "whiteout"
+    },
+    {
+      "condition": "disturbance:3|A",
+      "condition_name": "disturbance@3",
+      "file": "replays/uniform-sc-b1e4a756786719.json",
+      "generation": "final",
+      "id": "uniform-sc-b1e4a756786719",
+      "method": "uniform",
+      "seed": 2,
+      "world": "blackout"
+    },
+    {
+      "condition": "friction:2+obs_dropout:2|A",
+      "condition_name": "friction+obs_dropout@2,2",
+      "file": "replays/uniform-sc-8cbfb6f58a174e.json",
+      "generation": "final",
+      "id": "uniform-sc-8cbfb6f58a174e",
+      "method": "uniform",
+      "seed": 2,
+      "world": "last_mile"
+    },
+    {
+      "condition": "friction:3|A",
+      "condition_name": "friction@3",
+      "file": "replays/uniform-sc-4302412d4c38e3.json",
+      "generation": "final",
+      "id": "uniform-sc-4302412d4c38e3",
+      "method": "uniform",
+      "seed": 2,
+      "world": "ruins"
+    },
+    {
+      "condition": "nominal|A",
+      "condition_name": "nominal",
+      "file": "replays/uniform-sc-09b9c0df2954d6.json",
+      "generation": "final",
+      "id": "uniform-sc-09b9c0df2954d6",
+      "method": "uniform",
+      "seed": 2,
+      "world": "whiteout"
+    },
+    {
+      "condition": "obs_delay:2+payload:2|A",
+      "condition_name": "obs_delay+payload@2,2",
+      "file": "replays/uniform-sc-213a571990cfe9.json",
+      "generation": "final",
+      "id": "uniform-sc-213a571990cfe9",
+      "method": "uniform",
+      "seed": 2,
+      "world": "blackout"
+    },
+    {
+      "condition": "obs_delay:3|A",
+      "condition_name": "obs_delay@3",
+      "file": "replays/uniform-sc-887d6de7060eef.json",
+      "generation": "final",
+      "id": "uniform-sc-887d6de7060eef",
+      "method": "uniform",
+      "seed": 2,
+      "world": "last_mile"
+    },
+    {
+      "condition": "obs_dropout:3|A",
+      "condition_name": "obs_dropout@3",
+      "file": "replays/uniform-sc-a5d7a6a500db3c.json",
+      "generation": "final",
+      "id": "uniform-sc-a5d7a6a500db3c",
+      "method": "uniform",
+      "seed": 2,
+      "world": "ruins"
+    },
+    {
+      "condition": "payload:3|A",
+      "condition_name": "payload@3",
+      "file": "replays/uniform-sc-c4894f11b80a03.json",
+      "generation": "final",
+      "id": "uniform-sc-c4894f11b80a03",
+      "method": "uniform",
+      "seed": 2,
+      "world": "whiteout"
+    },
+    {
+      "condition": "actuator_strength:2+friction:2|A",
+      "condition_name": "actuator_strength+friction@2,2",
+      "file": "replays/W0-sc-494cd8812f4265.json",
+      "generation": "W0",
+      "id": "W0-sc-494cd8812f4265",
+      "method": "W0",
+      "seed": 2,
+      "world": "ruins"
+    },
+    {
+      "condition": "actuator_strength:3|A",
+      "condition_name": "actuator_strength@3",
+      "file": "replays/W0-sc-727a7ead6cd643.json",
+      "generation": "W0",
+      "id": "W0-sc-727a7ead6cd643",
+      "method": "W0",
+      "seed": 2,
+      "world": "whiteout"
+    },
+    {
+      "condition": "disturbance:3|A",
+      "condition_name": "disturbance@3",
+      "file": "replays/W0-sc-b1e4a756786719.json",
+      "generation": "W0",
+      "id": "W0-sc-b1e4a756786719",
+      "method": "W0",
+      "seed": 2,
+      "world": "blackout"
+    },
+    {
+      "condition": "friction:2+obs_dropout:2|A",
+      "condition_name": "friction+obs_dropout@2,2",
+      "file": "replays/W0-sc-8cbfb6f58a174e.json",
+      "generation": "W0",
+      "id": "W0-sc-8cbfb6f58a174e",
+      "method": "W0",
+      "seed": 2,
+      "world": "last_mile"
+    },
+    {
+      "condition": "friction:3|A",
+      "condition_name": "friction@3",
+      "file": "replays/W0-sc-4302412d4c38e3.json",
+      "generation": "W0",
+      "id": "W0-sc-4302412d4c38e3",
+      "method": "W0",
+      "seed": 2,
+      "world": "ruins"
+    },
+    {
+      "condition": "nominal|A",
+      "condition_name": "nominal",
+      "file": "replays/W0-sc-09b9c0df2954d6.json",
+      "generation": "W0",
+      "id": "W0-sc-09b9c0df2954d6",
+      "method": "W0",
+      "seed": 2,
+      "world": "whiteout"
+    },
+    {
+      "condition": "obs_delay:2+payload:2|A",
+      "condition_name": "obs_delay+payload@2,2",
+      "file": "replays/W0-sc-213a571990cfe9.json",
+      "generation": "W0",
+      "id": "W0-sc-213a571990cfe9",
+      "method": "W0",
+      "seed": 2,
+      "world": "blackout"
+    },
+    {
+      "condition": "obs_delay:3|A",
+      "condition_name": "obs_delay@3",
+      "file": "replays/W0-sc-887d6de7060eef.json",
+      "generation": "W0",
+      "id": "W0-sc-887d6de7060eef",
+      "method": "W0",
+      "seed": 2,
+      "world": "last_mile"
+    },
+    {
+      "condition": "obs_dropout:3|A",
+      "condition_name": "obs_dropout@3",
+      "file": "replays/W0-sc-a5d7a6a500db3c.json",
+      "generation": "W0",
+      "id": "W0-sc-a5d7a6a500db3c",
+      "method": "W0",
+      "seed": 2,
+      "world": "ruins"
+    },
+    {
+      "condition": "payload:3|A",
+      "condition_name": "payload@3",
+      "file": "replays/W0-sc-c4894f11b80a03.json",
+      "generation": "W0",
+      "id": "W0-sc-c4894f11b80a03",
+      "method": "W0",
+      "seed": 2,
+      "world": "whiteout"
+    }
+  ],
+  "study": "mujoco-pilot-e1d9ce273f25"
+}
