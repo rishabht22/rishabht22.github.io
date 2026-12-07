@@ -1,0 +1,187 @@
+/* /test8/: same palette as /test/, one page, Bricolage Grotesque throughout. */
+:root {
+  color-scheme: light;
+  --background: #FBF8F3;
+  --text: #3B3027;
+  --link: #785233;
+  --muted: #685A4D;
+  --surface: #F3EADB;
+  --line: #E4D7C3;
+  --label: 120px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-optical-sizing: auto;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--line); color: var(--text); }
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 30%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 120ms ease, color 120ms ease;
+}
+a:hover { color: var(--text); text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  padding: 8px 12px;
+  background: var(--text);
+  color: var(--background);
+}
+
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.wrap {
+  width: min(760px, 100% - 48px);
+  margin-inline: auto;
+}
+
+main.wrap { padding-block: 96px 24px; }
+
+/* Intro: name and words on the left, a small photo on the right. */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  gap: 40px;
+  align-items: start;
+  padding-bottom: 48px;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+
+.lede {
+  max-width: 34em;
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 20px;
+  font-size: 15px;
+}
+.contact a { color: var(--muted); }
+.contact a:hover { color: var(--text); }
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+/* Each section: a small label on the left, its content on the right. */
+.row {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr);
+  gap: 0 28px;
+  padding-block: 26px;
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  margin: 0;
+  padding-top: 4px;
+  color: var(--link);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.items li + li { margin-top: 8px; }
+
+.notes li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+.notes li + li { margin-top: 10px; }
+.notes time {
+  flex: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.courses li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  font-size: 16px;
+}
+.courses li + li { margin-top: 4px; }
+.code {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer {
+  padding-block: 26px 64px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  main.wrap { padding-block: 56px 16px; }
+  .wrap { width: calc(100% - 40px); }
+  .intro { grid-template-columns: minmax(0, 1fr) 84px; gap: 20px; padding-bottom: 36px; }
+  .intro-text { display: contents; }
+  h1 { grid-column: 1; grid-row: 1; align-self: center; margin: 0; font-size: 36px; }
+  .portrait { grid-column: 2; grid-row: 1; border-radius: 14px; }
+  .lede, .contact { grid-column: 1 / -1; }
+  .lede { font-size: 18px; }
+  .contact { margin-top: -4px; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 22px; }
+  h2 { padding-top: 0; }
+  .notes li { flex-direction: column; gap: 0; }
+  .courses li { grid-template-columns: 88px minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a { transition: none; }
+}
