@@ -23,10 +23,14 @@ this site the way Rishabh wants it. Read all of it before changing anything.
 - A cinematic-deck version is served at /test7/ (noindex): one full-window
   WebGL canvas, nine robot scenes, 24 beats, stepped with arrows/clicks and
   joined by shader transitions. See section 11.
-- A simple one-page version of /test/ is served at /test8/ (noindex): the
-  same light palette, Bricolage Grotesque (Google Fonts) for all text, and
-  each section as a small uppercase label beside its content. Files:
-  test8/index.html and test8/style.css. Its notes link to /test/notes/.
+- A simple version of /test/ is served at /test8/ (noindex): the same light
+  palette and Bricolage Grotesque (Google Fonts) for all text. The homepage
+  is the name, a short line, a list of icon links (about, notes, coursework,
+  github, linkedin, email) and a "currently" line, with the portrait and
+  Cupid's render beside them. about/, notes/ and coursework/ are short pages
+  with a "home" link, a title and a key column (label, date or course code)
+  beside each entry. One stylesheet: test8/style.css. Notes link to
+  /test/notes/ and the Cupid image links to /test/projects/cupid/.
 - Plain HTML + CSS + vanilla JS. No framework, no build step, no bundler.
   Edit a file, refresh, done.
 

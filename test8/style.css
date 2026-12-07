@@ -1,4 +1,5 @@
-/* /test8/: same palette as /test/, one page, Bricolage Grotesque throughout. */
+/* /test8/: the /test/ palette, Bricolage Grotesque, a name over a list of
+   icon links with photos beside it, and short subpages with a key column. */
 :root {
   color-scheme: light;
   --background: #FBF8F3;
@@ -7,7 +8,7 @@
   --muted: #685A4D;
   --surface: #F3EADB;
   --line: #E4D7C3;
-  --label: 120px;
+  --key: 104px;
 }
 
 * { box-sizing: border-box; }
@@ -18,24 +19,27 @@ body {
   color: var(--text);
   font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-optical-sizing: auto;
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection { background: var(--line); color: var(--text); }
 
+h1, h2, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+
 a {
   color: var(--link);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--link) 30%, transparent);
   text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color 120ms ease, color 120ms ease;
+  text-underline-offset: 3px;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
 }
 a:hover { color: var(--text); text-decoration-color: currentColor; }
-a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
 
 .skip-link:not(:focus) {
   position: absolute;
@@ -55,133 +59,172 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-ra
   color: var(--background);
 }
 
-p { margin: 0; }
-ul { margin: 0; padding: 0; list-style: none; }
-
 .wrap {
-  width: min(760px, 100% - 48px);
+  width: min(960px, 100% - 64px);
   margin-inline: auto;
+  padding-block: 80px 96px;
 }
 
-main.wrap { padding-block: 96px 24px; }
+/* Home ------------------------------------------------------------------ */
 
-/* Intro: name and words on the left, a small photo on the right. */
-.intro {
+.home {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 132px;
-  gap: 40px;
+  grid-template-columns: minmax(0, 320px) minmax(0, 340px);
+  column-gap: 64px;
   align-items: start;
-  padding-bottom: 48px;
 }
 
-h1 {
-  margin: 0 0 18px;
-  font-size: 44px;
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -.035em;
+.name {
+  font-size: 58px;
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: -.045em;
 }
 
-.lede {
-  max-width: 34em;
-  font-size: 19px;
-  line-height: 1.55;
+.tagline {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 16px;
 }
 
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
-  margin-top: 20px;
-  font-size: 15px;
+.links {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 34px;
 }
-.contact a { color: var(--muted); }
-.contact a:hover { color: var(--text); }
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-size: 17px;
+  text-decoration: none;
+}
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--link);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.icon svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.label {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+.ext { margin-left: -6px; color: var(--muted); font-size: 13px; }
+.links a:hover .icon,
+.links a:focus-visible .icon { border-color: var(--link); background: var(--link); color: var(--background); }
+.links a:hover .label,
+.links a:focus-visible .label { color: var(--link); text-decoration-color: currentColor; }
 
-.portrait {
+.now {
+  position: relative;
+  max-width: 30em;
+  margin-top: 34px;
+  padding-left: 17px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.now::before {
+  content: "";
+  position: absolute;
+  top: .62em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--link);
+}
+
+.photos { display: grid; gap: 14px; }
+.photos img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 18px;
+  border-radius: 14px;
   background: var(--surface);
 }
+.photos .me { aspect-ratio: 1; object-fit: cover; }
+.photos figure > a { display: block; border-radius: 14px; }
+figcaption { margin-top: 8px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
 
-/* Each section: a small label on the left, its content on the right. */
-.row {
+/* Subpages -------------------------------------------------------------- */
+
+.page { max-width: 680px; }
+
+.crumb {
+  display: inline-flex;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+.crumb:hover { color: var(--link); }
+
+.title {
+  margin: 12px 0 18px;
+  font-size: 46px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.lead { max-width: 36em; margin-bottom: 36px; font-size: 17px; }
+
+/* A key column (a date, a course code, a label) beside each entry. */
+.rows { display: grid; gap: 12px; }
+.rows > li,
+.group {
   display: grid;
-  grid-template-columns: var(--label) minmax(0, 1fr);
-  gap: 0 28px;
-  padding-block: 26px;
-  border-top: 1px solid var(--line);
+  grid-template-columns: var(--key) minmax(0, 1fr);
+  gap: 18px;
 }
-
-h2 {
-  margin: 0;
-  padding-top: 4px;
-  color: var(--link);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.6;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.items li + li { margin-top: 8px; }
-
-.notes li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
-}
-.notes li + li { margin-top: 10px; }
-.notes time {
-  flex: none;
+.key {
+  padding-top: 2px;
   color: var(--muted);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
-}
-
-.courses li {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 12px;
-  font-size: 16px;
-}
-.courses li + li { margin-top: 4px; }
-.code {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.75;
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
+.desc { margin-top: 2px; color: var(--muted); font-size: 14px; }
 
-.footer {
-  padding-block: 26px 64px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
+.groups { display: grid; gap: 26px; }
+.group h2 {
+  padding-top: 2px;
+  color: var(--link);
   font-size: 14px;
+  font-weight: 500;
 }
+.group li + li { margin-top: 6px; }
 
-@media (max-width: 640px) {
-  main.wrap { padding-block: 56px 16px; }
-  .wrap { width: calc(100% - 40px); }
-  .intro { grid-template-columns: minmax(0, 1fr) 84px; gap: 20px; padding-bottom: 36px; }
-  .intro-text { display: contents; }
-  h1 { grid-column: 1; grid-row: 1; align-self: center; margin: 0; font-size: 36px; }
-  .portrait { grid-column: 2; grid-row: 1; border-radius: 14px; }
-  .lede, .contact { grid-column: 1 / -1; }
-  .lede { font-size: 18px; }
-  .contact { margin-top: -4px; }
-  .row { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 22px; }
-  h2 { padding-top: 0; }
-  .notes li { flex-direction: column; gap: 0; }
-  .courses li { grid-template-columns: 88px minmax(0, 1fr); }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 40px); padding-block: 52px 72px; }
+  .home { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
+  .name { font-size: 46px; }
+  .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; }
+  .title { font-size: 38px; }
+  .rows > li, .group { --key: 88px; gap: 12px; }
+  .groups .group { --key: 64px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a { transition: none; }
+  a, .icon, .label { transition: none; }
 }
