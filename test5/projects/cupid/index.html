@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Rishabh Thakur">
+  <meta name="description" content="An FTC DECODE robot with motion-compensated shooting, field vision, and a passive three-slot spindexer.">
+  <meta name="theme-color" content="#0E0E0F">
+  <meta name="color-scheme" content="dark">
+  <title>Cupid | Rishabh Thakur</title>
+  <meta property="og:title" content="Cupid | Rishabh Thakur">
+  <meta property="og:description" content="FTC Decode Season 2025-2026">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rishabht.com/test5/projects/cupid/">
+  <meta property="og:image" content="https://rishabht.com/test5/projects/cupid/cupid-dark.webp?v=30">
+  <meta property="og:image:alt" content="3D CAD render of the Cupid robot.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://rishabht.com/test5/projects/cupid/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/test5/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/test5/css/site.css?v=1">
+  <link rel="stylesheet" href="/test5/css/page.css?v=1">
+  <link rel="stylesheet" href="../research.css?v=1">
+  <link rel="stylesheet" href="project.css?v=2">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/test5/js/site.js?v=1" defer></script>
+  <script type="module" src="viewer.js?v=32"></script>
+</head>
+<body class="subpage">
+  <a class="skip-link" href="#project-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/test5/">Rishabh Thakur</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/test5/#work">Work</a>
+      <a href="/test5/#projects" aria-current="page">Projects</a>
+      <a href="/test5/#notes">Notes</a>
+      <a href="/test5/#coursework">Coursework</a>
+      <a href="/test5/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page project-detail research-page" id="project-content" aria-labelledby="project-heading">
+    <a class="project-back" href="../"><span class="arrow-left" aria-hidden="true">←</span> Projects</a>
+    <header class="project-header">
+      <p class="project-meta">FTC DECODE · 2025–2026</p>
+      <h1 class="page-heading" id="project-heading" style="view-transition-name: title-cupid">Cupid</h1>
+      <p class="project-lead">A competition robot built to sort and shoot on the move.</p>
+    </header>
+
+    <nav class="research-nav" aria-label="On this page">
+      <a href="#cad">3D model</a>
+      <a href="#localization">Localization</a>
+      <a href="#shooting">Shooting</a>
+      <a href="#vision">Vision</a>
+      <a href="#sorting">Sorting</a>
+      <a href="#results">Results</a>
+    </nav>
+
+    <section class="research-section" id="cad" aria-labelledby="cad-heading">
+      <div class="research-reading"><h2 id="cad-heading">3D model</h2></div>
+      <figure class="research-media">
+        <dialog class="cad-stage" id="cad-stage" open role="region" aria-label="Cupid 3D model">
+          <span class="cad-label">3D CAD</span>
+          <model-viewer id="cupid-viewer" data-src="cupid-final.glb" poster="cupid-dark.webp?v=30"
+            alt="Interactive 3D CAD assembly of the Cupid robot. Drag to rotate, scroll or pinch to zoom, and use arrow keys to orbit."
+            auto-rotate-delay="0" rotation-per-second="20deg"
+            camera-controls touch-action="pan-y" interaction-prompt="none"
+            camera-orbit="35deg 65deg 125%" field-of-view="35deg" min-camera-orbit="auto 5deg 20%" max-camera-orbit="auto 175deg 250%"
+            shadow-intensity="0.5" shadow-softness="0.8" exposure="1.1" environment-image="neutral" loading="eager">
+            <div slot="progress-bar" class="cad-progress" id="cad-progress">
+              <p id="cad-loading" role="status">Loading CAD…</p>
+              <div class="cad-progress-track"><span id="cad-progress-fill"></span></div>
+            </div>
+          </model-viewer>
+          <div class="cad-toolbar" aria-label="Model controls">
+            <button type="button" id="rotate-model" aria-label="Auto-rotate" title="Auto-rotate" aria-pressed="false" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7a9 9 0 0 0-15-2L3 7m0-4v4h4M4 17a9 9 0 0 0 15 2l2-2m0 4v-4h-4"/><path class="rotation-play" d="m10 8 6 4-6 4Z"/><g class="rotation-pause" hidden><path d="M10 8v8M14 8v8"/></g></svg>
+            </button>
+            <button type="button" id="reset-model" aria-label="Reset view" title="Reset view" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 7.4M3 4v7h7"/></svg>
+            </button>
+            <button type="button" id="expand-model" aria-label="Full screen" title="Full screen" aria-expanded="false" aria-controls="cad-stage">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="expand-corners" d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><path class="collapse-corners" d="M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5" hidden/></svg>
+            </button>
+          </div>
+        </dialog>
+        <p class="cad-error" id="cad-error" hidden role="status">The 3D model couldn’t load. <button type="button" id="retry-model">Try again</button></p>
+        <figcaption>Drag to orbit. Scroll or pinch to zoom.</figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section cupid-topic cupid-detail" id="localization" aria-labelledby="localization-heading">
+      <div class="research-reading">
+        <h2 id="localization-heading">State estimation</h2>
+        <p>The match code uses a goBILDA Pinpoint localizer with two tracking pods. The field pose drives the autonomous path follower and gives the turret a heading reference.</p>
+        <p>Our regionals design notes also describe a Kalman filter for autonomous localization. A motion model predicts the next state, then the filter corrects it by how far the measurement is from that prediction.</p>
+        <div class="cupid-equations">
+          <math display="block" aria-label="The Kalman gain is prior covariance times H transpose times the inverse of innovation covariance.">
+            <mi>K</mi><mo>=</mo><msup><mi>P</mi><mo>−</mo></msup><msup><mi>H</mi><mi mathvariant="normal">T</mi></msup>
+            <msup><mrow><mo>(</mo><mi>H</mi><msup><mi>P</mi><mo>−</mo></msup><msup><mi>H</mi><mi mathvariant="normal">T</mi></msup><mo>+</mo><mi>R</mi><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup>
+          </math>
+          <math display="block" aria-label="The corrected state equals the predicted state plus the gain times the measurement residual.">
+            <msup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>+</mo></msup><mo>=</mo>
+            <msup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>−</mo></msup><mo>+</mo><mi>K</mi><mo>(</mo><mi>z</mi><mo>−</mo><mi>H</mi><msup><mover accent="true"><mi>x</mi><mo>^</mo></mover><mo>−</mo></msup><mo>)</mo>
+          </math>
+        </div>
+        <p>In this linearized update, <var>P<sup>−</sup></var> is the predicted covariance, <var>R</var> is measurement noise covariance, and <var>H</var> maps the state into measurement space. The gain <var>K</var> determines how much the estimate moves toward the new reading <var>z</var>.</p>
+      </div>
+      <figure class="cupid-figure">
+        <img src="media/kalman-update.svg" alt="The corrected estimate lies between the prediction and the measurement, with a narrower uncertainty curve than either input." width="560" height="364" loading="lazy" decoding="async">
+        <figcaption>A scalar Kalman update, redrawn from the regionals poster. A narrower curve indicates lower uncertainty.</figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section cupid-topic cupid-detail" id="shooting" aria-labelledby="shooting-heading">
+      <div class="research-reading">
+        <h2 id="shooting-heading">Shooting on the move</h2>
+        <p>A game piece leaves the flywheel with both its launch velocity and the chassis velocity. In the field frame, the horizontal correction subtracts chassis motion from the velocity the piece needs. The vertical model relates flight time <var>t</var> to the height difference <var>Δz</var> under gravity <var>g</var>.</p>
+        <div class="cupid-equations">
+          <math display="block" aria-label="Horizontal launch velocity relative to the robot equals the desired field-relative velocity minus the chassis velocity.">
+            <msub><mi mathvariant="bold">v</mi><mtext>launch</mtext></msub><mo>=</mo><msub><mi mathvariant="bold">v</mi><mtext>field</mtext></msub><mo>−</mo><msub><mi mathvariant="bold">v</mi><mtext>chassis</mtext></msub>
+          </math>
+          <math display="block" aria-label="Height difference equals vertical launch velocity times flight time minus one half g times flight time squared.">
+            <mi mathvariant="normal">Δ</mi><mi>z</mi><mo>=</mo><msub><mi>v</mi><mi>z</mi></msub><mi>t</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup>
+          </math>
+        </div>
+        <p>On the robot, a fitted range-to-RPM curve and a hood lookup table set the shot. An encoder-based velocity PID loop adds feedforward to hold the flywheel near its setpoint through a burst.</p>
+        <p>Two servos turn the geared turret. Six bearing-stack modules support its rotation, and a cutout in the turret gear lets the shooter sit lower, shortening the feed path to the flywheel.</p>
+      </div>
+      <div class="cupid-figures">
+        <figure class="cupid-figure">
+          <img src="media/turret-and-flywheel.webp" alt="Assembled shooter showing the flywheel and curved hood mounted in the robot." width="950" height="713" loading="lazy" decoding="async">
+          <figcaption>The flywheel and adjustable hood sit inside the turret plate.</figcaption>
+        </figure>
+        <figure class="cupid-figure">
+          <img src="media/shot-trajectory.webp" alt="A field-view diagram sits beside a plot of the game piece’s curved flight path." width="1000" height="418" loading="lazy" decoding="async">
+          <figcaption>Field geometry and a modeled shot from the regionals portfolio.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="research-section cupid-topic cupid-detail" id="vision" aria-labelledby="vision-heading">
+      <div class="research-reading">
+        <h2 id="vision-heading">Field vision</h2>
+        <p>An OpenCV prototype used the Hough circle transform to find partly obscured game pieces. In autonomous, the zone detector bins purple and green centers into six regions. It scores neighboring pairs and selects the window with the most pieces.</p>
+        <div class="cupid-equations">
+          <math display="block" aria-label="Select the first region of the neighboring pair with the largest total count.">
+            <msup><mi>i</mi><mo>∗</mo></msup><mo>=</mo>
+            <munder><mi mathvariant="normal">arg max</mi><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mn>5</mn></mrow></munder>
+            <mo>(</mo><msub><mi>n</mi><mi>i</mi></msub><mo>+</mo><msub><mi>n</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo>
+          </math>
+        </div>
+        <p><var>n<sub>i</sub></var> counts detections centered in region <var>i</var>.</p>
+      </div>
+      <figure class="cupid-figure">
+        <img src="media/field-vision.webp" alt="Camera view of purple and green game pieces, with colored field regions and detection overlays." width="990" height="660" loading="lazy" decoding="async">
+        <figcaption>Camera detections and region boundaries on the practice field.</figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section cupid-topic cupid-detail" id="sorting" aria-labelledby="sorting-heading">
+      <div class="research-reading">
+        <h2 id="sorting-heading">Passive spindexer</h2>
+        <p>The three-slot wheel sorts in one direction and feeds in the other. Angled guides pinch each piece against a one-way flap and lift it toward the flywheel. In reverse, the flap swings clear for sorting.</p>
+        <p>The sorting algorithm ranks the three cyclic rotations against the requested color pattern. A finite-state controller handles intake, staging, and feeding, with distance sensors checking which slots are occupied.</p>
+        <figure class="cupid-figure cupid-spindexer-photo">
+          <img src="media/loaded-spindexer.webp" alt="Top-down view of the spindexer holding two purple game pieces and one green game piece." width="850" height="850" loading="lazy" decoding="async">
+          <figcaption>Three game pieces loaded in the spindexer.</figcaption>
+        </figure>
+      </div>
+      <figure class="cupid-demo">
+        <video controls playsinline preload="none" width="720" height="1280" poster="media/spindexer-demo.webp"
+          aria-label="Cupid spindexer test" aria-describedby="spindexer-caption">
+          <source src="media/spindexer-demo.mp4" type="video/mp4">
+          <a href="media/spindexer-demo.mp4">Download the spindexer demo</a>
+        </video>
+        <figcaption id="spindexer-caption">The spindexer feeds the flywheel, then the camera follows the game pieces into the goal.</figcaption>
+      </figure>
+    </section>
+
+    <section class="research-section cupid-topic research-reading" id="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">Results</h2>
+      <p>Our regionals materials report sorting in under <strong>0.2 s</strong> and firing three pieces in about <strong>0.25 s</strong>.</p>
+    </section>
+  </main>
+  <footer class="site-footer page-footer">
+    <p>© 2026 Rishabh Thakur</p>
+    <nav class="footer-links" aria-label="Elsewhere">
+      <a href="https://github.com/rishabht22" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/rishabhthakur0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:rishabh.thakur@berkeley.edu">Email</a>
+    </nav>
+    <p data-clock aria-label="Local time in Berkeley"></p>
+  </footer>
+</body>
+</html>

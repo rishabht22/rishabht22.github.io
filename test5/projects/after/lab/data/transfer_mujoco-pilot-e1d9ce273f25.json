@@ -1,0 +1,5156 @@
+{
+  "condition_names": {
+    "actuator_strength:2+disturbance:2|A": "actuator_strength+disturbance@2,2",
+    "actuator_strength:2+friction:2|A": "actuator_strength+friction@2,2",
+    "actuator_strength:2+obs_delay:2|A": "actuator_strength+obs_delay@2,2",
+    "actuator_strength:2+obs_dropout:2|A": "actuator_strength+obs_dropout@2,2",
+    "actuator_strength:2+payload:2|A": "actuator_strength+payload@2,2",
+    "actuator_strength:2|A": "actuator_strength@2",
+    "actuator_strength:3|A": "actuator_strength@3",
+    "actuator_strength:4|A": "actuator_strength@4",
+    "disturbance:2+friction:2|A": "disturbance+friction@2,2",
+    "disturbance:2+payload:2|A": "disturbance+payload@2,2",
+    "disturbance:2|A": "disturbance@2",
+    "disturbance:3|A": "disturbance@3",
+    "disturbance:4|A": "disturbance@4",
+    "friction:2+obs_dropout:2|A": "friction+obs_dropout@2,2",
+    "friction:2+payload:2|A": "friction+payload@2,2",
+    "friction:2|A": "friction@2",
+    "friction:3|A": "friction@3",
+    "friction:4|A": "friction@4",
+    "nominal|A": "nominal",
+    "nominal|B": "variant_B",
+    "nominal|C": "variant_C",
+    "nominal|D": "variant_D",
+    "obs_delay:2+obs_dropout:2|A": "obs_delay+obs_dropout@2,2",
+    "obs_delay:2+payload:2|A": "obs_delay+payload@2,2",
+    "obs_delay:2|A": "obs_delay@2",
+    "obs_delay:3|A": "obs_delay@3",
+    "obs_delay:4|A": "obs_delay@4",
+    "obs_dropout:2+payload:2|A": "obs_dropout+payload@2,2",
+    "obs_dropout:2|A": "obs_dropout@2",
+    "obs_dropout:3|A": "obs_dropout@3",
+    "obs_dropout:4|A": "obs_dropout@4",
+    "payload:2|A": "payload@2",
+    "payload:3|A": "payload@3",
+    "payload:4|A": "payload@4"
+  },
+  "graphs": {
+    "T_dev": {
+      "edges": [
+        {
+          "ci_high": -0.00449633445036,
+          "ci_low": -0.0273447260192,
+          "mean": -0.0158739499547,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.00987131938692,
+          "ci_low": -0.069311410063,
+          "mean": -0.026357004755,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": -0.000612349387347,
+          "ci_low": -0.0793184595049,
+          "mean": -0.0371657612436,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.0483505606094,
+          "ci_low": 0.0115701170086,
+          "mean": 0.0296766633066,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": -0.0343800459974,
+          "ci_low": -0.151981718471,
+          "mean": -0.0883941753887,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0327593721616,
+          "ci_low": -0.021318325035,
+          "mean": 0.00479832685921,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0421710538352,
+          "ci_low": -0.13970789286,
+          "mean": -0.044510623595,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0193357556103,
+          "ci_low": -0.0136905100744,
+          "mean": 0.00702111861132,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": -0.00687809793497,
+          "ci_low": -0.065234941533,
+          "mean": -0.0374606026075,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": -0.0158469927781,
+          "ci_low": -0.0784988219013,
+          "mean": -0.04283329355,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.00427500228743,
+          "ci_low": -0.0324526322946,
+          "mean": -0.0122635479178,
+          "n_branches": 26,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.00125526986239,
+          "ci_low": -0.0479366404146,
+          "mean": -0.0235491516122,
+          "n_branches": 26,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": -0.0103813092768,
+          "ci_low": -0.0528618973451,
+          "mean": -0.0310342721946,
+          "n_branches": 26,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.0236753514983,
+          "ci_low": -0.0615992138246,
+          "mean": -0.0210844133824,
+          "n_branches": 26,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": -0.0152763561799,
+          "ci_low": -0.055332314967,
+          "mean": -0.0354722995278,
+          "n_branches": 26,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.00271733643478,
+          "ci_low": -0.0444664312633,
+          "mean": -0.021212758212,
+          "n_branches": 26,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": -0.0115617697723,
+          "ci_low": -0.0888361629773,
+          "mean": -0.0489661583881,
+          "n_branches": 26,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0479447425697,
+          "ci_low": 0.007480546241,
+          "mean": 0.0277165940446,
+          "n_branches": 26,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.022232965697,
+          "ci_low": -0.0394295705133,
+          "mean": -0.00836037726835,
+          "n_branches": 26,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": -0.016311062579,
+          "ci_low": -0.0788632706697,
+          "mean": -0.0452085249852,
+          "n_branches": 26,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": -0.00743173227733,
+          "ci_low": -0.0469345068149,
+          "mean": -0.0257425444538,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.0307336085389,
+          "ci_low": -0.0221394381493,
+          "mean": 0.00058939165584,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.0364027092674,
+          "ci_low": -0.00469908413294,
+          "mean": 0.0139973490352,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.0129562090355,
+          "ci_low": -0.0571532555739,
+          "mean": -0.0220424326339,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.00102198686187,
+          "ci_low": -0.0989014392676,
+          "mean": -0.0425218460704,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.00814913748235,
+          "ci_low": -0.0278654890793,
+          "mean": -0.00943224607076,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0375613101552,
+          "ci_low": -0.0713891173432,
+          "mean": -0.0110359241421,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.00617951746412,
+          "ci_low": -0.0255452409571,
+          "mean": -0.00957017184059,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": -0.0210839943933,
+          "ci_low": -0.0916463355453,
+          "mean": -0.0556243288554,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.0284837479086,
+          "ci_low": -0.0635377192387,
+          "mean": -0.00928638500224,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": -0.0150693368002,
+          "ci_low": -0.061962508298,
+          "mean": -0.0385207039896,
+          "n_branches": 18,
+          "n_parents": 12,
+          "source": "disturbance+obs_delay",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": -0.00257651279622,
+          "ci_low": -0.0474577922556,
+          "mean": -0.0242562704774,
+          "n_branches": 18,
+          "n_parents": 12,
+          "source": "disturbance+obs_delay",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.0172475578346,
+          "ci_low": -0.0420090925592,
+          "mean": -0.0122202949945,
+          "n_branches": 18,
+          "n_parents": 12,
+          "source": "disturbance+obs_delay",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.025700801328,
+          "ci_low": -0.071374431493,
+          "mean": -0.0229467433629,
+          "n_branches": 18,
+          "n_parents": 12,
+          "source": "disturbance+obs_delay",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": -0.00629531857458,
+          "ci_low": -0.0978901258797,
+          "mean": -0.0519019639668,
+          "n_branches": 18,
+          "n_parents": 12,
+          "source": "disturbance+obs_delay",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.000378129490634,
+          "ci_low": -0.0402353317472,
+          "mean": -0.0187306567028,
+          "n_branches": 18,
+          "n_parents": 12,
+          "source": "disturbance+obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0251375751192,
+          "ci_low": -0.0776942646188,
+          "mean": -0.0276112670436,
+          "n_branches": 18,
+          "n_parents": 12,
+          "source": "disturbance+obs_delay",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0430228152759,
+          "ci_low": 0.00267522484458,
+          "mean": 0.0230714147077,
+          "n_branches": 18,
+          "n_parents": 12,
+          "source": "disturbance+obs_delay",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.0387342822429,
+          "ci_low": -0.0502031011151,
+          "mean": -0.0103314092148,
+          "n_branches": 18,
+          "n_parents": 12,
+          "source": "disturbance+obs_delay",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": -0.00829128913201,
+          "ci_low": -0.0473252059374,
+          "mean": -0.0268817439068,
+          "n_branches": 18,
+          "n_parents": 12,
+          "source": "disturbance+obs_delay",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.0030032038301,
+          "ci_low": -0.0163155041729,
+          "mean": -0.00669480635111,
+          "n_branches": 23,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.0154922720877,
+          "ci_low": -0.0354736793664,
+          "mean": -0.00962666532602,
+          "n_branches": 23,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.00647733848613,
+          "ci_low": -0.012948062887,
+          "mean": -0.00358453229014,
+          "n_branches": 23,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.041761973932,
+          "ci_low": -0.0579470233867,
+          "mean": -0.00480732676032,
+          "n_branches": 23,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": -0.00427172672051,
+          "ci_low": -0.0520039988759,
+          "mean": -0.0287725419642,
+          "n_branches": 23,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0244125382045,
+          "ci_low": -0.0043780022654,
+          "mean": 0.0103166970056,
+          "n_branches": 23,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0489562298304,
+          "ci_low": -0.0388773645163,
+          "mean": 0.00431159017739,
+          "n_branches": 23,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0135493339658,
+          "ci_low": -0.0241124402934,
+          "mean": -0.00487279831666,
+          "n_branches": 23,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.0410401079748,
+          "ci_low": -0.0492264129645,
+          "mean": -0.00388474131305,
+          "n_branches": 23,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.0108746875885,
+          "ci_low": -0.0318628787912,
+          "mean": -0.0118044805725,
+          "n_branches": 23,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.000434769315352,
+          "ci_low": -0.0260116282764,
+          "mean": -0.0128776121936,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.0138530375811,
+          "ci_low": -0.0101851309127,
+          "mean": 0.00201792356643,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.0161456775419,
+          "ci_low": -0.00393156595632,
+          "mean": 0.00575795998548,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.00396378106724,
+          "ci_low": -0.0441477181771,
+          "mean": -0.0202306535366,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0147238442228,
+          "ci_low": -0.0275162375137,
+          "mean": -0.00564314265092,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.019599000959,
+          "ci_low": -0.00043107482128,
+          "mean": 0.00959294771927,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0367985743437,
+          "ci_low": -0.0296021391619,
+          "mean": -0.000447008694486,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.000127013965083,
+          "ci_low": -0.0171497312371,
+          "mean": -0.00829754782841,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": -0.00219504711988,
+          "ci_low": -0.0460764971593,
+          "mean": -0.0240165077353,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.00210583688339,
+          "ci_low": -0.0339153628801,
+          "mean": -0.0150793911247,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.0446135222038,
+          "ci_low": 0.00116701918118,
+          "mean": 0.0222681007278,
+          "n_branches": 18,
+          "n_parents": 10,
+          "source": "friction",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": -0.00219392947432,
+          "ci_low": -0.0581501169689,
+          "mean": -0.0278699998517,
+          "n_branches": 18,
+          "n_parents": 10,
+          "source": "friction",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.0161116621208,
+          "ci_low": -0.0242004230438,
+          "mean": -0.0024803496965,
+          "n_branches": 18,
+          "n_parents": 10,
+          "source": "friction",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.0609882893924,
+          "ci_low": -0.00915873377079,
+          "mean": 0.0268215624648,
+          "n_branches": 18,
+          "n_parents": 10,
+          "source": "friction",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0557815235906,
+          "ci_low": -0.0156182684326,
+          "mean": 0.0213318898064,
+          "n_branches": 18,
+          "n_parents": 10,
+          "source": "friction",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0149462671963,
+          "ci_low": -0.0127511429968,
+          "mean": 0.00110779992281,
+          "n_branches": 18,
+          "n_parents": 10,
+          "source": "friction",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0181658732121,
+          "ci_low": -0.0308909406494,
+          "mean": -0.00596265274099,
+          "n_branches": 18,
+          "n_parents": 10,
+          "source": "friction",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0212256128196,
+          "ci_low": -0.0231263823727,
+          "mean": 1.55425928772e-05,
+          "n_branches": 18,
+          "n_parents": 10,
+          "source": "friction",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": -0.00519137358402,
+          "ci_low": -0.0486779842566,
+          "mean": -0.0256872239841,
+          "n_branches": 18,
+          "n_parents": 10,
+          "source": "friction",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.00743307276401,
+          "ci_low": -0.0299633296147,
+          "mean": -0.0109716006043,
+          "n_branches": 18,
+          "n_parents": 10,
+          "source": "friction",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": -0.0053251535306,
+          "ci_low": -0.0449712084476,
+          "mean": -0.0249431867754,
+          "n_branches": 18,
+          "n_parents": 13,
+          "source": "friction+obs_delay",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": -0.00516374589287,
+          "ci_low": -0.0495400429015,
+          "mean": -0.0272533823527,
+          "n_branches": 18,
+          "n_parents": 13,
+          "source": "friction+obs_delay",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": -0.0156853694382,
+          "ci_low": -0.0635361452099,
+          "mean": -0.0371934447383,
+          "n_branches": 18,
+          "n_parents": 13,
+          "source": "friction+obs_delay",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": -0.0141132329373,
+          "ci_low": -0.0886657071993,
+          "mean": -0.0500245042912,
+          "n_branches": 18,
+          "n_parents": 13,
+          "source": "friction+obs_delay",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": -0.00597099591224,
+          "ci_low": -0.073744338016,
+          "mean": -0.0412050720318,
+          "n_branches": 18,
+          "n_parents": 13,
+          "source": "friction+obs_delay",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.00720693892257,
+          "ci_low": -0.028480262252,
+          "mean": -0.0103753099613,
+          "n_branches": 18,
+          "n_parents": 13,
+          "source": "friction+obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0139912640077,
+          "ci_low": -0.0789526991369,
+          "mean": -0.0331736790506,
+          "n_branches": 18,
+          "n_parents": 13,
+          "source": "friction+obs_delay",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0392316259709,
+          "ci_low": 0.00850957037427,
+          "mean": 0.0253568035269,
+          "n_branches": 18,
+          "n_parents": 13,
+          "source": "friction+obs_delay",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.00597007723234,
+          "ci_low": -0.0553924997512,
+          "mean": -0.0258967255152,
+          "n_branches": 18,
+          "n_parents": 13,
+          "source": "friction+obs_delay",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": -0.0122613316131,
+          "ci_low": -0.0797216517792,
+          "mean": -0.0478766027949,
+          "n_branches": 18,
+          "n_parents": 13,
+          "source": "friction+obs_delay",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.00767280134322,
+          "ci_low": -0.0241280036303,
+          "mean": -0.00896332185063,
+          "n_branches": 38,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": -0.00146822982305,
+          "ci_low": -0.0282664550207,
+          "mean": -0.0153373476675,
+          "n_branches": 38,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.0170642229364,
+          "ci_low": -0.0184643388364,
+          "mean": -0.00331522145463,
+          "n_branches": 38,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.0362060827868,
+          "ci_low": -0.0530283531088,
+          "mean": -0.0131992442001,
+          "n_branches": 38,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0229872618331,
+          "ci_low": -0.0372383582887,
+          "mean": -0.00741139704955,
+          "n_branches": 38,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0126856009595,
+          "ci_low": -0.0147356097822,
+          "mean": -0.00180000217407,
+          "n_branches": 38,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0410887574992,
+          "ci_low": -0.0686875454233,
+          "mean": -0.0128266803675,
+          "n_branches": 38,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.00207631933719,
+          "ci_low": -0.0287697467357,
+          "mean": -0.013706615089,
+          "n_branches": 38,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.003135616017,
+          "ci_low": -0.0761625323317,
+          "mean": -0.0384733926848,
+          "n_branches": 38,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.0236047637502,
+          "ci_low": -0.0599865138438,
+          "mean": -0.0181154772693,
+          "n_branches": 38,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": -0.000217763026164,
+          "ci_low": -0.0281197645881,
+          "mean": -0.0147857891179,
+          "n_branches": 40,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.0142640042654,
+          "ci_low": -0.0185700546846,
+          "mean": -0.00191123018469,
+          "n_branches": 40,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.0135719126111,
+          "ci_low": -0.010036255036,
+          "mean": 0.00216653759608,
+          "n_branches": 40,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.00256641756767,
+          "ci_low": -0.0527677581482,
+          "mean": -0.0243666608502,
+          "n_branches": 40,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0121464916662,
+          "ci_low": -0.0274531957631,
+          "mean": -0.00782211948617,
+          "n_branches": 40,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0187725746012,
+          "ci_low": -0.00693779546451,
+          "mean": 0.00581223526411,
+          "n_branches": 40,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": -0.00283404967527,
+          "ci_low": -0.0586944997307,
+          "mean": -0.0305065636569,
+          "n_branches": 40,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": -0.000656735012542,
+          "ci_low": -0.028473671078,
+          "mean": -0.0148494436466,
+          "n_branches": 40,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.00120699521491,
+          "ci_low": -0.0465133134415,
+          "mean": -0.0233381659516,
+          "n_branches": 40,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.0157669423807,
+          "ci_low": -0.0284956552189,
+          "mean": -0.00687819747214,
+          "n_branches": 40,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": -0.0227238691661,
+          "ci_low": -0.043910726173,
+          "mean": -0.0335583695867,
+          "n_branches": 13,
+          "n_parents": 7,
+          "source": "obs_delay",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.0307479855143,
+          "ci_low": -0.0177700812945,
+          "mean": 0.00448232319982,
+          "n_branches": 13,
+          "n_parents": 7,
+          "source": "obs_delay",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": -0.00831486283988,
+          "ci_low": -0.0658740148904,
+          "mean": -0.0355148613924,
+          "n_branches": 13,
+          "n_parents": 7,
+          "source": "obs_delay",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": -0.0340536776123,
+          "ci_low": -0.156494347983,
+          "mean": -0.087829868861,
+          "n_branches": 13,
+          "n_parents": 7,
+          "source": "obs_delay",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.00834210452282,
+          "ci_low": -0.0805032143651,
+          "mean": -0.0342219729201,
+          "n_branches": 13,
+          "n_parents": 7,
+          "source": "obs_delay",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0245501461953,
+          "ci_low": -0.0152315007632,
+          "mean": 0.00264373524406,
+          "n_branches": 13,
+          "n_parents": 7,
+          "source": "obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0372004266715,
+          "ci_low": -0.0868917462546,
+          "mean": -0.0245526711291,
+          "n_branches": 13,
+          "n_parents": 7,
+          "source": "obs_delay",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0200171075767,
+          "ci_low": -0.0150456259039,
+          "mean": 0.00177168857331,
+          "n_branches": 13,
+          "n_parents": 7,
+          "source": "obs_delay",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.0376771657868,
+          "ci_low": -0.102685624046,
+          "mean": -0.0392039521297,
+          "n_branches": 13,
+          "n_parents": 7,
+          "source": "obs_delay",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": -0.0118444065715,
+          "ci_low": -0.133902006972,
+          "mean": -0.0718428770663,
+          "n_branches": 13,
+          "n_parents": 7,
+          "source": "obs_delay",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.0139002204003,
+          "ci_low": -0.0144834098192,
+          "mean": 0.000845785302207,
+          "n_branches": 20,
+          "n_parents": 9,
+          "source": "obs_dropout",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.00412779503282,
+          "ci_low": -0.0357736202731,
+          "mean": -0.0156676913179,
+          "n_branches": 20,
+          "n_parents": 9,
+          "source": "obs_dropout",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": -0.0098053050514,
+          "ci_low": -0.0261960115545,
+          "mean": -0.018025010468,
+          "n_branches": 20,
+          "n_parents": 9,
+          "source": "obs_dropout",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.0380779506336,
+          "ci_low": -0.0933909821564,
+          "mean": -0.0282440447782,
+          "n_branches": 20,
+          "n_parents": 9,
+          "source": "obs_dropout",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0303298538991,
+          "ci_low": -0.0261104095769,
+          "mean": -0.000661858491821,
+          "n_branches": 20,
+          "n_parents": 9,
+          "source": "obs_dropout",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0162035366769,
+          "ci_low": -0.0166105243654,
+          "mean": 0.000257806759141,
+          "n_branches": 20,
+          "n_parents": 9,
+          "source": "obs_dropout",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": -0.00555128166338,
+          "ci_low": -0.0798825632875,
+          "mean": -0.0441578931019,
+          "n_branches": 20,
+          "n_parents": 9,
+          "source": "obs_dropout",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.00976371812992,
+          "ci_low": -0.0130183169522,
+          "mean": -0.000929247463276,
+          "n_branches": 20,
+          "n_parents": 9,
+          "source": "obs_dropout",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.0554252049937,
+          "ci_low": -0.00335080745807,
+          "mean": 0.0214093105056,
+          "n_branches": 20,
+          "n_parents": 9,
+          "source": "obs_dropout",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.0179573513992,
+          "ci_low": -0.0374294399136,
+          "mean": -0.00913134421162,
+          "n_branches": 20,
+          "n_parents": 9,
+          "source": "obs_dropout",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.0257577761061,
+          "ci_low": -0.0374163111819,
+          "mean": -0.00510173036149,
+          "n_branches": 6,
+          "n_parents": 6,
+          "source": "payload",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.0387028570473,
+          "ci_low": -0.0197224564446,
+          "mean": 0.00458410909494,
+          "n_branches": 6,
+          "n_parents": 6,
+          "source": "payload",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.00870782050825,
+          "ci_low": -0.0251258879059,
+          "mean": -0.00773477341842,
+          "n_branches": 6,
+          "n_parents": 6,
+          "source": "payload",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.0449784411895,
+          "ci_low": -0.0587347198339,
+          "mean": 0.000866855722102,
+          "n_branches": 6,
+          "n_parents": 6,
+          "source": "payload",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0329205452755,
+          "ci_low": -0.0808678702444,
+          "mean": -0.0239736624844,
+          "n_branches": 6,
+          "n_parents": 6,
+          "source": "payload",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0334494478506,
+          "ci_low": -0.0312049124949,
+          "mean": 0.00101318483488,
+          "n_branches": 6,
+          "n_parents": 6,
+          "source": "payload",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0435728088982,
+          "ci_low": -0.0500353354703,
+          "mean": -0.0035360103051,
+          "n_branches": 6,
+          "n_parents": 6,
+          "source": "payload",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.00518191766827,
+          "ci_low": -0.0187813913298,
+          "mean": -0.00681993228263,
+          "n_branches": 6,
+          "n_parents": 6,
+          "source": "payload",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": -0.00713071127496,
+          "ci_low": -0.0759886400342,
+          "mean": -0.0377706753956,
+          "n_branches": 6,
+          "n_parents": 6,
+          "source": "payload",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.0302883400556,
+          "ci_low": -0.0465836738135,
+          "mean": -0.00854266256768,
+          "n_branches": 6,
+          "n_parents": 6,
+          "source": "payload",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        }
+      ],
+      "nodes": [
+        "actuator_strength",
+        "actuator_strength+obs_delay",
+        "actuator_strength:2+friction:2|A",
+        "actuator_strength:3|A",
+        "disturbance",
+        "disturbance+obs_delay",
+        "disturbance+obs_dropout",
+        "disturbance+payload",
+        "disturbance:3|A",
+        "friction",
+        "friction+obs_delay",
+        "friction+payload",
+        "friction:2+obs_dropout:2|A",
+        "friction:3|A",
+        "nominal",
+        "nominal|A",
+        "obs_delay",
+        "obs_delay:2+payload:2|A",
+        "obs_delay:3|A",
+        "obs_dropout",
+        "obs_dropout:3|A",
+        "payload",
+        "payload:3|A"
+      ]
+    },
+    "T_probe": {
+      "edges": [
+        {
+          "ci_high": 0.0405619124494,
+          "ci_low": -0.063816447189,
+          "mean": -0.00883573996625,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.0208219871671,
+          "ci_low": 0.00230755730855,
+          "mean": 0.0114666917093,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.00304526977627,
+          "ci_low": -0.0443711382494,
+          "mean": -0.0206629342366,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.00818057584301,
+          "ci_low": -0.0351373457142,
+          "mean": -0.0107392671739,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.00922166632793,
+          "ci_low": -0.00862074318394,
+          "mean": 8.67539973567e-05,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0185671658852,
+          "ci_low": -0.00738636236128,
+          "mean": 0.0046981994392,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.00479519120025,
+          "ci_low": -0.0256430306056,
+          "mean": -0.00990009009149,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0233343984962,
+          "ci_low": -0.058976651066,
+          "mean": -0.0135328412927,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0221971265007,
+          "ci_low": -0.0450720060132,
+          "mean": -0.0115792914355,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.00536285707245,
+          "ci_low": -0.0421921651922,
+          "mean": -0.0148212753296,
+          "n_branches": 8,
+          "n_parents": 6,
+          "source": "actuator_strength",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0167321493944,
+          "ci_low": -0.056682469762,
+          "mean": -0.0166732501612,
+          "n_branches": 27,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": -0.00223822697277,
+          "ci_low": -0.0495032122297,
+          "mean": -0.0228578110014,
+          "n_branches": 27,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": -0.0245388730852,
+          "ci_low": -0.0695553860741,
+          "mean": -0.0466701685878,
+          "n_branches": 27,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": -0.0048238294919,
+          "ci_low": -0.0583848577119,
+          "mean": -0.0312873678509,
+          "n_branches": 27,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": -0.00654753674499,
+          "ci_low": -0.0602678009809,
+          "mean": -0.0327210031732,
+          "n_branches": 27,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.00503897978338,
+          "ci_low": -0.0364165876445,
+          "mean": -0.0149842384657,
+          "n_branches": 27,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.00154881094474,
+          "ci_low": -0.0294754342295,
+          "mean": -0.0141489250746,
+          "n_branches": 27,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0505358841684,
+          "ci_low": -0.0256589556632,
+          "mean": 0.0161727892571,
+          "n_branches": 27,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0081993684245,
+          "ci_low": -0.071887975395,
+          "mean": -0.0326485283032,
+          "n_branches": 27,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": -0.00749076686577,
+          "ci_low": -0.0522288631359,
+          "mean": -0.0291594691373,
+          "n_branches": 27,
+          "n_parents": 17,
+          "source": "actuator_strength+obs_delay",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0332215472166,
+          "ci_low": -0.0150517593986,
+          "mean": 0.0071335000519,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.0112704540739,
+          "ci_low": -0.0289943493841,
+          "mean": -0.00728017870951,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": -0.0105018776789,
+          "ci_low": -0.0456700779342,
+          "mean": -0.0275744143873,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0191374170183,
+          "ci_low": -0.0333571873903,
+          "mean": -0.00886732719905,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.035819831381,
+          "ci_low": -0.0369594808302,
+          "mean": 0.00248968169519,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0121973581019,
+          "ci_low": -0.0224645021856,
+          "mean": -0.00502201339235,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.0163702191258,
+          "ci_low": -0.00428071008914,
+          "mean": 0.00725827056177,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0576428493554,
+          "ci_low": -0.0277581756293,
+          "mean": 0.0142531369927,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0444156362161,
+          "ci_low": -0.0178702577894,
+          "mean": 0.0120003804405,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.0114593521194,
+          "ci_low": -0.0176828720602,
+          "mean": -0.00362561243132,
+          "n_branches": 14,
+          "n_parents": 11,
+          "source": "disturbance",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0667811999515,
+          "ci_low": -0.0327480806045,
+          "mean": 0.0205188927703,
+          "n_branches": 22,
+          "n_parents": 13,
+          "source": "disturbance+obs_delay",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.00632711222074,
+          "ci_low": -0.0215907637859,
+          "mean": -0.00746686722259,
+          "n_branches": 22,
+          "n_parents": 13,
+          "source": "disturbance+obs_delay",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": -0.0332235642477,
+          "ci_low": -0.10063385475,
+          "mean": -0.0650134450822,
+          "n_branches": 22,
+          "n_parents": 13,
+          "source": "disturbance+obs_delay",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0145128957929,
+          "ci_low": -0.03161537805,
+          "mean": -0.00863235557139,
+          "n_branches": 22,
+          "n_parents": 13,
+          "source": "disturbance+obs_delay",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.002459358342,
+          "ci_low": -0.0648925110657,
+          "mean": -0.0295609525415,
+          "n_branches": 22,
+          "n_parents": 13,
+          "source": "disturbance+obs_delay",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0120560636848,
+          "ci_low": -0.0292067232033,
+          "mean": -0.00668452007912,
+          "n_branches": 22,
+          "n_parents": 13,
+          "source": "disturbance+obs_delay",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": -0.00316342551493,
+          "ci_low": -0.0297869418208,
+          "mean": -0.0155547275444,
+          "n_branches": 22,
+          "n_parents": 13,
+          "source": "disturbance+obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0629975802916,
+          "ci_low": -0.0330246633876,
+          "mean": 0.0144100971969,
+          "n_branches": 22,
+          "n_parents": 13,
+          "source": "disturbance+obs_delay",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0306867036283,
+          "ci_low": -0.0510738416939,
+          "mean": -0.0135203128045,
+          "n_branches": 22,
+          "n_parents": 13,
+          "source": "disturbance+obs_delay",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.00536791733258,
+          "ci_low": -0.0408156332135,
+          "mean": -0.0177103291811,
+          "n_branches": 22,
+          "n_parents": 13,
+          "source": "disturbance+obs_delay",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0379053911122,
+          "ci_low": -0.028377697554,
+          "mean": 0.00449791956029,
+          "n_branches": 26,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.0154119377561,
+          "ci_low": -0.0131506293359,
+          "mean": 0.00079791130276,
+          "n_branches": 26,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": -0.016667934712,
+          "ci_low": -0.0687409421291,
+          "mean": -0.0426318892307,
+          "n_branches": 26,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0196882642459,
+          "ci_low": -0.0193965725335,
+          "mean": 0.0016476590153,
+          "n_branches": 26,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.00311552813148,
+          "ci_low": -0.0359706111465,
+          "mean": -0.0160066315882,
+          "n_branches": 26,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.011440085687,
+          "ci_low": -0.0237029720508,
+          "mean": -0.00485657643192,
+          "n_branches": 26,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.00269167359885,
+          "ci_low": -0.0174972504417,
+          "mean": -0.00751463606371,
+          "n_branches": 26,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0714299682958,
+          "ci_low": -0.00681589293996,
+          "mean": 0.0310854176698,
+          "n_branches": 26,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.00760110917816,
+          "ci_low": -0.0412595940897,
+          "mean": -0.0146853505858,
+          "n_branches": 26,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.0192796857124,
+          "ci_low": -0.00245124245856,
+          "mean": 0.00796945377166,
+          "n_branches": 26,
+          "n_parents": 12,
+          "source": "disturbance+obs_dropout",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0370767608791,
+          "ci_low": -0.0169896378685,
+          "mean": 0.00954024003358,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.00710639602717,
+          "ci_low": -0.00917946089292,
+          "mean": -0.000991434896302,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.0385896315885,
+          "ci_low": -0.0064049913108,
+          "mean": 0.0145725819752,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0200114316384,
+          "ci_low": -0.00456400811587,
+          "mean": 0.00789018220098,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.0166366190261,
+          "ci_low": -0.0151207812341,
+          "mean": 0.000790161148943,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0186752321367,
+          "ci_low": -0.0127741379759,
+          "mean": 0.00273344437562,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.0076048421849,
+          "ci_low": -0.00618254342535,
+          "mean": 0.000655389842894,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0173183728049,
+          "ci_low": -0.0203370968985,
+          "mean": -0.00203395448941,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0445473837177,
+          "ci_low": -0.00268259728184,
+          "mean": 0.0211486274831,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.0166339638332,
+          "ci_low": 0.000126113488353,
+          "mean": 0.00801150241039,
+          "n_branches": 82,
+          "n_parents": 30,
+          "source": "disturbance+payload",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0283390549499,
+          "ci_low": 0.00296556800962,
+          "mean": 0.015317574034,
+          "n_branches": 19,
+          "n_parents": 11,
+          "source": "friction",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.0186990432773,
+          "ci_low": -0.0142969581284,
+          "mean": 0.00286250695072,
+          "n_branches": 19,
+          "n_parents": 11,
+          "source": "friction",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.0210109753148,
+          "ci_low": -0.0270050272855,
+          "mean": -0.00359295955784,
+          "n_branches": 19,
+          "n_parents": 11,
+          "source": "friction",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0231105937583,
+          "ci_low": -0.015671445419,
+          "mean": 0.00400710881133,
+          "n_branches": 19,
+          "n_parents": 11,
+          "source": "friction",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.0480869310131,
+          "ci_low": -0.0160237352582,
+          "mean": 0.0159360426414,
+          "n_branches": 19,
+          "n_parents": 11,
+          "source": "friction",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.055277311671,
+          "ci_low": -0.0216527234057,
+          "mean": 0.0181941101123,
+          "n_branches": 19,
+          "n_parents": 11,
+          "source": "friction",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.010572122254,
+          "ci_low": -0.0309852131587,
+          "mean": -0.00964566162893,
+          "n_branches": 19,
+          "n_parents": 11,
+          "source": "friction",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.00771623752657,
+          "ci_low": -0.0541978036436,
+          "mean": -0.0221876031067,
+          "n_branches": 19,
+          "n_parents": 11,
+          "source": "friction",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0035587110653,
+          "ci_low": -0.0527975391811,
+          "mean": -0.0244884232206,
+          "n_branches": 19,
+          "n_parents": 11,
+          "source": "friction",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.0122803024563,
+          "ci_low": -0.0174341449758,
+          "mean": -0.0025232134533,
+          "n_branches": 19,
+          "n_parents": 11,
+          "source": "friction",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0636931156875,
+          "ci_low": -0.0223428806648,
+          "mean": 0.0210802624141,
+          "n_branches": 21,
+          "n_parents": 15,
+          "source": "friction+obs_delay",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": -0.0146263381187,
+          "ci_low": -0.0396432512553,
+          "mean": -0.0277145527798,
+          "n_branches": 21,
+          "n_parents": 15,
+          "source": "friction+obs_delay",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": -0.0149672297853,
+          "ci_low": -0.0892249037452,
+          "mean": -0.0491043276151,
+          "n_branches": 21,
+          "n_parents": 15,
+          "source": "friction+obs_delay",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.016272126567,
+          "ci_low": -0.0234970094788,
+          "mean": -0.00312072642341,
+          "n_branches": 21,
+          "n_parents": 15,
+          "source": "friction+obs_delay",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": -0.0136567862452,
+          "ci_low": -0.104488554569,
+          "mean": -0.05319647067,
+          "n_branches": 21,
+          "n_parents": 15,
+          "source": "friction+obs_delay",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.013298818053,
+          "ci_low": -0.0323490122685,
+          "mean": -0.008255050132,
+          "n_branches": 21,
+          "n_parents": 15,
+          "source": "friction+obs_delay",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": -0.0126130446522,
+          "ci_low": -0.0448760930385,
+          "mean": -0.028366288534,
+          "n_branches": 21,
+          "n_parents": 15,
+          "source": "friction+obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0622983420621,
+          "ci_low": 0.00107638388183,
+          "mean": 0.0333116066681,
+          "n_branches": 21,
+          "n_parents": 15,
+          "source": "friction+obs_delay",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0161992955987,
+          "ci_low": -0.0540337165128,
+          "mean": -0.0157634566644,
+          "n_branches": 21,
+          "n_parents": 15,
+          "source": "friction+obs_delay",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": -0.00119637896696,
+          "ci_low": -0.057818710217,
+          "mean": -0.0255774321889,
+          "n_branches": 21,
+          "n_parents": 15,
+          "source": "friction+obs_delay",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0398255358014,
+          "ci_low": -0.049888828198,
+          "mean": -0.00467767837386,
+          "n_branches": 40,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.015226705359,
+          "ci_low": -0.0134532317499,
+          "mean": 0.000357136750088,
+          "n_branches": 40,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.0245582642517,
+          "ci_low": -0.0375967614207,
+          "mean": -0.00744039418541,
+          "n_branches": 40,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.00976940044067,
+          "ci_low": -0.0258520460822,
+          "mean": -0.00703720275294,
+          "n_branches": 40,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.019424153632,
+          "ci_low": -0.0328432045926,
+          "mean": -0.00657244582298,
+          "n_branches": 40,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0158793435661,
+          "ci_low": -0.0323513166801,
+          "mean": -0.0059023059881,
+          "n_branches": 40,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.00495447039611,
+          "ci_low": -0.0147840850028,
+          "mean": -0.00497351292577,
+          "n_branches": 40,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0212591464325,
+          "ci_low": -0.0302746151621,
+          "mean": -0.00563877012904,
+          "n_branches": 40,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0327806102173,
+          "ci_low": -0.0378295204253,
+          "mean": -0.0014732557886,
+          "n_branches": 40,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.015201453882,
+          "ci_low": -0.00664810536941,
+          "mean": 0.00400857997331,
+          "n_branches": 40,
+          "n_parents": 16,
+          "source": "friction+payload",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0181709208558,
+          "ci_low": -0.0381203928979,
+          "mean": -0.00973892285389,
+          "n_branches": 44,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.0119249691965,
+          "ci_low": -0.0143937423427,
+          "mean": 0.000333254536736,
+          "n_branches": 44,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.0135230924856,
+          "ci_low": -0.0125534207528,
+          "mean": -0.000174016013651,
+          "n_branches": 44,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0218358402071,
+          "ci_low": -0.0072600012435,
+          "mean": 0.00771174947567,
+          "n_branches": 44,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.0206413493985,
+          "ci_low": -0.00890010617595,
+          "mean": 0.00643099990416,
+          "n_branches": 44,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0182667350517,
+          "ci_low": -0.0069548814345,
+          "mean": 0.00568496182483,
+          "n_branches": 44,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.0112970272831,
+          "ci_low": -0.00937791375929,
+          "mean": 0.00106513723064,
+          "n_branches": 44,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0397950891672,
+          "ci_low": -0.00495406044308,
+          "mean": 0.0162393181402,
+          "n_branches": 44,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.020673158224,
+          "ci_low": -0.0227403518047,
+          "mean": -0.0013888223134,
+          "n_branches": 44,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.0180273664566,
+          "ci_low": 0.00450375094598,
+          "mean": 0.0112069782638,
+          "n_branches": 44,
+          "n_parents": 23,
+          "source": "nominal",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0650888153508,
+          "ci_low": -0.00544357457246,
+          "mean": 0.0286615904562,
+          "n_branches": 14,
+          "n_parents": 8,
+          "source": "obs_delay",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.00555416591274,
+          "ci_low": -0.0307188846404,
+          "mean": -0.0128678374193,
+          "n_branches": 14,
+          "n_parents": 8,
+          "source": "obs_delay",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.00482379938858,
+          "ci_low": -0.068639064127,
+          "mean": -0.0272321864438,
+          "n_branches": 14,
+          "n_parents": 8,
+          "source": "obs_delay",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0126741876339,
+          "ci_low": -0.0353028421949,
+          "mean": -0.0122528363547,
+          "n_branches": 14,
+          "n_parents": 8,
+          "source": "obs_delay",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.0140300850589,
+          "ci_low": -0.0364228452406,
+          "mean": -0.0102960336013,
+          "n_branches": 14,
+          "n_parents": 8,
+          "source": "obs_delay",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.021959630377,
+          "ci_low": -0.0149400588293,
+          "mean": 0.0027775194385,
+          "n_branches": 14,
+          "n_parents": 8,
+          "source": "obs_delay",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.0124187376075,
+          "ci_low": -0.0247852630156,
+          "mean": -0.00607273569242,
+          "n_branches": 14,
+          "n_parents": 8,
+          "source": "obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.032347524883,
+          "ci_low": -0.0570099578023,
+          "mean": -0.0144333933095,
+          "n_branches": 14,
+          "n_parents": 8,
+          "source": "obs_delay",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0332379726897,
+          "ci_low": -0.0619596679815,
+          "mean": -0.0150293539421,
+          "n_branches": 14,
+          "n_parents": 8,
+          "source": "obs_delay",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.0107543727577,
+          "ci_low": -0.0349915095513,
+          "mean": -0.0111568465709,
+          "n_branches": 14,
+          "n_parents": 8,
+          "source": "obs_delay",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0668638231401,
+          "ci_low": -0.0396881640117,
+          "mean": 0.0120438837367,
+          "n_branches": 21,
+          "n_parents": 10,
+          "source": "obs_dropout",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.0107470782262,
+          "ci_low": -0.0170136960188,
+          "mean": -0.00314095081122,
+          "n_branches": 21,
+          "n_parents": 10,
+          "source": "obs_dropout",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.012120752031,
+          "ci_low": -0.0645054168073,
+          "mean": -0.0225475232139,
+          "n_branches": 21,
+          "n_parents": 10,
+          "source": "obs_dropout",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0178277992893,
+          "ci_low": -0.0196712083931,
+          "mean": -0.000305176455174,
+          "n_branches": 21,
+          "n_parents": 10,
+          "source": "obs_dropout",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.00652337934709,
+          "ci_low": -0.059527632317,
+          "mean": -0.0268812330226,
+          "n_branches": 21,
+          "n_parents": 10,
+          "source": "obs_dropout",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0294223642332,
+          "ci_low": -0.00418787371092,
+          "mean": 0.012914333436,
+          "n_branches": 21,
+          "n_parents": 10,
+          "source": "obs_dropout",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.00161096569997,
+          "ci_low": -0.0129626388535,
+          "mean": -0.00561695990842,
+          "n_branches": 21,
+          "n_parents": 10,
+          "source": "obs_dropout",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0662333134603,
+          "ci_low": 0.0106268663439,
+          "mean": 0.0391246400661,
+          "n_branches": 21,
+          "n_parents": 10,
+          "source": "obs_dropout",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0477055121207,
+          "ci_low": -0.0234858254133,
+          "mean": 0.00943413293553,
+          "n_branches": 21,
+          "n_parents": 10,
+          "source": "obs_dropout",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": -0.00334105361773,
+          "ci_low": -0.0147861984069,
+          "mean": -0.00899853199319,
+          "n_branches": 21,
+          "n_parents": 10,
+          "source": "obs_dropout",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.028723621469,
+          "ci_low": -0.00722573845029,
+          "mean": 0.0116270614162,
+          "n_branches": 7,
+          "n_parents": 7,
+          "source": "payload",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.029745563989,
+          "ci_low": 0.00336557719958,
+          "mean": 0.0155835729102,
+          "n_branches": 7,
+          "n_parents": 7,
+          "source": "payload",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.0315852310938,
+          "ci_low": -0.0521181657808,
+          "mean": -0.00615838118815,
+          "n_branches": 7,
+          "n_parents": 7,
+          "source": "payload",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.036121267309,
+          "ci_low": -0.023592863726,
+          "mean": 0.00515087902323,
+          "n_branches": 7,
+          "n_parents": 7,
+          "source": "payload",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.0468828595463,
+          "ci_low": -0.0419170444685,
+          "mean": 0.00187602714148,
+          "n_branches": 7,
+          "n_parents": 7,
+          "source": "payload",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0188353351615,
+          "ci_low": 0.00444847440794,
+          "mean": 0.0115210011547,
+          "n_branches": 7,
+          "n_parents": 7,
+          "source": "payload",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.0118399807042,
+          "ci_low": -0.020225044981,
+          "mean": -0.00308848140686,
+          "n_branches": 7,
+          "n_parents": 7,
+          "source": "payload",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0142592561352,
+          "ci_low": -0.030500667597,
+          "mean": -0.008245092296,
+          "n_branches": 7,
+          "n_parents": 7,
+          "source": "payload",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0294519996979,
+          "ci_low": -0.0269376955379,
+          "mean": 0.00252556308128,
+          "n_branches": 7,
+          "n_parents": 7,
+          "source": "payload",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.0352247370883,
+          "ci_low": 0.0094540551747,
+          "mean": 0.0206320810609,
+          "n_branches": 7,
+          "n_parents": 7,
+          "source": "payload",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        }
+      ],
+      "nodes": [
+        "actuator_strength",
+        "actuator_strength+obs_delay",
+        "actuator_strength:2+obs_delay:2|A",
+        "actuator_strength:2|A",
+        "disturbance",
+        "disturbance+obs_delay",
+        "disturbance+obs_dropout",
+        "disturbance+payload",
+        "disturbance:2+payload:2|A",
+        "disturbance:2|A",
+        "friction",
+        "friction+obs_delay",
+        "friction+payload",
+        "friction:2+payload:2|A",
+        "friction:2|A",
+        "nominal",
+        "nominal|A",
+        "obs_delay",
+        "obs_delay:2|A",
+        "obs_dropout",
+        "obs_dropout:2|A",
+        "payload",
+        "payload:2|A"
+      ]
+    },
+    "Tadj_dev": {
+      "edges": [
+        {
+          "ci_high": 0.0638913308633,
+          "ci_low": -0.0141379237421,
+          "mean": 0.0248767035606,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.0267865467345,
+          "ci_low": 0.00712637618142,
+          "mean": 0.016956461458,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": -0.0131214154648,
+          "ci_low": -0.107028282456,
+          "mean": -0.0600748489604,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.105843019189,
+          "ci_low": -0.0316974875183,
+          "mean": 0.0370727658354,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": -0.0314356580371,
+          "ci_low": -0.292439105029,
+          "mean": -0.161937381533,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0104572511004,
+          "ci_low": -0.00119325418692,
+          "mean": 0.00463199845674,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0846000701385,
+          "ci_low": -0.125259258386,
+          "mean": -0.0203295941237,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.015906173961,
+          "ci_low": -0.000412889131891,
+          "mean": 0.00774664241455,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.0188005739781,
+          "ci_low": -0.0496500016302,
+          "mean": -0.0154247138261,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": -0.0212774658121,
+          "ci_low": -0.0393672807023,
+          "mean": -0.0303223732572,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": -0.00537196338725,
+          "ci_low": -0.0293065815564,
+          "mean": -0.0203778075394,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.0332591295113,
+          "ci_low": -0.006133260756,
+          "mean": 0.0157601220779,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.00456661903561,
+          "ci_low": -0.0177830125931,
+          "mean": -0.003747787359,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.0993384676208,
+          "ci_low": -0.0367401655853,
+          "mean": 0.0166931004278,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0886183131644,
+          "ci_low": -0.0272582149283,
+          "mean": 0.0147561046416,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.020991542717,
+          "ci_low": -0.0165339270353,
+          "mean": 0.00568648912355,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.100979627134,
+          "ci_low": -0.042378532191,
+          "mean": 0.0349902142491,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0940621051915,
+          "ci_low": 0.0126751881844,
+          "mean": 0.0444828347647,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.0161471939338,
+          "ci_low": -0.00524482971081,
+          "mean": 0.00698287311309,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.0806279408913,
+          "ci_low": -0.051755700544,
+          "mean": -0.00644630180313,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.02237365184,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": 0.0715584625397,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.00866159214494,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": 0.0106016734623,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.151530064477,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": 0.00187928198231,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.134012726194,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.0106796532161,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.0683992206029,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.0563431977247,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.0256065282915,
+          "ci_low": -0.0426321652693,
+          "mean": -0.00313819475711,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.0168931292865,
+          "ci_low": -0.048899489795,
+          "mean": -0.0202858123132,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.0270272066754,
+          "ci_low": -0.0199961133468,
+          "mean": 0.00539366738169,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.0796722699816,
+          "ci_low": -0.0248539100797,
+          "mean": 0.027409179951,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.055557348189,
+          "ci_low": -0.210399626016,
+          "mean": -0.0774211389135,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0165007905495,
+          "ci_low": -0.0388505699813,
+          "mean": -0.00738022422329,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0625707867889,
+          "ci_low": -0.0956174816318,
+          "mean": -0.0165233474215,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0738044354487,
+          "ci_low": 0.0120718507823,
+          "mean": 0.0429381431155,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.121991375442,
+          "ci_low": 0.0145996269617,
+          "mean": 0.0682955012018,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.0848526481384,
+          "ci_low": -0.0587455108191,
+          "mean": 0.0130535686596,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.058108178592,
+          "ci_low": 0.00048489459687,
+          "mean": 0.0345017494833,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.026114249491,
+          "ci_low": -0.0222880864456,
+          "mean": 0.00255378062005,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": -0.00461539176212,
+          "ci_low": -0.041762838539,
+          "mean": -0.0217020271996,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.114100586978,
+          "ci_low": -0.0271798647588,
+          "mean": 0.0434603611095,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0412872555317,
+          "ci_low": -0.0638499911688,
+          "mean": -0.00860064489918,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0253698278827,
+          "ci_low": -0.0273086268048,
+          "mean": -0.00312064408552,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.109567916884,
+          "ci_low": -0.024788601577,
+          "mean": 0.0477301811888,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0290787701804,
+          "ci_low": -0.0104489700969,
+          "mean": 0.00819495139643,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.0285261632246,
+          "ci_low": -0.063320533083,
+          "mean": -0.0161592569127,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": -0.0198415024247,
+          "ci_low": -0.0612499078199,
+          "mean": -0.037783662659,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": -0.00140662409709,
+          "ci_low": -0.0265750964869,
+          "mean": -0.0128523134831,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.025648419046,
+          "ci_low": -0.0192541542004,
+          "mean": 0.00271049420087,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.0140857977069,
+          "ci_low": -0.0167348583506,
+          "mean": -0.00223214540638,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.00737090112857,
+          "ci_low": -0.0499979918968,
+          "mean": -0.0180974892554,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0383806387873,
+          "ci_low": -0.0479553265666,
+          "mean": -0.00163256147515,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0140883761106,
+          "ci_low": -0.0226396574087,
+          "mean": -0.0043405181858,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0234213544294,
+          "ci_low": -0.053988860089,
+          "mean": -0.0157600595567,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0175726349028,
+          "ci_low": -0.00468094139915,
+          "mean": 0.00547709043874,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.0357724196985,
+          "ci_low": -0.0329405291246,
+          "mean": -0.000940746993181,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.0201136726289,
+          "ci_low": -0.0544148114219,
+          "mean": -0.0173533639555,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.0558612545471,
+          "ci_low": 0.0246064167086,
+          "mean": 0.0402338356279,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": -0.0315937448096,
+          "ci_low": -0.0743430300053,
+          "mean": -0.0529683874075,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.00349512434235,
+          "ci_low": -0.0269268014104,
+          "mean": -0.011715838534,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.0513638288679,
+          "ci_low": -0.0178354005809,
+          "mean": 0.0167642141435,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0982654136414,
+          "ci_low": 0.056373838385,
+          "mean": 0.0773196260132,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": -0.00348359668224,
+          "ci_low": -0.0116249606584,
+          "mean": -0.00755427867032,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0662624227273,
+          "ci_low": 0.00870141026542,
+          "mean": 0.0374819164964,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0512375542424,
+          "ci_low": 0.00133722841322,
+          "mean": 0.0262873913278,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.0376851600146,
+          "ci_low": -0.0587219076718,
+          "mean": -0.0105183738286,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": -0.0344450842263,
+          "ci_low": -0.0367459757231,
+          "mean": -0.0355955299747,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.0252943546757,
+          "ci_low": 0.00248270037708,
+          "mean": 0.0138885275264,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.0956092810594,
+          "ci_low": 0.0223372008546,
+          "mean": 0.058973240957,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.0585364883299,
+          "ci_low": -0.00154709914205,
+          "mean": 0.0284946945939,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": -0.0164582869714,
+          "ci_low": -0.0475469626292,
+          "mean": -0.0320026248003,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0638217220138,
+          "ci_low": -0.037690416488,
+          "mean": 0.0130656527629,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.00940350744288,
+          "ci_low": -0.0278790287539,
+          "mean": -0.00923776065551,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0114824447087,
+          "ci_low": -0.10237605567,
+          "mean": -0.0454468054806,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0547317589669,
+          "ci_low": 0.0491531245026,
+          "mean": 0.0519424417348,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.0709227647424,
+          "ci_low": -0.130922486649,
+          "mean": -0.0299998609533,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.104768376339,
+          "ci_low": -0.0213321292939,
+          "mean": 0.0417181235225,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.0617252200842,
+          "ci_low": -0.0159688342639,
+          "mean": 0.0187127102978,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.0128964952284,
+          "ci_low": -0.00782506073976,
+          "mean": 0.00359642707764,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": -0.011401831003,
+          "ci_low": -0.0604762345432,
+          "mean": -0.0336034851491,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.0680001935966,
+          "ci_low": -0.0405603292574,
+          "mean": 0.009564039575,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0285675990257,
+          "ci_low": -0.0629165162781,
+          "mean": -0.0184344090825,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0270383057703,
+          "ci_low": -0.0286204336134,
+          "mean": -0.000791063921555,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.074173683007,
+          "ci_low": -0.0403558182335,
+          "mean": 0.0231906399755,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0141260122887,
+          "ci_low": -0.00268794030894,
+          "mean": 0.00408683606266,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.0283217020972,
+          "ci_low": -0.0657726544282,
+          "mean": -0.0224395294486,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.0884929229086,
+          "ci_low": -0.0495726645101,
+          "mean": 0.0139817667472,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.00303570113301,
+          "ci_low": 0.0,
+          "mean": 0.00101190037767,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.000219813392327,
+          "ci_low": 0.0,
+          "mean": 7.32711307757e-05,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.00562337078238,
+          "ci_low": 0.0,
+          "mean": 0.00187445692746,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.00534615546006,
+          "ci_low": 0.0,
+          "mean": 0.00178205182002,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0040830978612,
+          "ci_low": 0.0,
+          "mean": 0.0013610326204,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": 0.0,
+          "ci_low": -0.00093417469985,
+          "mean": -0.000311391566617,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.00838434266871,
+          "ci_low": 0.0,
+          "mean": 0.00279478088957,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": 0.0,
+          "ci_low": -0.00375695574226,
+          "mean": -0.00125231858075,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.0,
+          "ci_low": -0.00236942213975,
+          "mean": -0.000789807379917,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.00936273640464,
+          "ci_low": 0.0,
+          "mean": 0.00312091213488,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": 0.0472969347642,
+          "ci_low": 0.0332609099854,
+          "mean": 0.0402789223748,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": 0.00392735361713,
+          "ci_low": -0.051078186424,
+          "mean": -0.0235754164034,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": 0.0426616994829,
+          "ci_low": 0.0240814225847,
+          "mean": 0.0333715610338,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": 0.244560556505,
+          "ci_low": 0.0761366851488,
+          "mean": 0.160348620827,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": 0.0940909114688,
+          "ci_low": 0.0443700318053,
+          "mean": 0.069230471637,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": -0.00717693272328,
+          "ci_low": -0.0327028571542,
+          "mean": -0.0199398949388,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0688840406004,
+          "ci_low": -0.0326428324685,
+          "mean": 0.0181206040659,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": -0.000812914074295,
+          "ci_low": -0.0216282699569,
+          "mean": -0.0112205920156,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": 0.0850797934548,
+          "ci_low": 0.0496314990367,
+          "mean": 0.0673556462457,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": 0.0749852912628,
+          "ci_low": 0.045287757957,
+          "mean": 0.0601365246099,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": 0.0564138101319,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "actuator_strength:2+friction:2|A",
+          "target_label": "actuator_strength+friction@2,2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.0427520413207,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "actuator_strength:3|A",
+          "target_label": "actuator_strength@3"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.0189248579251,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "disturbance:3|A",
+          "target_label": "disturbance@3"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": 0.033584609273,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "friction:2+obs_dropout:2|A",
+          "target_label": "friction+obs_dropout@2,2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.0918320365141,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "friction:3|A",
+          "target_label": "friction@3"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.00211548940192,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": 0.00535233321008,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "obs_delay:2+payload:2|A",
+          "target_label": "obs_delay+payload@2,2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": 0.0123593081387,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "obs_delay:3|A",
+          "target_label": "obs_delay@3"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.0987858707819,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "obs_dropout:3|A",
+          "target_label": "obs_dropout@3"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.00871169540154,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "payload:3|A",
+          "target_label": "payload@3"
+        }
+      ],
+      "nodes": [
+        "actuator_strength",
+        "actuator_strength+obs_delay",
+        "actuator_strength:2+friction:2|A",
+        "actuator_strength:3|A",
+        "disturbance",
+        "disturbance+obs_delay",
+        "disturbance+obs_dropout",
+        "disturbance+payload",
+        "disturbance:3|A",
+        "friction",
+        "friction+obs_delay",
+        "friction+payload",
+        "friction:2+obs_dropout:2|A",
+        "friction:3|A",
+        "nominal",
+        "nominal|A",
+        "obs_delay:2+payload:2|A",
+        "obs_delay:3|A",
+        "obs_dropout",
+        "obs_dropout:3|A",
+        "payload",
+        "payload:3|A"
+      ]
+    },
+    "Tadj_probe": {
+      "edges": [
+        {
+          "ci_high": 0.141896685286,
+          "ci_low": 0.0454183040176,
+          "mean": 0.0936574946518,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.00190308769721,
+          "ci_low": 0.00147244492646,
+          "mean": 0.00168776631183,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": -0.0531988416953,
+          "ci_low": -0.0559162307417,
+          "mean": -0.0545575362185,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0105728235764,
+          "ci_low": 0.00123350069232,
+          "mean": 0.00590316213436,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.0776240687088,
+          "ci_low": -0.0186893559566,
+          "mean": 0.0294673563761,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": -0.00326223456288,
+          "ci_low": -0.0468246926806,
+          "mean": -0.0250434636217,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.0196871175817,
+          "ci_low": -0.0427049211665,
+          "mean": -0.0115089017924,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0625603964896,
+          "ci_low": -0.06414356309,
+          "mean": -0.0007915833002,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.135993318263,
+          "ci_low": -0.0939981897342,
+          "mean": 0.0209975642644,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": -0.0166591200327,
+          "ci_low": -0.0222868755343,
+          "mean": -0.0194729977835,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "actuator_strength",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.134355654783,
+          "ci_low": 0.0156546836514,
+          "mean": 0.0681190552946,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.0214753623322,
+          "ci_low": -0.009463493382,
+          "mean": 0.00565129732683,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": -0.0281561456468,
+          "ci_low": -0.145100870401,
+          "mean": -0.0807108507991,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.00503763361745,
+          "ci_low": -0.00447183588885,
+          "mean": 0.000834206943817,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": -0.00330533353145,
+          "ci_low": -0.0384894296182,
+          "mean": -0.0254752501488,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0306277876335,
+          "ci_low": -0.0390780517092,
+          "mean": -0.00806260384182,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.0461690077973,
+          "ci_low": 0.00704463213147,
+          "mean": 0.0218986560369,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.107940473839,
+          "ci_low": -0.00733013171678,
+          "mean": 0.0672721277474,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0331694681423,
+          "ci_low": -0.0200640643972,
+          "mean": 0.00623906945429,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.00906079276573,
+          "ci_low": -0.0167780198463,
+          "mean": -0.00204687147795,
+          "n_branches": 6,
+          "n_parents": 3,
+          "source": "actuator_strength+obs_delay",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": 0.0957922850481,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.00672315947008,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.097949639018,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.0003970785113,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.00706136457959,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.045544494994,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.00431942929619,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": 0.0783487470707,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.00657600845865,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.101925304305,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "disturbance",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.117990611985,
+          "ci_low": -0.0476359605997,
+          "mean": 0.0195461858178,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.00431309345979,
+          "ci_low": -0.0082616776782,
+          "mean": -0.00197429210921,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.0350865230518,
+          "ci_low": -0.0682945779372,
+          "mean": -0.0200383979228,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": -0.00724611792782,
+          "ci_low": -0.0341208397559,
+          "mean": -0.0199521672668,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.0443251514947,
+          "ci_low": -0.0177190332362,
+          "mean": 0.0133030591293,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0397621538425,
+          "ci_low": -0.0255076859035,
+          "mean": 0.00137779824771,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.0274860689893,
+          "ci_low": -0.0401998723513,
+          "mean": -0.0083635970859,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0637577965662,
+          "ci_low": -0.0749179792099,
+          "mean": 0.012784844698,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.040599048421,
+          "ci_low": -0.0862550295705,
+          "mean": -0.035276858628,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": -7.6763242375e-05,
+          "ci_low": -0.0516546674963,
+          "mean": -0.0216447640121,
+          "n_branches": 4,
+          "n_parents": 4,
+          "source": "disturbance+obs_delay",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.145230532663,
+          "ci_low": 0.0228788382942,
+          "mean": 0.0899187243984,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.0121535521924,
+          "ci_low": -0.0145552248729,
+          "mean": -0.00380475113257,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.0194677662582,
+          "ci_low": -0.0509123796095,
+          "mean": -0.016145839474,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.00378873039786,
+          "ci_low": -0.022796400994,
+          "mean": -0.00806743962943,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.00492053767032,
+          "ci_low": -0.0272704501615,
+          "mean": -0.0111749562456,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0227282883836,
+          "ci_low": -0.0295770158554,
+          "mean": -0.00585497345199,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.0187364832837,
+          "ci_low": -0.0295153869109,
+          "mean": -0.00394098457923,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0628409836382,
+          "ci_low": -0.075306729169,
+          "mean": -0.00687803348686,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.110983520149,
+          "ci_low": -0.00250656320457,
+          "mean": 0.0465192940627,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.00643690341703,
+          "ci_low": -0.0321768302964,
+          "mean": -0.0129738891446,
+          "n_branches": 9,
+          "n_parents": 5,
+          "source": "disturbance+obs_dropout",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0434206402992,
+          "ci_low": -0.0144254448186,
+          "mean": 0.0144813120822,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.037474158546,
+          "ci_low": -0.0105259081573,
+          "mean": 0.0113062180204,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.0213396208757,
+          "ci_low": -0.0320035333534,
+          "mean": -0.00631607306761,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0167781873935,
+          "ci_low": -0.0133270861667,
+          "mean": 0.000703263886351,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.0127092764858,
+          "ci_low": -0.0310897221712,
+          "mean": -0.00848970654506,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0175648428329,
+          "ci_low": -0.0310363139703,
+          "mean": -0.00700907063264,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.0104565037721,
+          "ci_low": -0.0146189434424,
+          "mean": -0.0028294854928,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0187102938213,
+          "ci_low": -0.0582521969353,
+          "mean": -0.0204276655575,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.068120655262,
+          "ci_low": 0.00925513770799,
+          "mean": 0.0370970922205,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.0188554107278,
+          "ci_low": -0.00748396530259,
+          "mean": 0.00446951412389,
+          "n_branches": 24,
+          "n_parents": 12,
+          "source": "disturbance+payload",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0446594944691,
+          "ci_low": 0.00523679649325,
+          "mean": 0.0249481454812,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": -0.0019146660022,
+          "ci_low": -0.00551540452136,
+          "mean": -0.00371503526178,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.0255022000562,
+          "ci_low": -0.0820544759345,
+          "mean": -0.0282761379392,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0503627009504,
+          "ci_low": -0.0659032833417,
+          "mean": -0.00777029119567,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.0145122928265,
+          "ci_low": -0.0120261786311,
+          "mean": 0.00124305709768,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0105903146688,
+          "ci_low": 0.00409703366595,
+          "mean": 0.00734367416738,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.0048352356959,
+          "ci_low": -0.0187282234132,
+          "mean": -0.00694649385865,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0312187364067,
+          "ci_low": 0.0155746642546,
+          "mean": 0.0233967003306,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0416711141739,
+          "ci_low": -0.0762436855445,
+          "mean": -0.0172862856853,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": -0.00420091363598,
+          "ci_low": -0.0376585839347,
+          "mean": -0.0209297487853,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "friction",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0412566459378,
+          "ci_low": -0.0212175251111,
+          "mean": 0.0100195604133,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.0945150320792,
+          "ci_low": 0.00744716213523,
+          "mean": 0.0509810971072,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.0182853096258,
+          "ci_low": -0.0110417607331,
+          "mean": 0.00362177444635,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0799420002664,
+          "ci_low": -0.00883365929821,
+          "mean": 0.0355541704841,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": -0.0334831740183,
+          "ci_low": -0.0453381143206,
+          "mean": -0.0394106441694,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.00961073028581,
+          "ci_low": -0.0964970301567,
+          "mean": -0.0434431499354,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.0382730936114,
+          "ci_low": -0.0237301562462,
+          "mean": 0.0072714686826,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0425945212809,
+          "ci_low": 0.0174626536603,
+          "mean": 0.0300285874706,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": -0.00712974385965,
+          "ci_low": -0.0760769350256,
+          "mean": -0.0416033394426,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.0177854180291,
+          "ci_low": 0.0165359841689,
+          "mean": 0.017160701099,
+          "n_branches": 2,
+          "n_parents": 2,
+          "source": "friction+obs_delay",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0683172421297,
+          "ci_low": -0.048778839484,
+          "mean": 0.00692373597337,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.0019074137188,
+          "ci_low": -0.0245795531576,
+          "mean": -0.00778326530913,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.00731852907103,
+          "ci_low": -0.0356075903731,
+          "mean": -0.0128856272565,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0234477424876,
+          "ci_low": -0.0191951082425,
+          "mean": 0.00272794852089,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.04065050009,
+          "ci_low": -0.0271294575407,
+          "mean": 0.00924876539802,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.023801216845,
+          "ci_low": -0.0260652468307,
+          "mean": -0.000231201184491,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": -0.00385921521747,
+          "ci_low": -0.0127847753242,
+          "mean": -0.00875398172946,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0142258167892,
+          "ci_low": -0.0481838878478,
+          "mean": -0.00983047179768,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0513179811938,
+          "ci_low": -0.0532905230611,
+          "mean": 0.00419568865181,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.0132213933758,
+          "ci_low": -0.0306446384586,
+          "mean": -0.00797367356155,
+          "n_branches": 16,
+          "n_parents": 5,
+          "source": "friction+payload",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.0,
+          "ci_low": -0.00844663250029,
+          "mean": -0.00281554416676,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.00225012325066,
+          "ci_low": 0.0,
+          "mean": 0.000750041083552,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.0,
+          "ci_low": -0.0018410450986,
+          "mean": -0.000613681699533,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0,
+          "ci_low": -0.000201511475216,
+          "mean": -6.71704917388e-05,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.00427792559477,
+          "ci_low": 0.0,
+          "mean": 0.00142597519826,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.00184398264534,
+          "ci_low": 0.0,
+          "mean": 0.000614660881781,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.00046933768744,
+          "ci_low": 0.0,
+          "mean": 0.000156445895813,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.0,
+          "ci_low": -0.0109157702156,
+          "mean": -0.00363859007186,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0,
+          "ci_low": -0.00430769485241,
+          "mean": -0.00143589828414,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.00239299790479,
+          "ci_low": 0.0,
+          "mean": 0.000797665968262,
+          "n_branches": 37,
+          "n_parents": 21,
+          "source": "nominal",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": 0.112850134285,
+          "ci_low": 0.0132844265819,
+          "mean": 0.0630672804335,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": 0.0356685643998,
+          "ci_low": 0.00261032440579,
+          "mean": 0.0191394444028,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": 0.026823357921,
+          "ci_low": 0.00787966398596,
+          "mean": 0.0173515109535,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": 0.0227670066733,
+          "ci_low": -0.00170273413145,
+          "mean": 0.0105321362709,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": 0.0156685064924,
+          "ci_low": -0.0102281262144,
+          "mean": 0.00272019013899,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": 0.0256684973009,
+          "ci_low": -0.0110839498403,
+          "mean": 0.00729227373028,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": 0.00330118302305,
+          "ci_low": -0.00558996175723,
+          "mean": -0.00114438936709,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": 0.121930436612,
+          "ci_low": -0.0957048669832,
+          "mean": 0.0131127848144,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": 0.0246572254139,
+          "ci_low": -0.0721416988939,
+          "mean": -0.02374223674,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": 0.0146487244225,
+          "ci_low": -0.0018221454905,
+          "mean": 0.006413289466,
+          "n_branches": 3,
+          "n_parents": 2,
+          "source": "obs_dropout",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": 0.0252094396574,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "actuator_strength:2+obs_delay:2|A",
+          "target_label": "actuator_strength+obs_delay@2,2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": 0.0129825812667,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "actuator_strength:2|A",
+          "target_label": "actuator_strength@2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.0196118330704,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "disturbance:2+payload:2|A",
+          "target_label": "disturbance+payload@2,2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.0810864665886,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "disturbance:2|A",
+          "target_label": "disturbance@2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": 0.059899710174,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "friction:2+payload:2|A",
+          "target_label": "friction+payload@2,2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.0474524129603,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "friction:2|A",
+          "target_label": "friction@2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.0244855441814,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "nominal|A",
+          "target_label": "nominal"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.000992557190783,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "obs_delay:2|A",
+          "target_label": "obs_delay@2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": 0.0276533658124,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "obs_dropout:2|A",
+          "target_label": "obs_dropout@2"
+        },
+        {
+          "ci_high": null,
+          "ci_low": null,
+          "mean": -0.00246015523439,
+          "n_branches": 1,
+          "n_parents": 1,
+          "source": "payload",
+          "target": "payload:2|A",
+          "target_label": "payload@2"
+        }
+      ],
+      "nodes": [
+        "actuator_strength",
+        "actuator_strength+obs_delay",
+        "actuator_strength:2+obs_delay:2|A",
+        "actuator_strength:2|A",
+        "disturbance",
+        "disturbance+obs_delay",
+        "disturbance+obs_dropout",
+        "disturbance+payload",
+        "disturbance:2+payload:2|A",
+        "disturbance:2|A",
+        "friction",
+        "friction+obs_delay",
+        "friction+payload",
+        "friction:2+payload:2|A",
+        "friction:2|A",
+        "nominal",
+        "nominal|A",
+        "obs_delay:2|A",
+        "obs_dropout",
+        "obs_dropout:2|A",
+        "payload",
+        "payload:2|A"
+      ]
+    }
+  },
+  "label": "mujoco-cpu pilot (study mujoco-pilot-e1d9ce273f25)",
+  "study": "mujoco-pilot-e1d9ce273f25"
+}

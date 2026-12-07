@@ -1,0 +1,6 @@
+# Simulation tooling for /test5/ (see sim/README.md). Rebuilt locally, never served.
+sim/.venv/
+sim/.cache/
+sim/out/
+__pycache__/
+.DS_Store

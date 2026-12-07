@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Rishabh Thakur">
+  <meta name="description" content="Explore the interactive 3D CAD assembly of Purple Emperor, our robot for the 2024–2025 FIRST Tech Challenge INTO THE DEEP season.">
+  <meta name="theme-color" content="#0E0E0F">
+  <meta name="color-scheme" content="dark">
+  <title>Purple Emperor — Rishabh Thakur</title>
+  <link rel="canonical" href="https://rishabht.com/test5/projects/purple-emperor/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/test5/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/test5/css/site.css?v=1">
+  <link rel="stylesheet" href="/test5/css/page.css?v=1">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/test5/js/site.js?v=1" defer></script>
+  <script type="module" src="/test5/projects/cupid/viewer.js?v=32"></script>
+</head>
+<body class="subpage">
+  <a class="skip-link" href="#project-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/test5/">Rishabh Thakur</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/test5/#work">Work</a>
+      <a href="/test5/#projects" aria-current="page">Projects</a>
+      <a href="/test5/#notes">Notes</a>
+      <a href="/test5/#coursework">Coursework</a>
+      <a href="/test5/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page project-detail project-brief" id="project-content" aria-labelledby="project-heading">
+    <a class="project-back" href="../"><span class="arrow-left" aria-hidden="true">←</span> Projects</a>
+    <div class="brief-overview">
+      <header class="project-header">
+        <h1 class="page-heading" id="project-heading" style="view-transition-name: title-purple">Purple Emperor</h1>
+        <p class="project-lead">FTC Into the Deep Season 2024-2025</p>
+      </header>
+      <div class="brief-cad">
+        <dialog class="cad-stage" id="cad-stage" open role="region" aria-label="Purple Emperor 3D model">
+          <span class="cad-label">3D CAD</span>
+          <model-viewer id="cupid-viewer" data-src="purple-emperor.glb?v=32" poster="purple-emperor.webp?v=32"
+            alt="Interactive 3D CAD assembly of the Purple Emperor robot. Drag to rotate, scroll or pinch to zoom, and use arrow keys to orbit."
+            auto-rotate-delay="0" rotation-per-second="20deg"
+            camera-controls touch-action="pan-y" interaction-prompt="none"
+            camera-orbit="35deg 68deg 125%" field-of-view="35deg" min-camera-orbit="auto 5deg 20%" max-camera-orbit="auto 175deg 250%"
+            shadow-intensity="0.5" shadow-softness="0.8" exposure="1.1" environment-image="neutral" loading="eager">
+            <div slot="progress-bar" class="cad-progress" id="cad-progress">
+              <p id="cad-loading" role="status">Loading CAD…</p>
+              <div class="cad-progress-track"><span id="cad-progress-fill"></span></div>
+            </div>
+          </model-viewer>
+          <div class="cad-toolbar" aria-label="Model controls">
+            <button type="button" id="rotate-model" aria-label="Auto-rotate" title="Auto-rotate" aria-pressed="false" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7a9 9 0 0 0-15-2L3 7m0-4v4h4M4 17a9 9 0 0 0 15 2l2-2m0 4v-4h-4"/><path class="rotation-play" d="m10 8 6 4-6 4Z"/><g class="rotation-pause" hidden><path d="M10 8v8M14 8v8"/></g></svg>
+            </button>
+            <button type="button" id="reset-model" aria-label="Reset view" title="Reset view" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 7.4M3 4v7h7"/></svg>
+            </button>
+            <button type="button" id="expand-model" aria-label="Full screen" title="Full screen" aria-expanded="false" aria-controls="cad-stage">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="expand-corners" d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><path class="collapse-corners" d="M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5" hidden/></svg>
+            </button>
+          </div>
+        </dialog>
+        <div class="cad-caption">
+          <p>Drag to orbit · Scroll or pinch to zoom</p>
+        </div>
+        <p class="cad-error" id="cad-error" hidden role="status">The 3D model couldn’t load. <button type="button" id="retry-model">Try again</button></p>
+      </div>
+    </div>
+
+  </main>
+  <footer class="site-footer page-footer">
+    <p>© 2026 Rishabh Thakur</p>
+    <nav class="footer-links" aria-label="Elsewhere">
+      <a href="https://github.com/rishabht22" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/rishabhthakur0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:rishabh.thakur@berkeley.edu">Email</a>
+    </nav>
+    <p data-clock aria-label="Local time in Berkeley"></p>
+  </footer>
+</body>
+</html>

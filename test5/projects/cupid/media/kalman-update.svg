@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 364" width="560" height="364" role="img" aria-labelledby="title description">
+  <title id="title">Scalar Kalman measurement update</title>
+  <desc id="description">The corrected estimate peaks between the prediction and measurement, closer to the narrower measurement. It has less uncertainty than either input.</desc>
+  <rect width="560" height="364" fill="#151516"/>
+  <g fill="none" stroke="#5a5d65" stroke-width="1.5">
+    <path d="M54 38v216h470"/>
+    <path d="M54 190h470m-470-64h470m-470-64h470" stroke-opacity=".32"/>
+  </g>
+  <g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M54 246.6 C61.3 244.7 68.7 242.1 76.0 238.7 C98.0 228.5 120.0 208.3 142.0 185.5 C164.0 162.7 186.0 141.1 208.0 141.1 C230.0 141.1 252.0 162.7 274.0 185.5 C296.0 208.3 318.0 228.5 340.0 238.7 C362.0 248.9 384.0 251.5 406.0 252.7 C445.3 255.0 484.7 254.0 524.0 254.0" stroke="#85adff" stroke-dasharray="10 7"/>
+    <path d="M54 254.0 C111.3 254.0 168.7 258.5 226.0 252.3 C242.0 250.6 258.0 247.0 274.0 233.0 C290.0 219.0 306.0 191.2 322.0 159.8 C338.0 128.4 354.0 98.7 370.0 98.7 C386.0 98.7 402.0 128.4 418.0 159.8 C434.0 191.2 450.0 219.0 466.0 233.0 C482.0 247.0 498.0 250.6 514.0 252.3 C517.3 252.6 520.7 252.9 524.0 253.1" stroke="#e2b986" stroke-dasharray="2 7"/>
+    <path d="M54 254.0 C101.8 254.0 149.7 259.8 197.5 251.9 C210.4 249.7 223.4 245.3 236.3 228.0 C249.3 210.7 262.2 176.4 275.1 137.5 C288.1 98.7 301.0 62.0 314.0 62.0 C326.9 62.0 339.8 98.7 352.8 137.5 C365.7 176.4 378.7 210.7 391.6 228.0 C404.5 245.3 417.5 249.7 430.4 251.9 C461.6 257.0 492.8 254.0 524.0 254.0" stroke="#eef0f5"/>
+    <path d="M25 329h27" stroke="#85adff" stroke-dasharray="10 7"/>
+    <path d="M178 329h27" stroke="#e2b986" stroke-dasharray="2 7"/>
+    <path d="M356 329h27" stroke="#eef0f5"/>
+  </g>
+  <g fill="#eef0f5" font-family="system-ui, sans-serif" font-size="21">
+    <text x="63" y="336">Prediction</text>
+    <text x="216" y="336">Measurement</text>
+    <text x="394" y="336">Corrected</text>
+  </g>
+  <g fill="#b9bdc6" font-family="system-ui, sans-serif" font-size="19" text-anchor="middle">
+    <text x="289" y="285">State estimate</text>
+    <text transform="translate(28 146) rotate(-90)">Probability density</text>
+  </g>
+</svg>

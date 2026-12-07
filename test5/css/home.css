@@ -1,0 +1,292 @@
+/* Homepage: one fixed 3D stage behind ordinary, natively scrolled HTML. */
+
+html { scroll-behavior: auto; }
+
+/* Stage ----------------------------------------------------------------------- */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  height: 100vh; height: 100lvh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.stage-poster,
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stage-poster {
+  object-fit: cover;
+  object-position: 70% 50%;
+  opacity: .9;
+  transition: opacity .8s var(--ease);
+}
+
+.stage-canvas {
+  opacity: 0;
+  transition: opacity .9s var(--ease);
+}
+
+html.world-ready .stage-canvas { opacity: 1; }
+html.world-ready .stage-poster { opacity: 0; }
+html.world-failed .stage-canvas { display: none; }
+
+/* Keeps text legible where it overlaps the scene. Not a panel: a soft falloff. */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(14, 14, 15, .9) 0%, rgba(14, 14, 15, .72) 30%, rgba(14, 14, 15, .22) 52%, rgba(14, 14, 15, 0) 64%),
+    linear-gradient(0deg, rgba(14, 14, 15, .55) 0%, rgba(14, 14, 15, 0) 22%);
+}
+
+/* Scene caption ---------------------------------------------------------------- */
+
+.scene-caption {
+  position: fixed;
+  right: var(--gutter);
+  bottom: max(22px, env(safe-area-inset-bottom, 0px));
+  z-index: 3;
+  max-width: 34ch;
+  display: grid;
+  gap: 2px;
+  color: var(--muted);
+  font: 400 11.5px/1.5 var(--mono);
+  text-align: right;
+  pointer-events: none;
+}
+.scene-caption-text { color: var(--text-2); transition: opacity .35s var(--ease); }
+.scene-caption-source { white-space: nowrap; }
+.scene-caption-text.is-changing { opacity: 0; }
+.scene-caption-source::before {
+  content: "";
+  display: inline-block;
+  width: 5px; height: 5px;
+  margin: 0 8px 1px 0;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+html:not(.js) .scene-caption { display: none; }
+
+/* Sections --------------------------------------------------------------------- */
+
+main {
+  position: relative;
+  z-index: 3;
+}
+
+.section {
+  position: relative;
+  min-height: 100vh; min-height: 100svh;
+  padding: calc(var(--header-h) + 15vh) var(--gutter) 14vh;
+  scroll-margin-top: 0;
+}
+
+.section-body { max-width: var(--col); }
+.section-body > .label { margin-bottom: 26px; }
+
+/* Intro */
+.section-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 18vh;
+}
+
+.kicker {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.intro-name {
+  color: var(--text);
+  font-size: clamp(38px, 4.6vw, 58px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.028em;
+}
+
+.intro-line {
+  max-width: 26em;
+  margin-top: 18px;
+  color: var(--text-2);
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.5;
+}
+
+.intro-meta {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.scroll-hint {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 30px;
+  padding-left: 22px;
+  color: var(--muted);
+  font: 400 12px/1 var(--mono);
+  letter-spacing: .06em;
+  text-decoration: none;
+}
+.scroll-hint::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  width: 12px; height: 1px;
+  background: var(--accent);
+}
+.scroll-hint:hover { color: var(--text); }
+
+/* Work */
+.work { display: grid; gap: 38px; }
+.work-when {
+  margin-bottom: 10px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+}
+.work-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work-list li {
+  position: relative;
+  padding: 7px 0 7px 20px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.work-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 1.05em;
+  width: 7px; height: 1px;
+  background: var(--line);
+}
+
+/* Honors */
+.honors > li {
+  display: grid;
+  grid-template-columns: 3.6em 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.honors > li:last-child { border-bottom: 1px solid var(--line-soft); }
+.honor-figure { color: var(--text); font: 500 15px/1.5 var(--mono); }
+.honor-text { color: var(--text); font-size: 16px; }
+.honor-detail { display: block; color: var(--muted); font-size: 14px; }
+
+.honors-more {
+  margin-top: 22px;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+}
+.honors-more li { position: relative; padding-left: 20px; }
+.honors-more li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: .8em;
+  width: 7px; height: 1px;
+  background: var(--line);
+}
+
+/* Contact */
+.section-contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh; min-height: 100svh;
+  padding-bottom: 36px;
+}
+
+.email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+.email {
+  color: var(--text);
+  font-size: clamp(20px, 2.1vw, 26px);
+  letter-spacing: -.01em;
+}
+.copy {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--text-2);
+  font: 500 12px/1 var(--mono);
+  cursor: pointer;
+  transition: border-color .2s var(--ease), color .2s var(--ease);
+}
+.copy:hover { border-color: var(--text-2); color: var(--text); }
+.copy.is-copied { border-color: var(--accent-line); color: var(--accent-hover); }
+
+.elsewhere {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+  font-size: 15px;
+}
+.elsewhere a { color: var(--text-2); }
+.elsewhere a:hover { color: var(--text); }
+
+.section-contact .site-footer { margin-top: 18vh; }
+
+/* Narrow screens: the scene owns the top of the screen, text sits below it. */
+@media (max-width: 760px) {
+  .stage::after {
+    background: linear-gradient(0deg, rgba(14, 14, 15, .82) 0%, rgba(14, 14, 15, .5) 40%, rgba(14, 14, 15, 0) 62%);
+  }
+  .section {
+    padding-top: 52vh; padding-top: 52svh;
+    padding-bottom: 10vh; padding-bottom: 10svh;
+  }
+  .section-body {
+    position: relative;
+  }
+  .section-body::before {
+    content: "";
+    position: absolute;
+    inset: -40px calc(-1 * var(--gutter)) -40px;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(14, 14, 15, 0), rgba(14, 14, 15, .86) 60px, rgba(14, 14, 15, .86) calc(100% - 60px), rgba(14, 14, 15, 0));
+  }
+  .section-intro { padding-bottom: 14vh; padding-bottom: 14svh; }
+  .scroll-hint { display: none; }
+  .scene-caption {
+    left: var(--gutter);
+    right: auto;
+    top: calc(var(--header-h) + 4px);
+    bottom: auto;
+    text-align: left;
+    max-width: none;
+  }
+  .scene-caption-text { display: none; }
+  .scene-caption { transition: opacity .3s var(--ease); }
+  html[data-section]:not([data-section="top"]) .scene-caption { opacity: 0; }
+  .row { grid-template-columns: 1fr; }
+  .section-contact .site-footer { margin-top: 12vh; margin-top: 12svh; }
+}
+
+/* No WebGL, or a load failure: the poster stays and dims a little. */
+html.world-failed .stage-poster { opacity: .55; }
+html.reduced .stage-canvas { transition: none; }

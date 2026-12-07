@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="t d">
+  <title id="t">Conceptual diagram of AFTER's three learning levels</title>
+  <desc id="d">Conceptual, contains no data. A parent policy is cloned into branches trained on different failures; measured transfer trains a value predictor; the acquisition strategy that spends branches is evolved and judged on development scenarios.</desc>
+  <style>text{font-family:ui-monospace,Menlo,monospace;fill:#f3f5f7;font-size:13px}.s{fill:#98a5b3;font-size:11px}.b{fill:#111820;stroke:#233040}.c{stroke:#62d4e8;fill:none;stroke-width:1.6}.a{stroke:#eab56a;fill:none;stroke-width:1.6}</style>
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#62d4e8"/></marker>
+  <marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#eab56a"/></marker></defs>
+  <rect class="b" x="20" y="200" width="150" height="56" rx="6"/><text x="40" y="225">parent policy W</text><text class="s" x="40" y="243">Level 1 · student</text>
+  <g>
+    <rect class="b" x="250" y="160" width="190" height="34" rx="5"/><text x="262" y="182">branch · weak motor</text>
+    <rect class="b" x="250" y="210" width="190" height="34" rx="5"/><text x="262" y="232">branch · icy ground</text>
+    <rect class="b" x="250" y="260" width="190" height="34" rx="5"/><text x="262" y="282">branch · late sensor</text>
+  </g>
+  <path class="c" d="M170,228 C210,228 210,177 248,177" marker-end="url(#m)"/>
+  <path class="c" d="M170,228 L248,227" marker-end="url(#m)"/>
+  <path class="c" d="M170,228 C210,228 210,277 248,277" marker-end="url(#m)"/>
+  <rect class="b" x="520" y="200" width="170" height="56" rx="6"/><text x="532" y="223">measured T(c, e)</text><text class="s" x="532" y="242">same budget · same tests</text>
+  <path class="c" d="M440,227 L518,227" marker-end="url(#m)"/>
+  <rect class="b" x="520" y="96" width="170" height="56" rx="6"/><text x="532" y="119">value predictor</text><text class="s" x="532" y="138">Level 2 · teacher</text>
+  <path class="c" d="M605,200 L605,154" marker-end="url(#m)"/>
+  <rect class="b" x="730" y="96" width="150" height="56" rx="6"/><text x="742" y="119">acquisition rule</text><text class="s" x="742" y="138">picks next branches</text>
+  <path class="c" d="M690,124 L728,124" marker-end="url(#m)"/>
+  <rect class="b" x="730" y="16" width="150" height="56" rx="6"/><text x="742" y="39">strategy evolution</text><text class="s" x="742" y="58">Level 3 · dev-judged</text>
+  <path class="a" d="M805,72 L805,94" marker-end="url(#n)"/>
+  <path class="a" d="M805,152 C805,330 120,330 95,258" marker-end="url(#n)"/>
+  <text class="s" x="330" y="318">next generation: best eligible branch becomes the parent</text>
+  <text class="s" x="20" y="30">CONCEPTUAL DIAGRAM — no data</text>
+</svg>

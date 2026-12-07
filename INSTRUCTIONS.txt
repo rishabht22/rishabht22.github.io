@@ -14,6 +14,9 @@ this site the way Rishabh wants it. Read all of it before changing anything.
   test4/: index.html, style.css, site.js (text motion, word drum, nav) and
   gimbal.js (a three-ring gimbal drawn with plain WebGL2, no libraries, no model
   files; it only renders while something moves). Its notes link to /test3/notes/.
+- A scroll-driven version set in a simulated robot lab is served at /test5/
+  (noindex), with its own projects/, notes/ and coursework/ pages. See
+  section 9. The tools that build its robot model and motions live in sim/.
 - Plain HTML + CSS + vanilla JS. No framework, no build step, no bundler.
   Edit a file, refresh, done.
 
@@ -180,3 +183,75 @@ vendor/               model-viewer 4.4.0 + Draco decoder.
 - Drag a word, RT or a nav label within the hero. Check that a plain click
   still follows a link, the scroll cue stays fixed and Reset restores text.
 - Check touch pick and drop, long-press on links, and Space + arrow keys.
+
+
+9. /test5/: THE ROBOT LAB VERSION
+---------------------------------
+One page of HTML text over one fixed WebGL canvas. The canvas shows a small
+lab (three tables, five Franka Panda arms) replaying motions recorded in
+MuJoCo. The motions are illustrative and must always be labelled that way.
+They are never presented as research results.
+
+Rules specific to test5 (they win over section 3 where they differ):
+- Colours: exactly the test3 tokens (top of test5/css/site.css). Black carries
+  the page; blue only for accents, planned paths and active states.
+- Type: Geist and Geist Mono, self-hosted in test5/fonts/. No serif.
+- No custom cursor, no glass, no particles, no floating cards, no text
+  scramble. Only the section caption crossfades.
+- All text is real HTML. The canvas is decorative (aria-hidden).
+
+How it fits together (test5/js/):
+- scroll.js   ScrollDirector. window.scrollY is the single source of truth.
+              It measures each section's top (anchors), maps scrollY to u, the
+              camera's position along its path (section i arrives at u = 2i),
+              and animates nav jumps by moving the real scroll position. Any
+              wheel, touch, key or scrollbar input cancels a jump. On a resize
+              it keeps the reader at the same place within their section.
+- home.js     Wires the nav (aria-current, history, hash on load,
+              back/forward), the caption, and starts the lab when WebGL2
+              exists. Otherwise the page shows a poster image.
+- world/world.js   Renderer, lights, render loop, resolution governor, pause
+              when the tab is hidden, and reduced motion (still frames,
+              redraw only on scroll).
+- world/shots.js   Where the tables stand (CELLS) and one camera shot per
+              section (SHOTS). The camera follows a spline through them.
+- world/cell.js, robot.js, clip.js   One table with its arms, blocks, marks
+              and path ribbons; the Panda model; recorded clip playback.
+- site.js     Shared by every test5 page: mobile menu, copy email, clock,
+              hover previews.
+CSS: css/site.css (tokens, header, rows, footer) on every page, css/home.css
+for the homepage, css/page.css for subpages. Project pages may add their own
+project.css.
+
+Adding things:
+- Project: copy a folder in test5/projects/ (e.g. arm-skill-comp/), keep its
+  header and footer markup, and edit the content. Then add a row to
+  test5/projects/index.html and, if it should be on the homepage, a row in
+  the #projects section of test5/index.html.
+- Note: copy a folder in test5/notes/, edit it, add a .note-list-entry to
+  test5/notes/index.html, and add a row to the #notes section of
+  test5/index.html (it shows the latest two).
+- Course: test5/coursework/index.html has the full list; the homepage shows
+  six.
+- Homepage section: add <section class="section" id="x" data-shot="x"
+  data-caption="..."> inside <main>, a SHOTS.x entry in world/shots.js
+  (target, azimuth, elevation, distance; a = arrival, b = drift), and a nav
+  link with data-section-link="x" if it belongs in the nav. Then check the
+  camera clearance (below).
+- New motions or a new robot: see sim/README.md. After any change to how the
+  lab looks, re-render the posters with sim/web/render-posters.mjs.
+
+Testing test5 (in addition to section 8):
+- Headless Chrome caps rAF at 30 fps. For real frame times, launch it with
+  --disable-gpu-vsync --disable-frame-rate-limit.
+- Nav: one click, rapid clicks (it ends on the last one), wheel or touch
+  during a jump (it stops), back/forward, load with #hash, reload mid-page,
+  resize and rotate (the reader stays in the same section).
+- Camera clearance: open /test5/?debug, which exposes window.__lab = {
+  world, director }. Sweep u from 0 to world.rig.max with world.rig.apply(u)
+  and check camera.position against every mesh's bounding box. Keep it above
+  0.5 m.
+- Fallbacks: no WebGL2 and a failed asset download both show the poster with
+  the first scene's caption. Reduced motion shows still frames and cuts
+  between sections.
+
