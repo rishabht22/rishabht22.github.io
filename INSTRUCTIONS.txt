@@ -25,12 +25,13 @@ this site the way Rishabh wants it. Read all of it before changing anything.
   joined by shader transitions. See section 11.
 - A simple version of /test/ is served at /test8/ (noindex): the same light
   palette and Bricolage Grotesque (Google Fonts) for all text. The homepage
-  is the name, a short line, a list of icon links (about, notes, coursework,
-  github, linkedin, email) and a "currently" line, with the portrait and
-  Cupid's render beside them. about/, notes/ and coursework/ are short pages
-  with a "home" link, a title and a key column (label, date or course code)
-  beside each entry. One stylesheet: test8/style.css. Notes link to
-  /test/notes/ and the Cupid image links to /test/projects/cupid/.
+  is the name, a short line and a list of icon links (about, notes,
+  coursework, github, linkedin, email), with the portrait beside them.
+  about/, notes/ and coursework/ are short pages with a "home" link, a title
+  and a key column (label, date or course code) beside each entry. The two
+  notes have their own copies in test8/notes/<slug>/ (KaTeX from the CDN,
+  rendered by test8/notes/math.js). One stylesheet: test8/style.css. Every
+  link in test8 stays inside /test8/; keep it that way.
 - Plain HTML + CSS + vanilla JS. No framework, no build step, no bundler.
   Edit a file, refresh, done.
 
