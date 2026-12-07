@@ -10,6 +10,10 @@ this site the way Rishabh wants it. Read all of it before changing anything.
 - Repo: rishabht22/rishabht22.github.io, served by GitHub Pages at rishabht.com.
 - The repository root serves an under-construction page. The redesign is served at /test3/.
 - The light-colored site is served at /test/ with noindex and has an earlier archive at /old/.
+- A one-page 3D version is served at /test4/ (noindex). Everything for it lives in
+  test4/: index.html, style.css, site.js (text motion, word drum, nav) and
+  gimbal.js (a three-ring gimbal drawn with plain WebGL2, no libraries, no model
+  files; it only renders while something moves). Its notes link to /test3/notes/.
 - Plain HTML + CSS + vanilla JS. No framework, no build step, no bundler.
   Edit a file, refresh, done.
 
