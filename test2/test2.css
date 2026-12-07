@@ -21,7 +21,7 @@
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --font-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
 
-  --maxw: 1120px;
+  --maxw: 1240px;
   --gutter: clamp(20px, 5vw, 48px);
   --header-h: 64px;
   --ease: cubic-bezier(.22, 1, .36, 1);
@@ -236,48 +236,116 @@ p { margin: 0; }
 }
 
 /* ==========================================================================
-   Hero: trajectories through the gripper, the arm, and the movable text
+   Hero: a framed plate of trajectories, a caption, and the intro below it
    ========================================================================== */
 
 .hero3 {
+  --plate: #0F2B82;
+  --ink: 214, 226, 255;
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: max(480px, calc(90svh - var(--header-h)));
-  margin-top: calc(-1 * var(--header-h));
-  padding-block: var(--header-h) 56px;
+  display: flex;
+  flex-direction: column;
+  min-height: max(620px, calc(100svh - var(--header-h)));
+  padding: 6px 0 26px;
   overflow: hidden;
   isolation: isolate;
   border-bottom: 1px solid var(--line-soft);
 }
+
+.plate {
+  position: relative;
+  z-index: 0;
+  flex: 1 1 auto;
+  min-height: 220px;
+  background-color: var(--plate);
+  /* a faint plotting grid, the same rhythm as the homepage's dot field */
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(var(--ink), .09) 1px, transparent 1.4px),
+    radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255, 255, 255, .05), rgba(0, 0, 0, .22));
+  background-size: 24px 24px, 100% 100%;
+  box-shadow: inset 0 0 0 1px rgba(var(--ink), .22);
+  touch-action: pan-y;
+}
 .paths {
   position: absolute;
   inset: 0;
-  z-index: -2;
   width: 100%;
   height: 100%;
 }
-/* A soft pool of black behind the words keeps the small text easy to read. */
-.hero3::after {
-  content: "";
+/* Crop marks just outside the plate's corners, like a printed figure. */
+.plate-crop {
+  --c: rgba(166, 166, 173, .55);
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 14px / 9px 1px,
+    linear-gradient(var(--c), var(--c)) 14px 0 / 1px 9px,
+    linear-gradient(var(--c), var(--c)) 100% 14px / 9px 1px,
+    linear-gradient(var(--c), var(--c)) calc(100% - 14px) 0 / 1px 9px,
+    linear-gradient(var(--c), var(--c)) 0 calc(100% - 14px) / 9px 1px,
+    linear-gradient(var(--c), var(--c)) 14px 100% / 1px 9px,
+    linear-gradient(var(--c), var(--c)) 100% calc(100% - 14px) / 9px 1px,
+    linear-gradient(var(--c), var(--c)) calc(100% - 14px) 100% / 1px 9px;
+  background-repeat: no-repeat;
+}
+
+.plate-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding-top: 12px;
+  color: var(--muted);
+  font: 11.5px/1.5 var(--font-mono);
+}
+.plate-caption .fig { margin-right: 12px; color: var(--text-2); }
+.plate-tools { display: flex; align-items: baseline; gap: 18px; }
+.readout { min-width: 15ch; color: var(--text-2); font-variant-numeric: tabular-nums; text-align: right; white-space: pre; }
+.dot-wave-button {
+  position: relative;
+  z-index: 4;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--accent-hover);
+  font: inherit;
+  transition: border-color var(--t-hover) var(--ease), color var(--t-hover) var(--ease);
+}
+.dot-wave-button:hover { border-color: var(--accent); color: var(--text); }
+.dot-wave-button:disabled { opacity: .45; }
+
+/* The dotted thread from the plate's edge down to the gripper at rest. */
+.hero-tether {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
-  background: radial-gradient(ellipse 32% 28% at 50% 50%, rgba(14, 14, 15, .78), rgba(14, 14, 15, 0));
 }
+.hero-tether line {
+  stroke: rgba(var(--ink), .55);
+  stroke-width: 1.2;
+  stroke-dasharray: 1.3 3.2;
+  opacity: 0;
+  transition: opacity 260ms var(--ease);
+}
+.hero-tether.is-on line { opacity: 1; }
 
 .hero3-inner {
   position: relative;
   z-index: 1;
-  padding-inline: var(--gutter);
-  text-align: center;
+  flex: none;
+  margin-top: clamp(18px, 3.4vh, 36px);
   pointer-events: none;
 }
 
 .hero3 [data-enter] { animation: rise 700ms var(--ease) both; animation-delay: var(--d, 0ms); }
 @keyframes rise {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hero3 [data-enter] { animation: none; } }
@@ -285,43 +353,56 @@ p { margin: 0; }
 .hero3-hi {
   color: var(--text-2);
   font-family: var(--font-serif);
-  font-size: clamp(24px, 3vw, 38px);
+  font-size: clamp(22px, 2.2vw, 30px);
   font-style: italic;
+  line-height: 1.1;
 }
 .hero3-name {
-  margin: -.06em 0 0;
+  margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(86px, 17vw, 230px);
+  font-size: clamp(62px, 7.2vw, 108px);
   font-weight: 400;
   font-style: italic;
-  line-height: .9;
-  letter-spacing: -.035em;
+  line-height: .95;
+  letter-spacing: -.03em;
 }
 .hero-period { color: var(--accent); font-style: normal; }
 .hero3-line {
-  margin: 22px 0 0;
+  margin-top: 16px;
   color: var(--text-2);
-  font-family: var(--font-mono);
-  font-size: clamp(14px, 1.5vw, 17px);
-  line-height: 1.5;
+  font: clamp(15px, 1.3vw, 17px)/1.5 var(--font-mono);
 }
-.rotator {
-  display: inline-block;
-  inline-size: 9ch;
-  color: var(--accent-hover);
-  text-align: left;
-  vertical-align: top;
+.rotator { display: inline-block; vertical-align: top; }
+.rotator-word {
+  padding: 1px 6px 2px;
+  background: var(--accent);
+  color: var(--bg);
+  white-space: nowrap;
 }
-.rotator-word { white-space: nowrap; }
 
 .hero-credentials {
   display: grid;
-  justify-items: center;
-  gap: 3px;
-  margin-top: 17px;
-  color: var(--text-2);
-  font: 11px/1.55 var(--font-mono);
+  justify-items: start;
+  gap: 2px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  width: fit-content;
+  color: var(--muted);
+  font: 11.5px/1.6 var(--font-mono);
 }
+
+.scroll-cue {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--text-2);
+  font-size: 13px;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: color var(--t-hover) var(--ease);
+}
+.scroll-cue:hover { color: var(--text); }
 
 /* Movable text (hero-arm.js): the arm moves what is painted, the layout slot stays. */
 [data-page="home"] [data-move-text] {
@@ -351,6 +432,7 @@ p { margin: 0; }
 .hero-word:focus-visible { outline-offset: 4px; }
 .hero-word:focus-visible,
 [data-move-text].arm-gripped { color: var(--accent-hover); }
+.hero-rotator.arm-gripped .rotator-word { background: var(--accent-hover); }
 
 .hero-arm-art {
   position: absolute;
@@ -367,19 +449,16 @@ p { margin: 0; }
 .hero3.is-moving-text .hero-arm-gripper { stroke: var(--accent-hover); }
 
 .hero-arm-controls {
-  position: absolute;
+  position: relative;
   z-index: 4;
-  right: var(--gutter);
-  bottom: 15px;
   display: flex;
   align-items: baseline;
-  gap: 9px;
-  color: var(--text-2);
-  font: 11px/1.4 var(--font-mono);
+  gap: 8px;
+  color: var(--muted);
 }
-#hero-arm-hint { color: var(--text); font-size: 13px; }
+#hero-arm-hint { color: var(--muted); }
 #hero-arm-reset {
-  padding: 6px 0 6px 2px;
+  padding: 2px 0;
   border: 0;
   background: none;
   color: var(--accent-hover);
@@ -387,47 +466,20 @@ p { margin: 0; }
 }
 #hero-arm-reset:hover { text-decoration: underline; }
 
-.dot-wave-button {
-  position: absolute;
-  z-index: 4;
-  left: var(--gutter);
-  bottom: 15px;
-  min-height: 32px;
-  padding: 0 6px;
-  border: 0;
-  background: none;
-  color: var(--text-2);
-  font: 13px/1.4 var(--font-mono);
-}
-.dot-wave-button:hover { color: var(--accent-hover); }
-.dot-wave-button:disabled { opacity: .45; }
-
-.scroll-cue {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  bottom: 22px;
-  display: inline-flex;
-  gap: 8px;
-  transform: translateX(-50%);
-  color: var(--text-2);
-  font-size: 14px;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.scroll-cue:hover { color: var(--text); }
-
 @media (max-width: 760px) {
-  .hero3 { min-height: max(540px, calc(100svh - var(--header-h))); padding-bottom: 110px; }
-  .hero-arm-controls { bottom: 56px; }
-  #hero-arm-reset { padding-block: 10px; }
-  .dot-wave-button { bottom: 16px; min-height: 44px; }
-  .scroll-cue { left: auto; right: var(--gutter); transform: none; }
+  .plate { min-height: 200px; }
+  .plate-caption { font-size: 11px; }
+  .plate-tools { flex-wrap: wrap; gap: 6px 16px; }
+  #hero-arm-reset { padding-block: 8px; }
 }
 
-@media (max-height: 480px) and (orientation: landscape) {
-  .hero3 { min-height: max(420px, calc(100svh - var(--header-h))); }
-  .hero3-name { font-size: clamp(72px, 12vh, 116px); }
+/* Taller or narrower screens: the arm rests in a band under the intro
+   instead of beside it. */
+@media (max-aspect-ratio: 145/100) {
+  .hero3 { padding-bottom: calc(20svh + 72px); }
+}
+@media (max-width: 899px) {
+  .hero3 { padding-bottom: max(190px, calc(16svh + 96px)); }
 }
 
 .site-header:not(.is-scrolled):has(.arm-displaced) .nav-indicator,

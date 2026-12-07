@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
-  <link rel="stylesheet" href="/test2/test2.css?v=2">
+  <link rel="stylesheet" href="/test2/test2.css?v=5">
   <script>document.documentElement.classList.add('js');</script>
   <script src="/motion.js?v=29" defer></script>
   <script src="/site.js?v=30" defer></script>
@@ -25,7 +25,7 @@
   <script src="/hero-arm.js?v=6" defer></script>
   <script src="/demos.js?v=29" defer></script>
   <script src="/fx.js?v=30" defer></script>
-  <script src="/test2/paths.js?v=3" defer></script>
+  <script src="/test2/paths.js?v=5" defer></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -44,9 +44,26 @@
   </header>
 
   <main id="main">
-    <!-- Hero ============================================================== -->
+    <!-- Hero: a framed plate of trajectories, the arm, and the intro ===== -->
     <section class="hero3" aria-labelledby="hero-name">
-      <canvas class="paths" aria-hidden="true"></canvas>
+      <div class="plate wrap">
+        <canvas class="paths" aria-hidden="true"></canvas>
+        <span class="plate-crop" aria-hidden="true"></span>
+      </div>
+      <div class="plate-caption wrap">
+        <p><span class="fig">Fig. 1</span>Trajectories through the gripper.</p>
+        <div class="plate-tools">
+          <div class="hero-arm-controls" hidden>
+            <span id="hero-arm-hint">Drag a word to move it.</span>
+            <button type="button" id="hero-arm-reset" aria-label="Reset the hero text layout">Reset</button>
+            <span class="visually-hidden" id="hero-arm-keys">Use Space to pick up text or a link. Use arrow keys to move it, then Space or Enter to drop it.</span>
+            <span class="visually-hidden" id="hero-arm-status" role="status"></span>
+          </div>
+          <span class="readout" aria-hidden="true"></span>
+          <button class="dot-wave-button" type="button" aria-label="Resample the trajectories" title="Or click the plate" hidden>Resample</button>
+        </div>
+      </div>
+      <svg class="hero-tether" aria-hidden="true"><line/></svg>
       <svg class="hero-arm-art" aria-hidden="true" hidden>
         <rect class="hero-arm-base" width="44" height="8"/>
         <path class="hero-arm-sleeves"/>
@@ -54,10 +71,10 @@
         <g class="hero-arm-joints"><circle r="6"/><circle r="4.5"/><circle r="4.5"/></g>
         <path class="hero-arm-gripper"/>
       </svg>
-      <div class="hero3-inner">
+      <div class="hero3-inner wrap">
         <p class="hero3-hi" data-enter style="--d:0ms"><button class="hero-word" type="button" data-move-text>Hi,</button> <button class="hero-word" type="button" data-move-text>I’m</button></p>
         <h1 class="hero3-name" id="hero-name" data-enter style="--d:80ms"><button class="hero-word" type="button" data-move-text>Rishabh<span class="hero-period">.</span></button></h1>
-        <p class="hero3-line" data-enter style="--d:240ms">
+        <p class="hero3-line" data-enter style="--d:200ms">
           <button class="hero-word" type="button" data-move-text>I</button>
           <button class="hero-word" type="button" data-move-text>build</button>
           <button class="hero-word hero-rotator" type="button" data-move-text>
@@ -65,19 +82,12 @@
             <span class="visually-hidden">software, machine learning systems, AI tools, and robots.</span>
           </button>
         </p>
-        <p class="hero-credentials" data-enter style="--d:360ms">
+        <p class="hero-credentials" data-enter style="--d:300ms">
           <button class="hero-word" type="button" data-move-text>EECS at UC Berkeley</button>
           <button class="hero-word" type="button" data-move-text>Regents’ and Chancellor’s Scholar</button>
         </p>
+        <a class="scroll-cue" href="#work" data-enter style="--d:400ms">Scroll for more <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="hero-arm-controls" hidden>
-        <span id="hero-arm-hint">Drag a word to move it.</span>
-        <button type="button" id="hero-arm-reset" aria-label="Reset the hero text layout">Reset</button>
-        <span class="visually-hidden" id="hero-arm-keys">Use Space to pick up text or a link. Use arrow keys to move it, then Space or Enter to drop it.</span>
-        <span class="visually-hidden" id="hero-arm-status" role="status"></span>
-      </div>
-      <button class="dot-wave-button" type="button" aria-label="Resample the trajectories" title="Click the background to resample" hidden>Resample</button>
-      <a class="scroll-cue" href="#work">Scroll for more <span aria-hidden="true">↓</span></a>
     </section>
 
     <!-- Work: present and past ============================================ -->
