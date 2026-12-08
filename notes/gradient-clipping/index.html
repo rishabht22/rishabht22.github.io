@@ -33,7 +33,7 @@
 
       <h2>Intro</h2>
       <p>Sometimes a gradient is really big and the step you take from it is way too large. Gradient clipping fixes this by putting a cap on the step. The gradient keeps its direction, and if it's too long it just gets shortened.</p>
-      <p>The catch is that SGD uses random gradients, and clipping shrinks some of them more than others. That changes their average. The average can even point the opposite way, so a small step can still go uphill <a href="#ref-1">[1]</a>.</p>
+      <p>SGD uses random gradients, though, and clipping shrinks some of them more than others. That changes their average. The average can even point the opposite way, so a small step can still go uphill <a href="#ref-1">[1]</a>.</p>
 
       <h2>Clipping an exact gradient</h2>
       <p>I'll use Euclidean norm clipping with a threshold \(c&gt;0\). It scales the whole vector down, and anything already inside the ball of radius \(c\) stays the same.</p>
@@ -65,7 +65,7 @@
       <p>The weight depends on the gradient it's multiplying. Big gradients get cut down more. If the big ones mostly point in one direction, clipping shifts the balance between directions. So the bias depends on the whole distribution of gradients and not only the mean <a href="#ref-2">[2]</a>.</p>
 
       <h2>A convex example that goes uphill</h2>
-      <p>Here's a one-dimensional example.</p>
+      <p>Take this one-dimensional objective.</p>
       <div class="math-block">\[
         f_\xi(\theta)=\frac12\theta^2+\xi\theta,
         \qquad
@@ -87,7 +87,7 @@
         \mathbb E[f(\theta^+)]-f(0)
         =\frac{\eta^2}{2}+0.8\eta&gt;0.
       \]</div>
-      <p>For any positive learning rate, the expected objective goes up. This is an exact calculation, so there's no neural network or approximation in it.</p>
+      <p>For any positive learning rate, the expected objective goes up, and that's exact, with no neural network or approximation involved.</p>
 
       <h2>Why a smaller learning rate doesn't fix it</h2>
       <p>A smaller step size changes how far you move, but the expected direction stays the same. This example also has a point where the expected clipped update is zero even though the true gradient isn't.</p>
@@ -117,16 +117,13 @@
         \leq\frac{\sigma}{\sqrt B}.
         \end{aligned}
       \]</div>
-      <p>As the batch gets bigger, this gets closer to clipping the exact gradient. The step can still get shortened, but the extra error from clipping noisy samples goes away. Batch size and gradient alignment are also looked at in <a href="#ref-3">[3]</a>.</p>
+      <p>As the batch gets bigger, this gets closer to clipping the exact gradient. The step can still get shortened, but the extra error from clipping noisy samples goes away. <a href="#ref-3">[3]</a> also looks at batch size and gradient alignment.</p>
       <p>In the example above, averaging ten independent samples before clipping gives an expected clipped gradient of \(2(0.9)^{10}-1\approx-0.303\). Now the sign matches the true gradient. If you clipped each sample first, you'd still get \(0.8\).</p>
 
       <h2>In practice</h2>
       <p>Clipping keeps the SGD step norm at most \(\eta c\). That helps when an occasional gradient would otherwise cause a huge update. There are also convergence results showing it can help when the smoothness assumption lets curvature grow with the gradient norm <a href="#ref-4">[4]</a>.</p>
       <p>So the threshold is a tradeoff between that protection and the bias from shrinking samples unevenly. With a fixed threshold, a bigger batch before clipping can help under the assumptions above. There isn't one threshold that works best for every gradient distribution.</p>
       <p>The same math applies to an unbiased stochastic policy gradient if you take a plain gradient step. With Adam, clipping limits the gradient going into the optimizer, not the final update after Adam's scaling. PPO's likelihood-ratio clipping is a different thing from gradient norm clipping.</p>
-
-      <h2>Summary</h2>
-      <p>Clipping an exact gradient keeps it a descent direction. Clipping a random gradient can change the mean enough to flip it, or make a zero in the wrong place. A smaller learning rate doesn't get rid of that bias. Averaging independent samples before clipping can shrink it, but averaging samples that were already clipped keeps the same expected bias.</p>
 
       <hr>
       <h2 id="references">References</h2>

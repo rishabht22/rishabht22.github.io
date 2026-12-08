@@ -47,7 +47,7 @@
         \operatorname{Cov}(x_A\mid o)=\operatorname{Cov}(x_B\mid o).
       \]</div>
       <p>The distribution moves over but keeps its shape. Say the base samples \(-1\) or \(+1\) equally often. Adding a constant can't send both to \(+1\). The two outputs are still two units apart.</p>
-      <p>Now let the residual see the sample. If we pick \(r(x_B)=1-x_B\), both outputs go to \(+1\). So an action-space residual can change the shape of the distribution. We just have to be careful about which version we're comparing.</p>
+      <p>Now let the residual see the sample. If we pick \(r(x_B)=1-x_B\), both outputs go to \(+1\). So an action-space residual that sees the sample can change the shape of the distribution, and any comparison has to say which version it means.</p>
 
       <hr>
       <h2>From a denoiser to a sampling direction</h2>
@@ -66,7 +66,7 @@
         \frac{dy}{d\sigma}=-\sigma s_\sigma(y\mid o)
         =\frac{y-D(y,\sigma,o)}{\sigma}.
       \]</div>
-      <p>We follow this equation from high noise down toward zero. The observation stays fixed the whole time, and different starting noise gives different chunks. All of this happens before the robot does anything.</p>
+      <p>We follow this equation from high noise down toward zero. The observation stays fixed the whole time, different starting noise gives different chunks, and the whole solve finishes before the robot moves.</p>
 
       <h2>Putting the residual inside the sampler</h2>
       <p>Keep the base denoiser \(D_B\) frozen and learn \(D_R=D_B+\Delta_\phi\). The residual gets the noisy chunk, the noise level, and the local observation <a href="#ref-5">[5]</a>. Plug this into the score and ODE equations.</p>
@@ -93,7 +93,7 @@
         \end{aligned}
       \]</div>
       <p>Both \(\Delta_k\) and \(J_k\) are evaluated on the base path. The matrix \(J_k\) tells us how a change in the input passes through the next base step. Since \(v_0=0\), two steps give \(v_2=J_1c_0\Delta_0+c_1\Delta_1\). So the first correction goes through another step before it reaches the output, and that step can make it bigger, smaller, or rotate it. For small \(\eta\), the change after \(K\) steps is about \(\eta v_K\).</p>
-      <p>This means "small residual" needs some care. If we bound \(\|r\|\leq\varepsilon\), that directly bounds the output change before clipping. For a denoiser residual we also need to know how the later steps respond. And a small change in the action doesn't guarantee the robot moves safely.</p>
+      <p>So a "small residual" means different things in the two setups. If we bound \(\|r\|\leq\varepsilon\), that directly bounds the output change before clipping. For a denoiser residual we also need to know how the later steps respond. And a small change in the action doesn't guarantee the robot moves safely.</p>
 
       <hr>
       <h2>What is the residual learning?</h2>
@@ -115,9 +115,6 @@
       <p>If the plan is already good and the gripper just needs a small position fix, I'd start with an action-space residual. It adds one correction pass and could use a fresh observation after sampling. If coordination changes the whole action chunk, I'd try residual denoising. We can train it on noisy expert chunks with the denoising loss, but we pay for the adapter on every denoiser call.</p>
       <p>I wouldn't say denoising is better just from this math. A strong output residual that sees the sample can change the distribution too. I'd want to compare them with the same base policy, data, and compute before deciding.</p>
       <p>Both still rely on the robot's observations. Putting the correction inside the sampler won't tell a robot what its teammate is doing behind a box.</p>
-
-      <h2>Summary</h2>
-      <p>Action-space residuals edit a chunk after it's finished. Residual denoising changes the score by \(\Delta_\phi/\sigma^2\) while the chunk is being sampled, so the later steps affect how the correction reaches the output. Both can change the action distribution, and which one is better depends on the task and the compute budget.</p>
 
       <hr>
       <h2 id="references">References</h2>
