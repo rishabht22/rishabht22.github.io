@@ -34,9 +34,11 @@ this site the way Rishabh wants it. Read all of it before changing anything.
   from the CDN, rendered by notes/math.js). One stylesheet: style.css at the
   root. These pages are indexed and listed in sitemap.xml. Keep their links
   inside the main site, not /test*/.
+  Its tab icon is icon.svg (brown tile, cream RT) with icon-180.png for
+  home screens.
   Left as before: projects/ and notes/ppo-episode-boundaries/ are redirect
-  stubs to /test3/, and favicon.svg, apple-touch-icon.png and vendor/ are
-  used by the test sites.
+  stubs to /test3/, and favicon.svg (the dark RT icon), apple-touch-icon.png
+  and vendor/ are used by the test sites.
 - Plain HTML + CSS + vanilla JS. No framework, no build step, no bundler.
   Edit a file, refresh, done.
 
