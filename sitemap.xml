@@ -1,30 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rishabht.com/test3/</loc>
+    <loc>https://rishabht.com/</loc>
   </url>
   <url>
-    <loc>https://rishabht.com/test3/coursework/</loc>
+    <loc>https://rishabht.com/about/</loc>
   </url>
   <url>
-    <loc>https://rishabht.com/test3/notes/</loc>
+    <loc>https://rishabht.com/notes/</loc>
   </url>
   <url>
-    <loc>https://rishabht.com/test3/notes/residual-denoising/</loc>
+    <loc>https://rishabht.com/notes/residual-denoising/</loc>
   </url>
   <url>
-    <loc>https://rishabht.com/test3/notes/gradient-clipping/</loc>
+    <loc>https://rishabht.com/notes/gradient-clipping/</loc>
   </url>
   <url>
-    <loc>https://rishabht.com/test3/projects/</loc>
-  </url>
-  <url>
-    <loc>https://rishabht.com/test3/projects/after/</loc>
-  </url>
-  <url>
-    <loc>https://rishabht.com/test3/projects/arm-skill-comp/</loc>
-  </url>
-  <url>
-    <loc>https://rishabht.com/test3/projects/purple-emperor/</loc>
+    <loc>https://rishabht.com/coursework/</loc>
   </url>
 </urlset>

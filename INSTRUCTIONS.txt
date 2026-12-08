@@ -8,7 +8,8 @@ this site the way Rishabh wants it. Read all of it before changing anything.
 1. WHAT THIS IS
 ---------------
 - Repo: rishabht22/rishabht22.github.io, served by GitHub Pages at rishabht.com.
-- The repository root serves an under-construction page. The redesign is served at /test3/.
+- The repository root serves the main site (see the next-to-last bullet in
+  this list). The redesign is served at /test3/.
 - The light-colored site is served at /test/ with noindex and has an earlier archive at /old/.
 - A one-page 3D version is served at /test4/ (noindex). Everything for it lives in
   test4/: index.html, style.css, site.js (text motion, word drum, nav) and
@@ -23,15 +24,19 @@ this site the way Rishabh wants it. Read all of it before changing anything.
 - A cinematic-deck version is served at /test7/ (noindex): one full-window
   WebGL canvas, nine robot scenes, 24 beats, stepped with arrows/clicks and
   joined by shader transitions. See section 11.
-- A simple version of /test/ is served at /test8/ (noindex): the same light
-  palette and Bricolage Grotesque (Google Fonts) for all text. The homepage
-  is the name, a short line and a list of icon links (about, notes,
-  coursework, github, linkedin, email), with the portrait beside them.
-  about/, notes/ and coursework/ are short pages with a "home" link, a title
-  and a key column (label, date or course code) beside each entry. The two
-  notes have their own copies in test8/notes/<slug>/ (KaTeX from the CDN,
-  rendered by test8/notes/math.js). One stylesheet: test8/style.css. Every
-  link in test8 stays inside /test8/; keep it that way.
+- The main site is served at the root (built as /test8/, then moved; there
+  is no /test8/ any more). Same light palette as /test/ and Bricolage
+  Grotesque (Google Fonts) for all text. index.html is the name, a short line
+  and a list of icon links (about, notes, coursework, github, linkedin,
+  email), with the portrait beside them. about/, notes/ and coursework/ are
+  short pages with a "home" link, a title and a key column (label, date or
+  course code) beside each entry. The two notes live in notes/<slug>/ (KaTeX
+  from the CDN, rendered by notes/math.js). One stylesheet: style.css at the
+  root. These pages are indexed and listed in sitemap.xml. Keep their links
+  inside the main site, not /test*/.
+  Left as before: projects/ and notes/ppo-episode-boundaries/ are redirect
+  stubs to /test3/, and favicon.svg, apple-touch-icon.png and vendor/ are
+  used by the test sites.
 - Plain HTML + CSS + vanilla JS. No framework, no build step, no bundler.
   Edit a file, refresh, done.
 
