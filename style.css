@@ -71,6 +71,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-ra
   display: grid;
   grid-template-columns: minmax(0, 320px) minmax(0, 340px);
   column-gap: 64px;
+  justify-content: center;
   align-items: start;
 }
 
