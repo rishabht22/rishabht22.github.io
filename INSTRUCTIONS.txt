@@ -24,16 +24,14 @@ this site the way Rishabh wants it. Read all of it before changing anything.
 - A cinematic-deck version is served at /test7/ (noindex): one full-window
   WebGL canvas, nine robot scenes, 24 beats, stepped with arrows/clicks and
   joined by shader transitions. See section 11.
-- The main site is served at the root (built as /test8/, then moved; there
-  is no /test8/ any more). Same light palette as /test/ and Bricolage
-  Grotesque (Google Fonts) for all text. index.html is the name, a short line
-  and a list of icon links (about, notes, coursework, github, linkedin,
-  email), with the portrait beside them. about/, notes/ and coursework/ are
-  short pages with a "home" link, a title and a key column (label, date or
-  course code) beside each entry. The two notes live in notes/<slug>/ (KaTeX
-  from the CDN, rendered by notes/math.js). One stylesheet: style.css at the
-  root. These pages are indexed and listed in sitemap.xml. Keep their links
-  inside the main site, not /test*/.
+- The main site moved from /test8/ to the root. It uses the light palette from /test/
+  and Bricolage Grotesque from Google Fonts. index.html puts the bio and
+  portrait above links to notes/, coursework/ and contact/. The old about/
+  address redirects to the homepage. Notes and coursework list their entries
+  by date and course code, respectively. The notes live in notes/<slug>/
+  and use notes/math.js to render KaTeX. The main site shares the root
+  style.css. sitemap.xml lists its indexed pages. Keep links on these pages
+  within the main site.
   Its tab icon is icon.svg (light beige tile, dark RT) with icon-180.png for
   home screens.
   Left as before: projects/ and notes/ppo-episode-boundaries/ are redirect

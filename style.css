@@ -1,5 +1,3 @@
-/* rishabht.com: the /test/ palette, Bricolage Grotesque, a name over a list of
-   icon links with a photo beside it, short subpages with a key column, and notes. */
 :root {
   color-scheme: light;
   --background: #FBF8F3;
@@ -67,84 +65,39 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-ra
 
 /* Home ------------------------------------------------------------------ */
 
-.home {
+.home { max-width: 860px; }
+
+.profile {
   display: grid;
-  grid-template-columns: minmax(0, 320px) minmax(0, 340px);
-  column-gap: 64px;
-  justify-content: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 240px);
+  gap: 42px;
   align-items: start;
+  margin-top: 24px;
 }
 
 .name {
-  font-size: 58px;
+  font-size: clamp(38px, 7vw, 58px);
   font-weight: 500;
-  line-height: .98;
+  line-height: 1;
   letter-spacing: -.045em;
 }
 
-.tagline {
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 16px;
+.bio { font-size: 17px; }
+.bio p + p { margin-top: 14px; }
+
+.home-footer {
+  margin-top: 28px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
 }
 
-.emails {
-  display: grid;
-  gap: 2px;
-  margin: 14px 0 0;
-  font-size: 15px;
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
 }
-.emails div { display: flex; gap: 10px; }
-.emails dt { width: 40px; color: var(--muted); }
-.emails dd { margin: 0; }
 
-.links {
-  display: grid;
-  justify-items: start;
-  gap: 8px;
-  margin-top: 34px;
-}
-.links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--text);
-  font-size: 17px;
-  text-decoration: none;
-}
-.icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--link);
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
-}
-.icon svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.label {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-  transition: color 140ms ease, text-decoration-color 140ms ease;
-}
-.ext { margin-left: -6px; color: var(--muted); font-size: 13px; }
-.links a:hover .icon,
-.links a:focus-visible .icon { border-color: var(--link); background: var(--link); color: var(--background); }
-.links a:hover .label,
-.links a:focus-visible .label { color: var(--link); text-decoration-color: currentColor; }
+.home-links a { display: inline-block; padding-block: 8px; }
 
 .me {
   display: block;
@@ -181,8 +134,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-ra
 
 /* A key column (a date, a course code, a label) beside each entry. */
 .rows { display: grid; gap: 12px; }
-.rows > li,
-.group {
+.rows > li {
   display: grid;
   grid-template-columns: var(--key) minmax(0, 1fr);
   gap: 18px;
@@ -196,14 +148,8 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-ra
 }
 .desc { margin-top: 2px; color: var(--muted); font-size: 14px; }
 
-.groups { display: grid; gap: 26px; }
-.group h2 {
-  padding-top: 2px;
-  color: var(--link);
-  font-size: 14px;
-  font-weight: 500;
-}
-.group li + li { margin-top: 6px; }
+.contact-links { display: grid; gap: 10px; overflow-wrap: anywhere; }
+.contact-label { color: var(--muted); }
 
 /* Notes ----------------------------------------------------------------- */
 
@@ -230,16 +176,14 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-ra
 
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 40px); padding-block: 52px 72px; }
-  .home { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
-  .name { font-size: 46px; }
-  .me { width: min(100%, 240px); }
+  .profile { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .me { width: min(100%, 180px); }
   .title { font-size: 38px; }
   .note .title { font-size: 32px; }
   .note h2 { font-size: 21px; }
-  .rows > li, .group { --key: 88px; gap: 12px; }
-  .groups .group { --key: 64px; }
+  .rows > li { --key: 88px; gap: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a, .icon, .label { transition: none; }
+  a { transition: none; }
 }
