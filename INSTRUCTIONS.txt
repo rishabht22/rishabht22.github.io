@@ -25,9 +25,10 @@ this site the way Rishabh wants it. Read all of it before changing anything.
   WebGL canvas, nine robot scenes, 24 beats, stepped with arrows/clicks and
   joined by shader transitions. See section 11.
 - The main site moved from /test8/ to the root. It uses the light palette from /test/
-  and Bricolage Grotesque from Google Fonts. index.html puts the bio and
-  portrait above the Experience section and links to notes/, coursework/
-  and contact/. The old about/ address redirects to the homepage. Notes
+  and Bricolage Grotesque from Google Fonts. The bio and portrait sit above
+  tabs for experience/, notes/, coursework/ and contact/. Keep the profile
+  and tab order in sync across these pages and index.html.
+  The old about/ address redirects to the homepage. Notes
   and coursework list their entries by date and course code, respectively.
   The notes live in notes/<slug>/
   and use notes/math.js to render KaTeX. The main site shares the root
