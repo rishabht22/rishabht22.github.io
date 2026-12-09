@@ -26,9 +26,10 @@ this site the way Rishabh wants it. Read all of it before changing anything.
   joined by shader transitions. See section 11.
 - The main site moved from /test8/ to the root. It uses the light palette from /test/
   and Bricolage Grotesque from Google Fonts. index.html puts the bio and
-  portrait above links to notes/, coursework/ and contact/. The old about/
-  address redirects to the homepage. Notes and coursework list their entries
-  by date and course code, respectively. The notes live in notes/<slug>/
+  portrait above the Experience section and links to notes/, coursework/
+  and contact/. The old about/ address redirects to the homepage. Notes
+  and coursework list their entries by date and course code, respectively.
+  The notes live in notes/<slug>/
   and use notes/math.js to render KaTeX. The main site shares the root
   style.css. sitemap.xml lists its indexed pages. Keep links on these pages
   within the main site.
