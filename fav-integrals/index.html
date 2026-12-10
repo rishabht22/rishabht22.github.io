@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap">
   <link rel="stylesheet" href="../style.css?v=13">
-  <link rel="stylesheet" href="integrals.css?v=3">
+  <link rel="stylesheet" href="integrals.css?v=4">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css" integrity="sha384-3rdsX6e5mueWyoweR9NIVmtEsUkokpBT/0ALqKKIBMr9j4qhHkaIkAcGgsE6uVlp" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js" integrity="sha384-QFFtAGzvvj+bfgCGxXJlNZZR1nXEZgvG8tDLCCY1F19xl20WlfTYgguB4VcNdxYk" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -71,55 +71,59 @@
 
     <main class="tab-content" id="main" aria-label="fav integrals">
       <ol class="note integral-list">
-        <!-- Copy a list item for each new problem. Match aria-labelledby to its new caption id. -->
+        <!-- Copy a list item for each new problem. Match aria-labelledby to its new source id. -->
         <li class="integral" aria-labelledby="log-cosine-integral">
           <figure>
             <div class="math-block">\[
               \text{Evaluate}\quad\int_0^\pi
               \frac{\ln(5-4\cos x)}{5-4\cos(4x)}\,dx.
             \]</div>
-            <figcaption class="integral-source" id="log-cosine-integral">source: made by me!</figcaption>
           </figure>
 
-          <details>
-            <summary>
-              <span class="solution-show">show solution</span>
-              <span class="solution-hide">hide solution</span>
-            </summary>
-            <h3>expand the logarithm and the reciprocal</h3>
-            <p>call the integral \(I\) and let \(r=1/2\). for any angle \(\theta\), \(5-4\cos\theta=4(1-2r\cos\theta+r^2)=4|1-re^{i\theta}|^2\). apply the power series for \(\log(1-z)\) at \(z=re^{ix}\) and take twice its real part to get</p>
-            <div class="math-block">\[
-              \ln(5-4\cos x)=\ln 4-2\sum_{k=1}^\infty
-              \frac{r^k}{k}\cos(kx).
-            \]</div>
-            <p>for the denominator, sum the geometric series in \(re^{i\theta}\) and \(re^{-i\theta}\), counting the constant term once. the result is</p>
-            <div class="math-block">\[
-              1+2\sum_{n=1}^\infty r^n\cos(n\theta)
-              =\frac{1-r^2}{1-2r\cos\theta+r^2}.
-            \]</div>
-            <p>set \(\theta=4x\) and use \(4(1-r^2)=3\).</p>
-            <div class="math-block">\[
-              \frac{1}{5-4\cos(4x)}
-              =\frac13\left(1+2\sum_{n=1}^\infty r^n\cos(4nx)\right).
-            \]</div>
+          <div class="integral-footer">
+            <p class="integral-source" id="log-cosine-integral">source: made by me!</p>
+            <details>
+              <summary>
+                <span class="solution-show">show solution</span>
+                <span class="solution-hide">hide solution</span>
+              </summary>
+              <div class="integral-solution">
+                <h3>expand the logarithm and the reciprocal</h3>
+                <p>call the integral \(I\) and let \(r=1/2\). for any angle \(\theta\), \(5-4\cos\theta=4(1-2r\cos\theta+r^2)=4|1-re^{i\theta}|^2\). apply the power series for \(\log(1-z)\) at \(z=re^{ix}\) and take twice its real part to get</p>
+                <div class="math-block">\[
+                  \ln(5-4\cos x)=\ln 4-2\sum_{k=1}^\infty
+                  \frac{r^k}{k}\cos(kx).
+                \]</div>
+                <p>for the denominator, sum the geometric series in \(re^{i\theta}\) and \(re^{-i\theta}\), counting the constant term once. the result is</p>
+                <div class="math-block">\[
+                  1+2\sum_{n=1}^\infty r^n\cos(n\theta)
+                  =\frac{1-r^2}{1-2r\cos\theta+r^2}.
+                \]</div>
+                <p>set \(\theta=4x\) and use \(4(1-r^2)=3\).</p>
+                <div class="math-block">\[
+                  \frac{1}{5-4\cos(4x)}
+                  =\frac13\left(1+2\sum_{n=1}^\infty r^n\cos(4nx)\right).
+                \]</div>
 
-            <h3>match the cosine terms</h3>
-            <p>both series converge absolutely and uniformly because \(r&lt;1\), so we can multiply them and integrate term by term. each \(\cos(kx)\) with positive integer \(k\) integrates to zero on \([0,\pi]\). in the products \(\cos(kx)\cos(4nx)\), orthogonality leaves only \(k=4n\), each with integral \(\pi/2\).</p>
-            <p>multiplying the coefficients for each matching pair and adding the constant term gives</p>
-            <div class="math-block">\[
-              \begin{aligned}
-              I &amp;= \frac{\pi}{3}\ln 4
-                  -\frac43\frac{\pi}{2}\sum_{n=1}^\infty\frac{r^{5n}}{4n}\\
-                &amp;= \frac{\pi}{3}\ln 4
-                  -\frac{\pi}{6}\sum_{n=1}^\infty\frac{(1/32)^n}{n}.
-              \end{aligned}
-            \]</div>
-            <p>the last sum is \(-\ln(1-1/32)=-\ln(31/32)\). substituting it and combining the logarithms yields</p>
-            <div class="math-block">\[
-              I=\frac{\pi}{6}\bigl(\ln 16+\ln(31/32)\bigr)
-               =\boxed{\frac{\pi}{6}\ln(31/2)}.
-            \]</div>
-          </details>
+                <h3>match the cosine terms</h3>
+                <p>both series converge absolutely and uniformly because \(r&lt;1\), so we can multiply them and integrate term by term. each \(\cos(kx)\) with positive integer \(k\) integrates to zero on \([0,\pi]\). in the products \(\cos(kx)\cos(4nx)\), orthogonality leaves only \(k=4n\), each with integral \(\pi/2\).</p>
+                <p>multiplying the coefficients for each matching pair and adding the constant term gives</p>
+                <div class="math-block">\[
+                  \begin{aligned}
+                  I &amp;= \frac{\pi}{3}\ln 4
+                      -\frac43\frac{\pi}{2}\sum_{n=1}^\infty\frac{r^{5n}}{4n}\\
+                    &amp;= \frac{\pi}{3}\ln 4
+                      -\frac{\pi}{6}\sum_{n=1}^\infty\frac{(1/32)^n}{n}.
+                  \end{aligned}
+                \]</div>
+                <p>the last sum is \(-\ln(1-1/32)=-\ln(31/32)\). substituting it and combining the logarithms yields</p>
+                <div class="math-block">\[
+                  I=\frac{\pi}{6}\bigl(\ln 16+\ln(31/32)\bigr)
+                   =\boxed{\frac{\pi}{6}\ln(31/2)}.
+                \]</div>
+              </div>
+            </details>
+          </div>
         </li>
 
         <li class="integral" aria-labelledby="iit-madras-2024-semifinals">
@@ -135,50 +139,54 @@
             <div class="math-block">\[
               \text{Find}\quad\frac{\alpha-\cos(1)+e^{-1/2}}{\beta}.
             \]</div>
-            <figcaption class="integral-source" id="iit-madras-2024-semifinals">source: 2024 iit madras integration bee semifinals</figcaption>
           </figure>
 
-          <details>
-            <summary>
-              <span class="solution-show">show solution</span>
-              <span class="solution-hide">hide solution</span>
-            </summary>
-            <h3>simplify the numerator</h3>
-            <p>in \(\alpha\), take \(u=\cos x\) and \(dv=xe^{(x^2-1)/2}\,dx\). then \(du=-\sin x\,dx\) and \(v=e^{(x^2-1)/2}\) by the chain rule. let \(I\) be the integral that remains after applying integration by parts.</p>
-            <div class="math-block">\[
-              I=\int_0^1 e^{(x^2-1)/2}\sin x\,dx.
-            \]</div>
-            <p>using \(\int u\,dv=uv-\int v\,du\), the minus sign in \(du\) turns the subtraction into addition.</p>
-            <div class="math-block">\[
-              \begin{aligned}
-              \alpha &amp;= \left[e^{(x^2-1)/2}\cos x\right]_0^1+I\\
-                     &amp;= e^0\cos(1)-e^{-1/2}\cos(0)+I\\
-                     &amp;= \cos(1)-e^{-1/2}+I.
-              \end{aligned}
-            \]</div>
-            <p>subtracting \(\cos(1)\) and adding \(e^{-1/2}\) leaves \(I\) in the numerator.</p>
+          <div class="integral-footer">
+            <p class="integral-source" id="iit-madras-2024-semifinals">source: 2024 iit madras integration bee semifinals</p>
+            <details>
+              <summary>
+                <span class="solution-show">show solution</span>
+                <span class="solution-hide">hide solution</span>
+              </summary>
+              <div class="integral-solution">
+                <h3>simplify the numerator</h3>
+                <p>in \(\alpha\), take \(u=\cos x\) and \(dv=xe^{(x^2-1)/2}\,dx\). then \(du=-\sin x\,dx\) and \(v=e^{(x^2-1)/2}\) by the chain rule. let \(I\) be the integral that remains after applying integration by parts.</p>
+                <div class="math-block">\[
+                  I=\int_0^1 e^{(x^2-1)/2}\sin x\,dx.
+                \]</div>
+                <p>using \(\int u\,dv=uv-\int v\,du\), the minus sign in \(du\) turns the subtraction into addition.</p>
+                <div class="math-block">\[
+                  \begin{aligned}
+                  \alpha &amp;= \left[e^{(x^2-1)/2}\cos x\right]_0^1+I\\
+                         &amp;= e^0\cos(1)-e^{-1/2}\cos(0)+I\\
+                         &amp;= \cos(1)-e^{-1/2}+I.
+                  \end{aligned}
+                \]</div>
+                <p>subtracting \(\cos(1)\) and adding \(e^{-1/2}\) leaves \(I\) in the numerator.</p>
 
-            <h3>rewrite the denominator</h3>
-            <p>in \(\beta\), complete the square by writing \(x^2-2x=(x-1)^2-1\). set \(t=2(x-1)\), so \(dx=dt/2\). the endpoints \(x=1\) and \(x=3/2\) become \(t=0\) and \(t=1\). the exponent becomes</p>
-            <div class="math-block">\[
-              2(x^2-2x)=\frac{t^2}{2}-2=\frac{t^2-1}{2}-\frac32.
-            \]</div>
-            <p>also, \(4x-4=2t\) and \(1-\cos(2t)=2\sin^2 t\). since \(\sin t\ge 0\) for \(0\le t\le 1\), the square root is \(\sqrt{2}\,|\sin t|=\sqrt{2}\sin t\).</p>
-            <p>substitute these expressions into \(\beta\) and pull the constants outside the integral.</p>
-            <div class="math-block">\[
-              \begin{aligned}
-              \beta &amp;= \int_0^1 e^{(t^2-1)/2-3/2}\sqrt{2}\sin t\,\frac{dt}{2}\\
-                    &amp;= \frac{e^{-3/2}}{\sqrt{2}}\int_0^1 e^{(t^2-1)/2}\sin t\,dt\\
-                    &amp;= \frac{e^{-3/2}}{\sqrt{2}}\,I.
-              \end{aligned}
-            \]</div>
-            <p>the last integral is \(I\) with \(t\) in place of \(x\). its integrand is positive on \((0,1]\), so \(I\ne 0\) and we can cancel it.</p>
-            <div class="math-block">\[
-              \frac{I}{\beta}
-              = \frac{I}{(e^{-3/2}/\sqrt{2})I}
-              = \boxed{\sqrt{2}\,e^{3/2}}.
-            \]</div>
-          </details>
+                <h3>rewrite the denominator</h3>
+                <p>in \(\beta\), complete the square by writing \(x^2-2x=(x-1)^2-1\). set \(t=2(x-1)\), so \(dx=dt/2\). the endpoints \(x=1\) and \(x=3/2\) become \(t=0\) and \(t=1\). the exponent becomes</p>
+                <div class="math-block">\[
+                  2(x^2-2x)=\frac{t^2}{2}-2=\frac{t^2-1}{2}-\frac32.
+                \]</div>
+                <p>also, \(4x-4=2t\) and \(1-\cos(2t)=2\sin^2 t\). since \(\sin t\ge 0\) for \(0\le t\le 1\), the square root is \(\sqrt{2}\,|\sin t|=\sqrt{2}\sin t\).</p>
+                <p>substitute these expressions into \(\beta\) and pull the constants outside the integral.</p>
+                <div class="math-block">\[
+                  \begin{aligned}
+                  \beta &amp;= \int_0^1 e^{(t^2-1)/2-3/2}\sqrt{2}\sin t\,\frac{dt}{2}\\
+                        &amp;= \frac{e^{-3/2}}{\sqrt{2}}\int_0^1 e^{(t^2-1)/2}\sin t\,dt\\
+                        &amp;= \frac{e^{-3/2}}{\sqrt{2}}\,I.
+                  \end{aligned}
+                \]</div>
+                <p>the last integral is \(I\) with \(t\) in place of \(x\). its integrand is positive on \((0,1]\), so \(I\ne 0\) and we can cancel it.</p>
+                <div class="math-block">\[
+                  \frac{I}{\beta}
+                  = \frac{I}{(e^{-3/2}/\sqrt{2})I}
+                  = \boxed{\sqrt{2}\,e^{3/2}}.
+                \]</div>
+              </div>
+            </details>
+          </div>
         </li>
 
         <li class="integral" aria-labelledby="math-stack-exchange-fourth-root">
@@ -186,64 +194,68 @@
             <div class="math-block">\[
               \text{Evaluate}\quad\int_0^\infty\frac{dx}{\sqrt[4]{7+\cosh x}}.
             \]</div>
-            <figcaption class="integral-source" id="math-stack-exchange-fourth-root">source: <a href="https://math.stackexchange.com/questions/1326557/integral-large-int-0-infty-fracdx-sqrt47-cosh-x">math stack exchange</a></figcaption>
           </figure>
 
-          <details>
-            <summary>
-              <span class="solution-show">show solution</span>
-              <span class="solution-hide">hide solution</span>
-            </summary>
-            <p>the substitutions below follow <a href="https://math.stackexchange.com/questions/1326557/integral-large-int-0-infty-fracdx-sqrt47-cosh-x#1379720">sangchul lee’s answer</a>.</p>
+          <div class="integral-footer">
+            <p class="integral-source" id="math-stack-exchange-fourth-root">source: <a href="https://math.stackexchange.com/questions/1326557/integral-large-int-0-infty-fracdx-sqrt47-cosh-x">math stack exchange</a></p>
+            <details>
+              <summary>
+                <span class="solution-show">show solution</span>
+                <span class="solution-hide">hide solution</span>
+              </summary>
+              <div class="integral-solution">
+                <p>the substitutions below follow <a href="https://math.stackexchange.com/questions/1326557/integral-large-int-0-infty-fracdx-sqrt47-cosh-x#1379720">sangchul lee’s answer</a>.</p>
 
-            <h3>use the triple-angle identity</h3>
-            <p>call the integral \(I\) and set \(v=8/(7+\cosh x)\). as \(x\) goes from \(0\) to \(\infty\), \(v\) decreases from \(1\) to \(0\). for \(x&gt;0\), \(\sinh x=\sqrt{\cosh^2 x-1}\). factoring the square root and differentiating \(\cosh x=8/v-7\) give</p>
-            <div class="math-block">\[
-              \begin{aligned}
-              \sinh x &amp;= \frac8v\sqrt{(1-v)(1-3v/4)},\\
-              dx &amp;= -\frac{dv}{v\sqrt{(1-v)(1-3v/4)}}.
-              \end{aligned}
-            \]</div>
-            <p>the reciprocal fourth root is \((v/8)^{1/4}\). reverse the bounds to absorb the minus sign.</p>
-            <div class="math-block">\[
-              I=2^{-3/4}\int_0^1
-              \frac{v^{-3/4}\,dv}{\sqrt{(1-v)(1-3v/4)}}.
-            \]</div>
-            <p>now set \(v=\operatorname{sech}^2 t=1/\cosh^2 t\). the bounds become \(t=\infty\) and \(t=0\). since \(dv=-2v\tanh t\,dt\) and \(\sqrt{1-v}=\tanh t\) for \(t\ge0\), reversing the bounds gives</p>
-            <div class="math-block">\[
-              I=2^{5/4}\int_0^\infty
-              \frac{\sqrt{\cosh t}}{\sqrt{4\cosh^2 t-3}}\,dt.
-            \]</div>
-            <p>use \(\cosh(3t)=\cosh t\,(4\cosh^2 t-3)\) to turn the integrand into \(\cosh t/\sqrt{\cosh(3t)}\).</p>
+                <h3>use the triple-angle identity</h3>
+                <p>call the integral \(I\) and set \(v=8/(7+\cosh x)\). as \(x\) goes from \(0\) to \(\infty\), \(v\) decreases from \(1\) to \(0\). for \(x&gt;0\), \(\sinh x=\sqrt{\cosh^2 x-1}\). factoring the square root and differentiating \(\cosh x=8/v-7\) give</p>
+                <div class="math-block">\[
+                  \begin{aligned}
+                  \sinh x &amp;= \frac8v\sqrt{(1-v)(1-3v/4)},\\
+                  dx &amp;= -\frac{dv}{v\sqrt{(1-v)(1-3v/4)}}.
+                  \end{aligned}
+                \]</div>
+                <p>the reciprocal fourth root is \((v/8)^{1/4}\). reverse the bounds to absorb the minus sign.</p>
+                <div class="math-block">\[
+                  I=2^{-3/4}\int_0^1
+                  \frac{v^{-3/4}\,dv}{\sqrt{(1-v)(1-3v/4)}}.
+                \]</div>
+                <p>now set \(v=\operatorname{sech}^2 t=1/\cosh^2 t\). the bounds become \(t=\infty\) and \(t=0\). since \(dv=-2v\tanh t\,dt\) and \(\sqrt{1-v}=\tanh t\) for \(t\ge0\), reversing the bounds gives</p>
+                <div class="math-block">\[
+                  I=2^{5/4}\int_0^\infty
+                  \frac{\sqrt{\cosh t}}{\sqrt{4\cosh^2 t-3}}\,dt.
+                \]</div>
+                <p>use \(\cosh(3t)=\cosh t\,(4\cosh^2 t-3)\) to turn the integrand into \(\cosh t/\sqrt{\cosh(3t)}\).</p>
 
-            <h3>turn it into a beta integral</h3>
-            <p>the new integrand is even, so extend the integral to the whole real line and divide by two. on that line, \(e^t/\sqrt{\cosh(3t)}\) and \(e^{-t}/\sqrt{\cosh(3t)}\) have the same integral by \(t\mapsto -t\). their average has numerator \(\cosh t\), so</p>
-            <div class="math-block">\[
-              I=2^{1/4}\int_{-\infty}^{\infty}
-              \frac{e^t}{\sqrt{\cosh(3t)}}\,dt.
-            \]</div>
-            <p>with \(y=e^{6t}\), we have \(e^t=y^{1/6}\), \(dt=dy/(6y)\), and \(\cosh(3t)=(1+y)/(2\sqrt y)\). combining the powers of \(y\) gives \(y^{1/6+1/4-1}=y^{-7/12}\).</p>
-            <div class="math-block">\[
-              \begin{aligned}
-              I &amp;= \frac{1}{3\sqrt[4]{2}}\int_0^\infty
-              \frac{y^{-7/12}}{\sqrt{1+y}}\,dy\\
-                &amp;= \frac{B(5/12,1/12)}{3\sqrt[4]{2}}\\
-                &amp;= \frac{\Gamma(5/12)\Gamma(1/12)}{3\sqrt[4]{2}\sqrt{\pi}}.
-              \end{aligned}
-            \]</div>
-            <p>in the beta integral \(B(a,b)\), the numerator has exponent \(a-1\) and the denominator has exponent \(a+b\). here those are \(-7/12\) and \(1/2\), so \(a=5/12\) and \(b=1/12\). the gamma denominator is \(\Gamma(a+b)=\Gamma(1/2)=\sqrt{\pi}\).</p>
+                <h3>turn it into a beta integral</h3>
+                <p>the new integrand is even, so extend the integral to the whole real line and divide by two. on that line, \(e^t/\sqrt{\cosh(3t)}\) and \(e^{-t}/\sqrt{\cosh(3t)}\) have the same integral by \(t\mapsto -t\). their average has numerator \(\cosh t\), so</p>
+                <div class="math-block">\[
+                  I=2^{1/4}\int_{-\infty}^{\infty}
+                  \frac{e^t}{\sqrt{\cosh(3t)}}\,dt.
+                \]</div>
+                <p>with \(y=e^{6t}\), we have \(e^t=y^{1/6}\), \(dt=dy/(6y)\), and \(\cosh(3t)=(1+y)/(2\sqrt y)\). combining the powers of \(y\) gives \(y^{1/6+1/4-1}=y^{-7/12}\).</p>
+                <div class="math-block">\[
+                  \begin{aligned}
+                  I &amp;= \frac{1}{3\sqrt[4]{2}}\int_0^\infty
+                  \frac{y^{-7/12}}{\sqrt{1+y}}\,dy\\
+                    &amp;= \frac{B(5/12,1/12)}{3\sqrt[4]{2}}\\
+                    &amp;= \frac{\Gamma(5/12)\Gamma(1/12)}{3\sqrt[4]{2}\sqrt{\pi}}.
+                  \end{aligned}
+                \]</div>
+                <p>in the beta integral \(B(a,b)\), the numerator has exponent \(a-1\) and the denominator has exponent \(a+b\). here those are \(-7/12\) and \(1/2\), so \(a=5/12\) and \(b=1/12\). the gamma denominator is \(\Gamma(a+b)=\Gamma(1/2)=\sqrt{\pi}\).</p>
 
-            <h3>simplify the gamma factors</h3>
-            <p>gamma triplication at \(z=1/12\) gives</p>
-            <div class="math-block">\[
-              \Gamma(1/12)\Gamma(5/12)\Gamma(3/4)
-              = 2\pi\,3^{1/4}\Gamma(1/4).
-            \]</div>
-            <p>reflection gives \(\Gamma(1/4)\Gamma(3/4)=\pi/\sin(\pi/4)=\sqrt{2}\pi\). divide the triplication identity by \(\Gamma(3/4)\) and use reflection to get \(\Gamma(1/12)\Gamma(5/12)=\sqrt{2}\,3^{1/4}\Gamma(1/4)^2\). substituting that product into \(I\) yields</p>
-            <div class="math-block">\[
-              \boxed{I=\frac{\sqrt[4]{6}}{3\sqrt{\pi}}\Gamma(1/4)^2}.
-            \]</div>
-          </details>
+                <h3>simplify the gamma factors</h3>
+                <p>gamma triplication at \(z=1/12\) gives</p>
+                <div class="math-block">\[
+                  \Gamma(1/12)\Gamma(5/12)\Gamma(3/4)
+                  = 2\pi\,3^{1/4}\Gamma(1/4).
+                \]</div>
+                <p>reflection gives \(\Gamma(1/4)\Gamma(3/4)=\pi/\sin(\pi/4)=\sqrt{2}\pi\). divide the triplication identity by \(\Gamma(3/4)\) and use reflection to get \(\Gamma(1/12)\Gamma(5/12)=\sqrt{2}\,3^{1/4}\Gamma(1/4)^2\). substituting that product into \(I\) yields</p>
+                <div class="math-block">\[
+                  \boxed{I=\frac{\sqrt[4]{6}}{3\sqrt{\pi}}\Gamma(1/4)^2}.
+                \]</div>
+              </div>
+            </details>
+          </div>
         </li>
       </ol>
     </main>

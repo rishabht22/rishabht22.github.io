@@ -18,9 +18,25 @@
 
 .integral .math-block { max-width: 100%; margin-block: 10px; }
 .integral .katex-display { width: max-content; min-width: 100%; }
-.integral-source { color: var(--muted); font-size: 14px; text-align: end; }
 
-.integral details { margin-top: 14px; }
+.integral-footer {
+  display: flow-root;
+  margin-top: 14px;
+  line-height: 1.75rem;
+}
+
+.integral-footer .integral-source {
+  float: inline-end;
+  max-inline-size: calc(100% - 9rem);
+  margin: 0;
+  padding-block: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.integral-solution { clear: both; }
 
 .integral summary {
   width: fit-content;
