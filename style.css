@@ -176,6 +176,8 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-ra
 .experience-list { display: grid; gap: 12px; padding-inline-start: 20px; list-style: disc; }
 .experience-list h3 { margin: 0; font-size: inherit; font-weight: 600; }
 
+.courses-list { padding-inline-start: 20px; list-style: disc; }
+
 /* Subpages -------------------------------------------------------------- */
 
 .page { max-width: 680px; }

@@ -29,8 +29,8 @@ this site the way Rishabh wants it. Read all of it before changing anything.
   tabs for experience/, notes/, coursework/ and fav-integrals/. Contact
   details are under the hobbies. Keep the profile and tab order in sync
   across these pages and index.html. The old about/ and contact/ addresses
-  redirect to the homepage. Notes
-  and coursework list their entries by date and course code, respectively.
+  redirect to the homepage. Notes show dates, and the courses tab at
+  coursework/ lists classes by term.
   The notes live in notes/<slug>/
   and use notes/math.js to render KaTeX. The main site shares the root
   style.css. sitemap.xml lists its indexed pages. Keep links on these pages
@@ -120,9 +120,7 @@ Notes: "Residual Denoising vs. Action-Space Residuals in Diffusion Policies"
 (Oct 2026), "Bias and Convergence in Gradient-Clipped SGD" (Sep 2026).
 There is also an unlisted PPO note (notes/ppo-episode-boundaries), noindex.
 
-Coursework (one flat list, not by term): CS 189, EECS 127, CS 61B, CS 61A,
-CS 70, EE 66, BIOE 100, ANTHRO 2AC, Linear Algebra & Differential Equations,
-Calculus 3, Intermediate Programming Methodologies in C++.
+Courses by term as listed in coursework/index.html.
 
 Highlights (verified from the old site's history): FTC Hall of Fame #14
 all-time of 30,000+ teams; 1st UC Berkeley Integration Bee 2026; 2x AIME
