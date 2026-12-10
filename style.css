@@ -85,10 +85,12 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-ra
 .name a { color: inherit; text-decoration: none; }
 .name a:hover { color: var(--link); }
 
-.bio { font-size: 17px; text-wrap: pretty; }
+.bio { grid-area: 1 / 1; font-size: 17px; text-wrap: pretty; }
 .bio p + p { margin-top: 12px; }
+.bio ul { margin-top: 4px; padding-inline-start: 20px; list-style: disc; }
 
 .me {
+  grid-area: 1 / 2;
   display: block;
   width: 100%;
   height: auto;
@@ -193,7 +195,13 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-ra
 
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 40px); padding-block: 52px 72px; }
-  .profile { grid-template-columns: minmax(0, 1fr) clamp(80px, 24vw, 120px); gap: 16px; }
+  .profile { display: flow-root; }
+  .me {
+    float: inline-end;
+    width: clamp(80px, 24vw, 120px);
+    margin-inline-start: 16px;
+    margin-block-end: 8px;
+  }
   .title { font-size: 38px; }
   .note .title { font-size: 32px; }
   .note h2 { font-size: 21px; }
