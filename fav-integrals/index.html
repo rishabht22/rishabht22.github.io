@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap">
-  <link rel="stylesheet" href="../style.css?v=11">
-  <link rel="stylesheet" href="integrals.css?v=1">
+  <link rel="stylesheet" href="../style.css?v=12">
+  <link rel="stylesheet" href="integrals.css?v=2">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css" integrity="sha384-3rdsX6e5mueWyoweR9NIVmtEsUkokpBT/0ALqKKIBMr9j4qhHkaIkAcGgsE6uVlp" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js" integrity="sha384-QFFtAGzvvj+bfgCGxXJlNZZR1nXEZgvG8tDLCCY1F19xl20WlfTYgguB4VcNdxYk" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -36,6 +36,26 @@
             <li>photography</li>
             <li>integration bees (send me a good integral if you have one)</li>
           </ul>
+          <div class="profile-contact" id="contact">
+            <dl>
+              <div>
+                <dt>main</dt>
+                <dd><a href="mailto:rishabh.thakur@berkeley.edu">rishabh.thakur@berkeley.edu</a></dd>
+              </div>
+              <div>
+                <dt>short</dt>
+                <dd><a href="mailto:rsi@berkeley.edu">rsi@berkeley.edu</a></dd>
+              </div>
+            </dl>
+            <nav class="profile-socials" aria-label="social profiles">
+              <a href="https://github.com/rishabht22" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/rishabhthakur0" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+              </a>
+            </nav>
+          </div>
         </div>
       </div>
     </header>
@@ -46,48 +66,69 @@
         <li><a href="../notes/">notes</a></li>
         <li><a href="../coursework/">coursework</a></li>
         <li><a href="../fav-integrals/" aria-current="page">fav integrals</a></li>
-        <li><a href="../contact/">contact</a></li>
       </ul>
     </nav>
 
-    <main class="tab-content" id="main" aria-labelledby="fav-integrals-title">
-      <h2 class="tab-title" id="fav-integrals-title">fav integrals</h2>
+    <main class="tab-content" id="main" aria-label="fav integrals">
       <p class="lead">nice integrals i’ve found or written myself.</p>
 
       <div class="note">
-        <!-- Copy an article for each new problem. Match aria-labelledby to its new heading id. -->
+        <!-- Copy an article for each new problem. Match aria-labelledby to its new caption id. -->
         <article class="integral" aria-labelledby="iit-madras-2024-semifinals">
-          <h3 id="iit-madras-2024-semifinals"><a href="https://www.youtube.com/watch?v=XiCsh4TLI-4">2024 IIT Madras Integration Bee semifinals</a></h3>
-
-          <div class="math-block">\[
-            \alpha=\int_0^1 xe^{(x^2-1)/2}\cos(x)\,dx
-          \]</div>
-          <div class="math-block">\[
-            \beta=\int_1^{3/2} e^{2(x^2-2x)}\sqrt{1-\cos(4x-4)}\,dx
-          \]</div>
-          <div class="math-block">\[
-            \text{Find}\quad\frac{\alpha-\cos(1)+e^{-1/2}}{\beta}.
-          \]</div>
+          <figure>
+            <div class="integral-definitions">
+              <div class="math-block">\[
+                \alpha=\int_0^1 xe^{(x^2-1)/2}\cos(x)\,dx
+              \]</div>
+              <div class="math-block">\[
+                \beta=\int_1^{3/2} e^{2(x^2-2x)}\sqrt{1-\cos(4x-4)}\,dx
+              \]</div>
+            </div>
+            <div class="math-block">\[
+              \text{Find}\quad\frac{\alpha-\cos(1)+e^{-1/2}}{\beta}.
+            \]</div>
+            <figcaption class="integral-source" id="iit-madras-2024-semifinals">source: 2024 iit madras integration bee semifinals</figcaption>
+          </figure>
 
           <details>
-            <summary>solution</summary>
-            <p>Integrate \(\alpha\) by parts with \(u=\cos x\) and \(v=e^{(x^2-1)/2}\). The boundary term is \(\cos(1)-e^{-1/2}\), so the numerator becomes</p>
+            <summary>
+              <span class="solution-show">show solution</span>
+              <span class="solution-hide">hide solution</span>
+            </summary>
+            <h3>simplify the numerator</h3>
+            <p>In \(\alpha\), take \(u=\cos x\) and \(dv=xe^{(x^2-1)/2}\,dx\). Then \(du=-\sin x\,dx\) and \(v=e^{(x^2-1)/2}\) by the chain rule. Let \(I\) be the integral that remains after applying integration by parts.</p>
+            <div class="math-block">\[
+              I=\int_0^1 e^{(x^2-1)/2}\sin x\,dx.
+            \]</div>
+            <p>Using \(\int u\,dv=uv-\int v\,du\), the minus sign in \(du\) turns the subtraction into addition.</p>
             <div class="math-block">\[
               \begin{aligned}
-              I &amp;= \alpha-\cos(1)+e^{-1/2}\\
-                &amp;= \int_0^1 e^{(x^2-1)/2}\sin x\,dx.
+              \alpha &amp;= \left[e^{(x^2-1)/2}\cos x\right]_0^1+I\\
+                     &amp;= e^0\cos(1)-e^{-1/2}\cos(0)+I\\
+                     &amp;= \cos(1)-e^{-1/2}+I.
               \end{aligned}
             \]</div>
-            <p>In \(\beta\), set \(t=2(x-1)\). The bounds become \(0\) and \(1\), with \(dx=dt/2\) and \(2(x^2-2x)=t^2/2-2\). Since \(\sin t\ge 0\) on this interval, \(\sqrt{1-\cos(2t)}=\sqrt{2}\sin t\). This gives</p>
+            <p>Subtracting \(\cos(1)\) and adding \(e^{-1/2}\) leaves \(I\) in the numerator.</p>
+
+            <h3>rewrite the denominator</h3>
+            <p>In \(\beta\), complete the square by writing \(x^2-2x=(x-1)^2-1\). Set \(t=2(x-1)\), so \(dx=dt/2\). The endpoints \(x=1\) and \(x=3/2\) become \(t=0\) and \(t=1\). The exponent becomes</p>
+            <div class="math-block">\[
+              2(x^2-2x)=\frac{t^2}{2}-2=\frac{t^2-1}{2}-\frac32.
+            \]</div>
+            <p>Also, \(4x-4=2t\) and \(1-\cos(2t)=2\sin^2 t\). Since \(\sin t\ge 0\) for \(0\le t\le 1\), the square root is \(\sqrt{2}\,|\sin t|=\sqrt{2}\sin t\).</p>
+            <p>Substitute these expressions into \(\beta\) and pull the constants outside the integral.</p>
             <div class="math-block">\[
               \begin{aligned}
-              \beta &amp;= \frac{1}{\sqrt{2}}\int_0^1 e^{t^2/2-2}\sin t\,dt\\
+              \beta &amp;= \int_0^1 e^{(t^2-1)/2-3/2}\sqrt{2}\sin t\,\frac{dt}{2}\\
+                    &amp;= \frac{e^{-3/2}}{\sqrt{2}}\int_0^1 e^{(t^2-1)/2}\sin t\,dt\\
                     &amp;= \frac{e^{-3/2}}{\sqrt{2}}\,I.
               \end{aligned}
             \]</div>
-            <p>The common integral is positive, so it cancels.</p>
+            <p>The last integral is \(I\) with \(t\) in place of \(x\). Its integrand is positive on \((0,1]\), so \(I\ne 0\) and we can cancel it.</p>
             <div class="math-block">\[
-              \frac{I}{\beta}=\boxed{\sqrt{2}\,e^{3/2}}.
+              \frac{I}{\beta}
+              = \frac{I}{(e^{-3/2}/\sqrt{2})I}
+              = \boxed{\sqrt{2}\,e^{3/2}}.
             \]</div>
           </details>
         </article>
