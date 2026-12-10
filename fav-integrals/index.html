@@ -189,6 +189,68 @@
           </div>
         </li>
 
+        <li class="integral" aria-labelledby="arctangent-rational-integral">
+          <figure>
+            <div class="math-block">\[
+              \int_0^\infty
+              \frac{1}{x}\arctan\left(\frac{5x^3+29x}{x^4+7x^2+30}\right)\,dx.
+            \]</div>
+          </figure>
+
+          <div class="integral-footer">
+            <p class="integral-source" id="arctangent-rational-integral">source: made by me!</p>
+            <details>
+              <summary>
+                <span class="solution-show">show solution</span>
+                <span class="solution-hide">hide solution</span>
+              </summary>
+              <div class="integral-solution">
+                <h3>split the arctangent</h3>
+                <p>write the denominator as \((x^2+5)(x^2+6)-4x^2\). to get this polynomial as the numerator of \(1-uv\), choose</p>
+                <div class="math-block">\[
+                  u=\frac{4x}{x^2+5},\qquad v=\frac{x}{x^2+6}.
+                \]</div>
+                <p>with those choices, the tangent addition formula gives</p>
+                <div class="math-block">\[
+                  \begin{gathered}
+                  \tan(\arctan u+\arctan v)=\frac{u+v}{1-uv}\\
+                  =\frac{5x^3+29x}{x^4+7x^2+30}.
+                  \end{gathered}
+                \]</div>
+                <p>for \(x&gt;0\), both angles are positive and less than \(\pi/2\). since \(1-uv&gt;0\), the cosine of their sum is positive, so the sum is also less than \(\pi/2\). the original arctangent is therefore \(\arctan u+\arctan v\).</p>
+                <p>the tangent subtraction formula gives another way to write each term. for \(a&gt;b&gt;0\) and \(x&gt;0\), the difference on the right already lies between \(0\) and \(\pi/2\).</p>
+                <div class="math-block">\[
+                  \begin{gathered}
+                  \arctan\left(\frac{(a-b)x}{x^2+ab}\right)\\
+                  =\arctan(a/x)-\arctan(b/x).
+                  \end{gathered}
+                \]</div>
+                <p>use \((a,b)=(5,1)\) for \(u\) and \((3,2)\) for \(v\).</p>
+
+                <h3>integrate the differences</h3>
+                <p>for fixed \(x&gt;0\), the derivative of \(\arctan(t/x)\) with respect to \(t\) is \(x/(x^2+t^2)\). integrate from \(b\) to \(a\), then divide by \(x\).</p>
+                <div class="math-block">\[
+                  \begin{gathered}
+                  \frac{\arctan(a/x)-\arctan(b/x)}{x}\\
+                  =\int_b^a\frac{dt}{x^2+t^2}.
+                  \end{gathered}
+                \]</div>
+                <p>the integrand is nonnegative, so we can switch the order of integration. the integral in \(x\) is</p>
+                <div class="math-block">\[
+                  \int_0^\infty\frac{dx}{x^2+t^2}
+                  =\frac1t\bigl[\arctan(x/t)\bigr]_0^\infty
+                  =\frac{\pi}{2t}.
+                \]</div>
+                <p>integrating \(\pi/(2t)\) from \(b\) to \(a\) gives \((\pi/2)\ln(a/b)\). adding the contributions from the two pairs gives</p>
+                <div class="math-block">\[
+                  \frac{\pi}{2}\ln 5+\frac{\pi}{2}\ln\left(\frac32\right)
+                  =\boxed{\frac{\pi}{2}\ln\left(\frac{15}{2}\right)}.
+                \]</div>
+              </div>
+            </details>
+          </div>
+        </li>
+
         <li class="integral" aria-labelledby="math-stack-exchange-fourth-root">
           <figure>
             <div class="math-block">\[
