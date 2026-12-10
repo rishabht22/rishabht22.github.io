@@ -166,7 +166,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-ra
 .desc { margin-top: 2px; color: var(--muted); font-size: 14px; }
 
 .contact-links { display: grid; gap: 10px; overflow-wrap: anywhere; }
-.contact-label { color: var(--muted); }
+.contact-label { display: inline-block; min-width: 3rem; color: var(--muted); }
 
 /* Notes ----------------------------------------------------------------- */
 
