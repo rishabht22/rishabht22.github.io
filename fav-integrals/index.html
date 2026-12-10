@@ -74,6 +74,56 @@
 
       <ol class="note integral-list">
         <!-- Copy a list item for each new problem. Match aria-labelledby to its new caption id. -->
+        <li class="integral" aria-labelledby="log-cosine-integral">
+          <figure>
+            <div class="math-block">\[
+              \text{Evaluate}\quad\int_0^\pi
+              \frac{\ln(5-4\cos x)}{5-4\cos(4x)}\,dx.
+            \]</div>
+            <figcaption class="integral-source" id="log-cosine-integral">made by me!</figcaption>
+          </figure>
+
+          <details>
+            <summary>
+              <span class="solution-show">show solution</span>
+              <span class="solution-hide">hide solution</span>
+            </summary>
+            <h3>expand the logarithm and the reciprocal</h3>
+            <p>Call the integral \(I\) and let \(r=1/2\). For any angle \(\theta\), \(5-4\cos\theta=4(1-2r\cos\theta+r^2)=4|1-re^{i\theta}|^2\). Apply the power series for \(\log(1-z)\) at \(z=re^{ix}\) and take twice its real part to get</p>
+            <div class="math-block">\[
+              \ln(5-4\cos x)=\ln 4-2\sum_{k=1}^\infty
+              \frac{r^k}{k}\cos(kx).
+            \]</div>
+            <p>For the denominator, sum the geometric series in \(re^{i\theta}\) and \(re^{-i\theta}\), counting the constant term once. The result is</p>
+            <div class="math-block">\[
+              1+2\sum_{n=1}^\infty r^n\cos(n\theta)
+              =\frac{1-r^2}{1-2r\cos\theta+r^2}.
+            \]</div>
+            <p>Set \(\theta=4x\) and use \(4(1-r^2)=3\).</p>
+            <div class="math-block">\[
+              \frac{1}{5-4\cos(4x)}
+              =\frac13\left(1+2\sum_{n=1}^\infty r^n\cos(4nx)\right).
+            \]</div>
+
+            <h3>match the cosine terms</h3>
+            <p>Both series converge absolutely and uniformly because \(r&lt;1\), so we can multiply them and integrate term by term. Each \(\cos(kx)\) with positive integer \(k\) integrates to zero on \([0,\pi]\). In the products \(\cos(kx)\cos(4nx)\), orthogonality leaves only \(k=4n\), each with integral \(\pi/2\).</p>
+            <p>Multiplying the coefficients for each matching pair and adding the constant term gives</p>
+            <div class="math-block">\[
+              \begin{aligned}
+              I &amp;= \frac{\pi}{3}\ln 4
+                  -\frac43\frac{\pi}{2}\sum_{n=1}^\infty\frac{r^{5n}}{4n}\\
+                &amp;= \frac{\pi}{3}\ln 4
+                  -\frac{\pi}{6}\sum_{n=1}^\infty\frac{(1/32)^n}{n}.
+              \end{aligned}
+            \]</div>
+            <p>The last sum is \(-\ln(1-1/32)=-\ln(31/32)\). Substituting it and combining the logarithms yields</p>
+            <div class="math-block">\[
+              I=\frac{\pi}{6}\bigl(\ln 16+\ln(31/32)\bigr)
+               =\boxed{\frac{\pi}{6}\ln(31/2)}.
+            \]</div>
+          </details>
+        </li>
+
         <li class="integral" aria-labelledby="iit-madras-2024-semifinals">
           <figure>
             <div class="integral-definitions">
