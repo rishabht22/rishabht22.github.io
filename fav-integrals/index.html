@@ -132,6 +132,71 @@
             \]</div>
           </details>
         </li>
+
+        <li class="integral" aria-labelledby="math-stack-exchange-fourth-root">
+          <figure>
+            <div class="math-block">\[
+              \text{Evaluate}\quad\int_0^\infty\frac{dx}{\sqrt[4]{7+\cosh x}}.
+            \]</div>
+            <figcaption class="integral-source" id="math-stack-exchange-fourth-root">source: <a href="https://math.stackexchange.com/questions/1326557/integral-large-int-0-infty-fracdx-sqrt47-cosh-x">math stack exchange</a></figcaption>
+          </figure>
+
+          <details>
+            <summary>
+              <span class="solution-show">show solution</span>
+              <span class="solution-hide">hide solution</span>
+            </summary>
+            <p>The substitutions below follow <a href="https://math.stackexchange.com/questions/1326557/integral-large-int-0-infty-fracdx-sqrt47-cosh-x#1379720">Sangchul Lee’s answer</a>.</p>
+
+            <h3>use the triple-angle identity</h3>
+            <p>Call the integral \(I\) and set \(v=8/(7+\cosh x)\). As \(x\) goes from \(0\) to \(\infty\), \(v\) decreases from \(1\) to \(0\). For \(x&gt;0\), \(\sinh x=\sqrt{\cosh^2 x-1}\). Factoring the square root and differentiating \(\cosh x=8/v-7\) give</p>
+            <div class="math-block">\[
+              \begin{aligned}
+              \sinh x &amp;= \frac8v\sqrt{(1-v)(1-3v/4)},\\
+              dx &amp;= -\frac{dv}{v\sqrt{(1-v)(1-3v/4)}}.
+              \end{aligned}
+            \]</div>
+            <p>The reciprocal fourth root is \((v/8)^{1/4}\). Reverse the bounds to absorb the minus sign.</p>
+            <div class="math-block">\[
+              I=2^{-3/4}\int_0^1
+              \frac{v^{-3/4}\,dv}{\sqrt{(1-v)(1-3v/4)}}.
+            \]</div>
+            <p>Now set \(v=\operatorname{sech}^2 t=1/\cosh^2 t\). The bounds become \(t=\infty\) and \(t=0\). Since \(dv=-2v\tanh t\,dt\) and \(\sqrt{1-v}=\tanh t\) for \(t\ge0\), reversing the bounds gives</p>
+            <div class="math-block">\[
+              I=2^{5/4}\int_0^\infty
+              \frac{\sqrt{\cosh t}}{\sqrt{4\cosh^2 t-3}}\,dt.
+            \]</div>
+            <p>Use \(\cosh(3t)=\cosh t\,(4\cosh^2 t-3)\) to turn the integrand into \(\cosh t/\sqrt{\cosh(3t)}\).</p>
+
+            <h3>turn it into a beta integral</h3>
+            <p>The new integrand is even, so extend the integral to the whole real line and divide by two. On that line, \(e^t/\sqrt{\cosh(3t)}\) and \(e^{-t}/\sqrt{\cosh(3t)}\) have the same integral by \(t\mapsto -t\). Their average has numerator \(\cosh t\), so</p>
+            <div class="math-block">\[
+              I=2^{1/4}\int_{-\infty}^{\infty}
+              \frac{e^t}{\sqrt{\cosh(3t)}}\,dt.
+            \]</div>
+            <p>With \(y=e^{6t}\), we have \(e^t=y^{1/6}\), \(dt=dy/(6y)\), and \(\cosh(3t)=(1+y)/(2\sqrt y)\). Combining the powers of \(y\) gives \(y^{1/6+1/4-1}=y^{-7/12}\).</p>
+            <div class="math-block">\[
+              \begin{aligned}
+              I &amp;= \frac{1}{3\sqrt[4]{2}}\int_0^\infty
+              \frac{y^{-7/12}}{\sqrt{1+y}}\,dy\\
+                &amp;= \frac{B(5/12,1/12)}{3\sqrt[4]{2}}\\
+                &amp;= \frac{\Gamma(5/12)\Gamma(1/12)}{3\sqrt[4]{2}\sqrt{\pi}}.
+              \end{aligned}
+            \]</div>
+            <p>In the beta integral \(B(a,b)\), the numerator has exponent \(a-1\) and the denominator has exponent \(a+b\). Here those are \(-7/12\) and \(1/2\), so \(a=5/12\) and \(b=1/12\). The gamma denominator is \(\Gamma(a+b)=\Gamma(1/2)=\sqrt{\pi}\).</p>
+
+            <h3>simplify the gamma factors</h3>
+            <p>Gamma triplication at \(z=1/12\) gives</p>
+            <div class="math-block">\[
+              \Gamma(1/12)\Gamma(5/12)\Gamma(3/4)
+              = 2\pi\,3^{1/4}\Gamma(1/4).
+            \]</div>
+            <p>Reflection gives \(\Gamma(1/4)\Gamma(3/4)=\pi/\sin(\pi/4)=\sqrt{2}\pi\). Divide the triplication identity by \(\Gamma(3/4)\) and use reflection to get \(\Gamma(1/12)\Gamma(5/12)=\sqrt{2}\,3^{1/4}\Gamma(1/4)^2\). Substituting that product into \(I\) yields</p>
+            <div class="math-block">\[
+              \boxed{I=\frac{\sqrt[4]{6}}{3\sqrt{\pi}}\Gamma(1/4)^2}.
+            \]</div>
+          </details>
+        </li>
       </ol>
     </main>
   </div>
