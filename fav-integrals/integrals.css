@@ -67,3 +67,9 @@
 @media (max-width: 480px) {
   .integral .math-block { font-size: 0.88rem; }
 }
+
+@media (max-width: 375px) {
+  .integral[aria-labelledby="cardano-cube-root-integral"] figure .math-block {
+    font-size: 0.73rem;
+  }
+}

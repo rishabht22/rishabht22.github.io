@@ -6,7 +6,7 @@
   <meta name="author" content="Rishabh Thakur">
   <meta name="theme-color" content="#FBF8F3">
   <meta name="color-scheme" content="light">
-  <title>fav integrals | Rishabh Thakur</title>
+  <title>fav integrals | rishabh thakur</title>
   <link rel="canonical" href="https://rishabht.com/fav-integrals/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon-180.png">
@@ -14,22 +14,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap">
   <link rel="stylesheet" href="../style.css?v=13">
-  <link rel="stylesheet" href="integrals.css?v=4">
+  <link rel="stylesheet" href="integrals.css?v=5">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css" integrity="sha384-3rdsX6e5mueWyoweR9NIVmtEsUkokpBT/0ALqKKIBMr9j4qhHkaIkAcGgsE6uVlp" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js" integrity="sha384-QFFtAGzvvj+bfgCGxXJlNZZR1nXEZgvG8tDLCCY1F19xl20WlfTYgguB4VcNdxYk" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
   <script defer src="../notes/math.js?v=1"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">skip to content</a>
 
   <div class="wrap site-shell">
     <header>
       <h1 class="name"><a href="../">rishabh thakur</a></h1>
       <div class="profile">
-        <img class="me" src="../self-picture.jpeg" alt="Rishabh Thakur" width="400" height="400" fetchpriority="high">
+        <img class="me" src="../self-picture.jpeg" alt="rishabh thakur" width="400" height="400" fetchpriority="high">
         <div class="bio">
-          <p>hey! i'm an undergrad studying EECS at uc berkeley as a regents' &amp; chancellor's scholar. i'm also currently a researcher at <a href="https://bair.berkeley.edu/">berkeley AI research (BAIR)</a>. i'm broadly interested in RL, generative models, and the math behind learning. as of late, i've been looking into applying RL and RSI to real-world problems, such as robotics. to this end, i've been mainly exploring post-training, continual learning, and compositional generalization.</p>
+          <p>hey! i'm studying eecs at uc berkeley as a regents' &amp; chancellor's scholar. i'm also currently a researcher at <a href="https://bair.berkeley.edu/">berkeley ai research (bair)</a>. i'm broadly interested in rl, generative models, and the math behind learning. as of late, i've been looking into applying rl and rsi to real-world problems, such as robotics. to this end, i've been mainly exploring post-training, continual learning, and compositional generalization.</p>
           <p>for fun, i enjoy:</p>
           <ul role="list">
             <li>playing soccer</li>
@@ -48,10 +48,10 @@
               </div>
             </dl>
             <nav class="profile-socials" aria-label="social profiles">
-              <a href="https://github.com/rishabht22" aria-label="GitHub">
+              <a href="https://github.com/rishabht22" aria-label="github">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
               </a>
-              <a href="https://www.linkedin.com/in/rishabhthakur0" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/in/rishabhthakur0" aria-label="linkedin">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
               </a>
             </nav>
@@ -60,7 +60,7 @@
       </div>
     </header>
 
-    <nav class="site-tabs" aria-label="Site">
+    <nav class="site-tabs" aria-label="site">
       <ul>
         <li><a href="../experience/">experience</a></li>
         <li><a href="../notes/">notes</a></li>
@@ -72,55 +72,51 @@
     <main class="tab-content" id="main" aria-label="fav integrals">
       <ol class="note integral-list">
         <!-- Copy a list item for each new problem. Match aria-labelledby to its new source id. -->
-        <li class="integral" aria-labelledby="log-cosine-integral">
+        <li class="integral" aria-labelledby="reciprocal-parameter-log-integral">
           <figure>
             <div class="math-block">\[
-              \text{Evaluate}\quad\int_0^\pi
-              \frac{\ln(5-4\cos x)}{5-4\cos(4x)}\,dx.
+              \int_0^\infty\frac1x\ln\left(
+              \frac{(2x^2+5x+2)^2}{(x+1)^2(4x^2+17x+4)}
+              \right)dx
             \]</div>
           </figure>
 
           <div class="integral-footer">
-            <p class="integral-source" id="log-cosine-integral">source: made by me!</p>
+            <p class="integral-source" id="reciprocal-parameter-log-integral">source: made by me!</p>
             <details>
               <summary>
                 <span class="solution-show">show solution</span>
                 <span class="solution-hide">hide solution</span>
               </summary>
               <div class="integral-solution">
-                <h3>expand the logarithm and the reciprocal</h3>
-                <p>call the integral \(I\) and let \(r=1/2\). for any angle \(\theta\), \(5-4\cos\theta=4(1-2r\cos\theta+r^2)=4|1-re^{i\theta}|^2\). apply the power series for \(\log(1-z)\) at \(z=re^{ix}\) and take twice its real part to get</p>
-                <div class="math-block">\[
-                  \ln(5-4\cos x)=\ln 4-2\sum_{k=1}^\infty
-                  \frac{r^k}{k}\cos(kx).
-                \]</div>
-                <p>for the denominator, sum the geometric series in \(re^{i\theta}\) and \(re^{-i\theta}\), counting the constant term once. the result is</p>
-                <div class="math-block">\[
-                  1+2\sum_{n=1}^\infty r^n\cos(n\theta)
-                  =\frac{1-r^2}{1-2r\cos\theta+r^2}.
-                \]</div>
-                <p>set \(\theta=4x\) and use \(4(1-r^2)=3\).</p>
-                <div class="math-block">\[
-                  \frac{1}{5-4\cos(4x)}
-                  =\frac13\left(1+2\sum_{n=1}^\infty r^n\cos(4nx)\right).
-                \]</div>
-
-                <h3>match the cosine terms</h3>
-                <p>both series converge absolutely and uniformly because \(r&lt;1\), so we can multiply them and integrate term by term. each \(\cos(kx)\) with positive integer \(k\) integrates to zero on \([0,\pi]\). in the products \(\cos(kx)\cos(4nx)\), orthogonality leaves only \(k=4n\), each with integral \(\pi/2\).</p>
-                <p>multiplying the coefficients for each matching pair and adding the constant term gives</p>
+                <h3>pair the reciprocal factors</h3>
+                <p>the leading and constant coefficients match in each quadratic. after taking out that common factor, the two linear factors must have reciprocal coefficients.</p>
                 <div class="math-block">\[
                   \begin{aligned}
-                  I &amp;= \frac{\pi}{3}\ln 4
-                      -\frac43\frac{\pi}{2}\sum_{n=1}^\infty\frac{r^{5n}}{4n}\\
-                    &amp;= \frac{\pi}{3}\ln 4
-                      -\frac{\pi}{6}\sum_{n=1}^\infty\frac{(1/32)^n}{n}.
+                  2x^2+5x+2&amp;=2(1+2x)(1+x/2),\\
+                  4x^2+17x+4&amp;=4(1+4x)(1+x/4).
                   \end{aligned}
                 \]</div>
-                <p>the last sum is \(-\ln(1-1/32)=-\ln(31/32)\). substituting it and combining the logarithms yields</p>
+                <p>write a reciprocal pair as \(e^a,e^{-a}\) and normalize against the pair \(1,1\). the constants in the original ratio cancel, and the requested integral is \(2F(\ln 2)-F(\ln 4)\), where</p>
                 <div class="math-block">\[
-                  I=\frac{\pi}{6}\bigl(\ln 16+\ln(31/32)\bigr)
-                   =\boxed{\frac{\pi}{6}\ln(31/2)}.
+                  \begin{aligned}
+                  F(a)&amp;=\int_0^\infty\frac{\ln Q_a(x)}x\,dx,\\
+                  Q_a(x)&amp;=\frac{(1+e^ax)(1+e^{-a}x)}{(1+x)^2}.
+                  \end{aligned}
                 \]</div>
+                <h3>differentiate before integrating</h3>
+                <p>the ratio inside the logarithm is \(1+(e^a+e^{-a}-2)x/(1+x)^2\). using \(\ln(1+u)\le u\) for \(u\ge0\) bounds the integrand by a constant times \((1+x)^{-2}\). the derivative of the integrand is</p>
+                <div class="math-block">\[
+                  \begin{gathered}
+                  \frac{e^a}{1+e^ax}-\frac{e^{-a}}{1+e^{-a}x}\\
+                  =\frac{e^a-e^{-a}}{(1+e^ax)(1+e^{-a}x)}.
+                  \end{gathered}
+                \]</div>
+                <p>on each bounded interval \(|a|\le A\), this is bounded in absolute value by \(2\sinh(A)/(1+e^{-A}x)^2\). so we can differentiate under the integral. integrate the difference up to a common cutoff \(R\) and take the limit.</p>
+                <div class="math-block">\[
+                  F'(a)=\lim_{R\to\infty}\ln\frac{1+e^aR}{1+e^{-a}R}=2a.
+                \]</div>
+                <p>since \(F(0)=0\), we get \(F(a)=a^2\). using \(\ln 4=2\ln 2\), the original integral is \(2(\ln 2)^2-(\ln 4)^2=\boxed{-2\ln^2 2}\).</p>
               </div>
             </details>
           </div>
@@ -189,63 +185,86 @@
           </div>
         </li>
 
-        <li class="integral" aria-labelledby="arctangent-rational-integral">
+        <li class="integral" aria-labelledby="cardano-cube-root-integral">
           <figure>
             <div class="math-block">\[
-              \int_0^\infty
-              \frac{1}{x}\arctan\left(\frac{5x^3+29x}{x^4+7x^2+30}\right)\,dx.
+              \int_0^{7/2}
+              \frac{dx}{\bigl[1+\bigl(
+              \sqrt[3]{x+\sqrt{x^2+8}}+
+              \sqrt[3]{x-\sqrt{x^2+8}}\bigr)^2\bigr]^2}
             \]</div>
           </figure>
 
           <div class="integral-footer">
-            <p class="integral-source" id="arctangent-rational-integral">source: made by me!</p>
+            <p class="integral-source" id="cardano-cube-root-integral">source: made by me!</p>
             <details>
               <summary>
                 <span class="solution-show">show solution</span>
                 <span class="solution-hide">hide solution</span>
               </summary>
               <div class="integral-solution">
-                <h3>split the arctangent</h3>
-                <p>write the denominator as \((x^2+5)(x^2+6)-4x^2\). to get this polynomial as the numerator of \(1-uv\), choose</p>
+                <h3>undo the cube-root formula</h3>
+                <p>let \(u\) and \(v\) be the two real cube roots in the denominator. the conjugate radicands multiply to \(-8\) and add to \(2x\). this gives \(uv=-2\) and \(u^3+v^3=2x\). cubing their sum \(y=u+v\) gets rid of the radicals.</p>
                 <div class="math-block">\[
-                  u=\frac{4x}{x^2+5},\qquad v=\frac{x}{x^2+6}.
+                  y^3=u^3+v^3+3uvy=2x-6y.
                 \]</div>
-                <p>with those choices, the tangent addition formula gives</p>
+                <p>the original pair of radicals is cardano's formula for the real root of \(y^3+6y-2x=0\). here it is simpler to use the cubic in reverse. \(x=(y^3+6y)/2\) is strictly increasing, with \(y=0\) at \(x=0\) and \(y=1\) at \(x=7/2\). also \(dx=\frac32(y^2+2)\,dy\), so the integral becomes</p>
                 <div class="math-block">\[
-                  \begin{gathered}
-                  \tan(\arctan u+\arctan v)=\frac{u+v}{1-uv}\\
-                  =\frac{5x^3+29x}{x^4+7x^2+30}.
-                  \end{gathered}
+                  \frac32\int_0^1
+                  \left(\frac1{1+y^2}+\frac1{(1+y^2)^2}\right)dy.
                 \]</div>
-                <p>for \(x&gt;0\), both angles are positive and less than \(\pi/2\). since \(1-uv&gt;0\), the cosine of their sum is positive, so the sum is also less than \(\pi/2\). the original arctangent is therefore \(\arctan u+\arctan v\).</p>
-                <p>the tangent subtraction formula gives another way to write each term. for \(a&gt;b&gt;0\) and \(x&gt;0\), the difference on the right already lies between \(0\) and \(\pi/2\).</p>
+                <h3>use the arctangent twice</h3>
+                <p>the first term integrates to \(\pi/4\). for the second use \(y=\tan\theta\), which gives \(\cos^2\theta\,d\theta\) and bounds \(0\) and \(\pi/4\). the half-angle identity gives</p>
                 <div class="math-block">\[
-                  \begin{gathered}
-                  \arctan\left(\frac{(a-b)x}{x^2+ab}\right)\\
-                  =\arctan(a/x)-\arctan(b/x).
-                  \end{gathered}
+                  \begin{aligned}
+                  \int_0^{\pi/4}\cos^2\theta\,d\theta
+                  &amp;=\left[\frac{\theta}2+\frac{\sin(2\theta)}4\right]_0^{\pi/4}\\
+                  &amp;=\frac{\pi}8+\frac14.
+                  \end{aligned}
                 \]</div>
-                <p>use \((a,b)=(5,1)\) for \(u\) and \((3,2)\) for \(v\).</p>
+                <p>adding the two contributions and multiplying by \(3/2\) gives \(\boxed{\frac38+\frac{9\pi}{16}}\).</p>
+              </div>
+            </details>
+          </div>
+        </li>
 
-                <h3>integrate the differences</h3>
-                <p>for fixed \(x&gt;0\), the derivative of \(\arctan(t/x)\) with respect to \(t\) is \(x/(x^2+t^2)\). integrate from \(b\) to \(a\), then divide by \(x\).</p>
+        <li class="integral" aria-labelledby="heidelberg-exponential-series">
+          <figure>
+            <div class="math-block">\[
+              \begin{gathered}
+              \int_0^\infty\sum_{m=0}^\infty\sum_{p=0}^\infty
+              \frac{i^{p+2n}\pi^p x^{n+m}(n+m)^p}{n!m!p!}\,dx,\\
+              n\in\mathbb Z_{\ge0}
+              \end{gathered}
+            \]</div>
+          </figure>
+
+          <div class="integral-footer">
+            <p class="integral-source" id="heidelberg-exponential-series">source: <a href="https://www.dpg-physik.de/vereinigungen/fachuebergreifend/ak/akjdpg/regional/rg-heidelberg/heidelberg-integration-bee/competition_integrals_2025-2-1.pdf#page=5">2025 heidelberg integration bee finals, submitted by richard behiel</a></p>
+            <details>
+              <summary>
+                <span class="solution-show">show solution</span>
+                <span class="solution-hide">hide solution</span>
+              </summary>
+              <div class="integral-solution">
+                <h3>sum over \(p\) first</h3>
+                <p>fix \(n\), \(m\), and \(x\). the factor \(1/p!\) and the \(p\)th power of \(i\pi(n+m)\) form the absolutely convergent exponential series. the \(p=0\) term of that series is \(1\), including when \(n+m=0\). euler's formula then gives</p>
                 <div class="math-block">\[
-                  \begin{gathered}
-                  \frac{\arctan(a/x)-\arctan(b/x)}{x}\\
-                  =\int_b^a\frac{dt}{x^2+t^2}.
-                  \end{gathered}
+                  \sum_{p=0}^\infty\frac{[i\pi(n+m)]^p}{p!}
+                  =e^{i\pi(n+m)}=(-1)^{n+m}.
                 \]</div>
-                <p>the integrand is nonnegative, so we can switch the order of integration. the integral in \(x\) is</p>
+                <p>multiplication by \(i^{2n}=(-1)^n\) leaves \((-1)^m\). the outer sum now becomes another exponential series for every \(x\).</p>
                 <div class="math-block">\[
-                  \int_0^\infty\frac{dx}{x^2+t^2}
-                  =\frac1t\bigl[\arctan(x/t)\bigr]_0^\infty
-                  =\frac{\pi}{2t}.
+                  \frac{x^n}{n!}\sum_{m=0}^\infty\frac{(-x)^m}{m!}
+                  =\frac{x^ne^{-x}}{n!}.
                 \]</div>
-                <p>integrating \(\pi/(2t)\) from \(b\) to \(a\) gives \((\pi/2)\ln(a/b)\). adding the contributions from the two pairs gives</p>
+                <h3>integrate the summed expression</h3>
+                <p>the original summands contain monomials that generally have divergent integrals on \([0,\infty)\). evaluating the two sums in order gives an integrable function before taking the improper integral. for \(n\ge1\), integration by parts gives</p>
                 <div class="math-block">\[
-                  \frac{\pi}{2}\ln 5+\frac{\pi}{2}\ln\left(\frac32\right)
-                  =\boxed{\frac{\pi}{2}\ln\left(\frac{15}{2}\right)}.
+                  \int_0^\infty x^n e^{-x}\,dx
+                  =n\int_0^\infty x^{n-1}e^{-x}\,dx.
                 \]</div>
+                <p>both boundary terms vanish, and the \(n=0\) integral is \(1\). the recurrence gives \(n!\), which cancels the prefactor for every \(n\). the answer is \(\boxed{1}\).</p>
               </div>
             </details>
           </div>
@@ -314,6 +333,245 @@
                 <p>reflection gives \(\Gamma(1/4)\Gamma(3/4)=\pi/\sin(\pi/4)=\sqrt{2}\pi\). divide the triplication identity by \(\Gamma(3/4)\) and use reflection to get \(\Gamma(1/12)\Gamma(5/12)=\sqrt{2}\,3^{1/4}\Gamma(1/4)^2\). substituting that product into \(I\) yields</p>
                 <div class="math-block">\[
                   \boxed{I=\frac{\sqrt[4]{6}}{3\sqrt{\pi}}\Gamma(1/4)^2}.
+                \]</div>
+              </div>
+            </details>
+          </div>
+        </li>
+
+        <li class="integral" aria-labelledby="cmimc-gaussian-parameter">
+          <figure>
+            <div class="math-block">\[
+              \int_0^\infty (1-e^{-\pi/x^2})^2\,dx
+            \]</div>
+          </figure>
+
+          <div class="integral-footer">
+            <p class="integral-source" id="cmimc-gaussian-parameter">source: <a href="https://cmimc.com/archive/cmimc2023/2023_Integration_Bee_Test.pdf#page=2">2023 cmimc integration bee, problem 15</a></p>
+            <details>
+              <summary>
+                <span class="solution-show">show solution</span>
+                <span class="solution-hide">hide solution</span>
+              </summary>
+              <div class="integral-solution">
+                <h3>keep the cancellation inside the integral</h3>
+                <p>the individual terms after expanding the square tend to nonzero constants at infinity. instead, write the square as \(2(1-e^{-\pi/x^2})-(1-e^{-2\pi/x^2})\). both differences are integrable, and the exponent now suggests a parameter.</p>
+                <div class="math-block">\[
+                  J(a)=\int_0^\infty (1-e^{-a/x^2})\,dx,\qquad a\ge0.
+                \]</div>
+                <p>the integrand is bounded by \(\min(1,a/x^2)\). to differentiate at any \(a_0&gt;0\), keep \(a\ge a_0/2\) nearby. the derivative is then bounded by \(x^{-2}e^{-a_0/(2x^2)}\), which is integrable at both ends. differentiation removes the constant and produces the \(x^{-2}\,dx\) needed for \(t=\sqrt a/x\).</p>
+                <div class="math-block">\[
+                  \begin{aligned}
+                  J'(a)&amp;=\int_0^\infty x^{-2}e^{-a/x^2}\,dx\\
+                       &amp;=\frac1{\sqrt a}\int_0^\infty e^{-t^2}\,dt
+                        =\frac{\sqrt\pi}{2\sqrt a}.
+                  \end{aligned}
+                \]</div>
+                <p>the substitution reverses the bounds. the half-gaussian integral follows by squaring the whole-line gaussian integral and using polar coordinates. dominated convergence with \(\min(1,1/x^2)\) gives \(J(a)\to J(0)=0\) as \(a\downarrow0\). integrating \(J'\) gives \(J(a)=\sqrt{\pi a}\).</p>
+                <div class="math-block">\[
+                  2J(\pi)-J(2\pi)=\boxed{\pi(2-\sqrt2)}.
+                \]</div>
+              </div>
+            </details>
+          </div>
+        </li>
+
+        <li class="integral" aria-labelledby="arctangent-rational-integral">
+          <figure>
+            <div class="math-block">\[
+              \int_0^\infty
+              \frac{1}{x}\arctan\left(\frac{5x^3+29x}{x^4+7x^2+30}\right)\,dx.
+            \]</div>
+          </figure>
+
+          <div class="integral-footer">
+            <p class="integral-source" id="arctangent-rational-integral">source: made by me!</p>
+            <details>
+              <summary>
+                <span class="solution-show">show solution</span>
+                <span class="solution-hide">hide solution</span>
+              </summary>
+              <div class="integral-solution">
+                <h3>split the arctangent</h3>
+                <p>write the denominator as \((x^2+5)(x^2+6)-4x^2\). to get this polynomial as the numerator of \(1-uv\), choose</p>
+                <div class="math-block">\[
+                  u=\frac{4x}{x^2+5},\qquad v=\frac{x}{x^2+6}.
+                \]</div>
+                <p>with those choices, the tangent addition formula gives</p>
+                <div class="math-block">\[
+                  \begin{gathered}
+                  \tan(\arctan u+\arctan v)=\frac{u+v}{1-uv}\\
+                  =\frac{5x^3+29x}{x^4+7x^2+30}.
+                  \end{gathered}
+                \]</div>
+                <p>for \(x&gt;0\), both angles are positive and less than \(\pi/2\). since \(1-uv&gt;0\), the cosine of their sum is positive, so the sum is also less than \(\pi/2\). the original arctangent is therefore \(\arctan u+\arctan v\).</p>
+                <p>the tangent subtraction formula gives another way to write each term. for \(a&gt;b&gt;0\) and \(x&gt;0\), the difference on the right already lies between \(0\) and \(\pi/2\).</p>
+                <div class="math-block">\[
+                  \begin{gathered}
+                  \arctan\left(\frac{(a-b)x}{x^2+ab}\right)\\
+                  =\arctan(a/x)-\arctan(b/x).
+                  \end{gathered}
+                \]</div>
+                <p>use \((a,b)=(5,1)\) for \(u\) and \((3,2)\) for \(v\).</p>
+
+                <h3>integrate the differences</h3>
+                <p>for fixed \(x&gt;0\), the derivative of \(\arctan(t/x)\) with respect to \(t\) is \(x/(x^2+t^2)\). integrate from \(b\) to \(a\), then divide by \(x\).</p>
+                <div class="math-block">\[
+                  \begin{gathered}
+                  \frac{\arctan(a/x)-\arctan(b/x)}{x}\\
+                  =\int_b^a\frac{dt}{x^2+t^2}.
+                  \end{gathered}
+                \]</div>
+                <p>the integrand is nonnegative, so we can switch the order of integration. the integral in \(x\) is</p>
+                <div class="math-block">\[
+                  \int_0^\infty\frac{dx}{x^2+t^2}
+                  =\frac1t\bigl[\arctan(x/t)\bigr]_0^\infty
+                  =\frac{\pi}{2t}.
+                \]</div>
+                <p>integrating \(\pi/(2t)\) from \(b\) to \(a\) gives \((\pi/2)\ln(a/b)\). adding the contributions from the two pairs gives</p>
+                <div class="math-block">\[
+                  \frac{\pi}{2}\ln 5+\frac{\pi}{2}\ln\left(\frac32\right)
+                  =\boxed{\frac{\pi}{2}\ln\left(\frac{15}{2}\right)}.
+                \]</div>
+              </div>
+            </details>
+          </div>
+        </li>
+
+        <li class="integral" aria-labelledby="rational-inverse-branches">
+          <figure>
+            <div class="math-block">\[
+              \int_{-\infty}^{\infty}
+              \frac{(x^2+x-2)^2}
+              {(x^3+x^2-5x)^2+(x^2+x-2)^2}\,dx
+            \]</div>
+          </figure>
+
+          <div class="integral-footer">
+            <p class="integral-source" id="rational-inverse-branches">source: made by me!</p>
+            <details>
+              <summary>
+                <span class="solution-show">show solution</span>
+                <span class="solution-hide">hide solution</span>
+              </summary>
+              <div class="integral-solution">
+                <h3>turn the sum of squares into \(1+t^2\)</h3>
+                <p>divide numerator and denominator by \((x^2+x-2)^2\). the resulting integrand is \(1/(1+t^2)\), where long division and partial fractions give</p>
+                <div class="math-block">\[
+                  \begin{aligned}
+                  t&amp;=\frac{x^3+x^2-5x}{x^2+x-2}\\
+                   &amp;=x-\frac1{x-1}-\frac2{x+2}.
+                  \end{aligned}
+                \]</div>
+                <p>the original integrand is continuous at \(x=-2,1\) and decays like \(x^{-2}\) at infinity. away from those two points, \(dt/dx=1+(x-1)^{-2}+2(x+2)^{-2}&gt;0\). at each pole \(t\) goes to \(+\infty\) from the left and \(-\infty\) from the right. at the outer endpoints it behaves like \(x\). so each of the three intervals maps increasingly onto the whole real line.</p>
+                <h3>add the inverse derivatives</h3>
+                <p>changing variables on one interval introduces an inverse derivative. the sum of all three is easier to compute because the inverse branches \(x_1(t),x_2(t),x_3(t)\) are exactly the roots of the cubic obtained by clearing the denominator.</p>
+                <div class="math-block">\[
+                  x^3+(1-t)x^2-(5+t)x+2t=0.
+                \]</div>
+                <p>vieta's formulas give \(x_1(t)+x_2(t)+x_3(t)=t-1\). each branch is differentiable since \(dt/dx&gt;0\), so their derivatives add to \(1\). changing variables on the three intervals and combining them now gives</p>
+                <div class="math-block">\[
+                  \begin{gathered}
+                  \int_{-\infty}^{\infty}
+                  \frac{x_1'(t)+x_2'(t)+x_3'(t)}{1+t^2}\,dt\\
+                  =\int_{-\infty}^{\infty}\frac{dt}{1+t^2}
+                  =\boxed{\pi}.
+                  \end{gathered}
+                \]</div>
+                <p>this is an instance of <a href="https://mathworld.wolfram.com/GlassersMasterTheorem.html">glasser's master theorem</a>. for a map of the form \(x-\sum_j a_j/(x-b_j)\) with positive \(a_j\) and distinct real poles, the same inverse-branch argument preserves the whole-line integral of an integrable function composed with the map.</p>
+              </div>
+            </details>
+          </div>
+        </li>
+
+        <li class="integral" aria-labelledby="log-cosine-integral">
+          <figure>
+            <div class="math-block">\[
+              \text{Evaluate}\quad\int_0^\pi
+              \frac{\ln(5-4\cos x)}{5-4\cos(4x)}\,dx.
+            \]</div>
+          </figure>
+
+          <div class="integral-footer">
+            <p class="integral-source" id="log-cosine-integral">source: made by me!</p>
+            <details>
+              <summary>
+                <span class="solution-show">show solution</span>
+                <span class="solution-hide">hide solution</span>
+              </summary>
+              <div class="integral-solution">
+                <h3>expand the logarithm and the reciprocal</h3>
+                <p>call the integral \(I\) and let \(r=1/2\). for any angle \(\theta\), \(5-4\cos\theta=4(1-2r\cos\theta+r^2)=4|1-re^{i\theta}|^2\). apply the power series for \(\log(1-z)\) at \(z=re^{ix}\) and take twice its real part to get</p>
+                <div class="math-block">\[
+                  \ln(5-4\cos x)=\ln 4-2\sum_{k=1}^\infty
+                  \frac{r^k}{k}\cos(kx).
+                \]</div>
+                <p>for the denominator, sum the geometric series in \(re^{i\theta}\) and \(re^{-i\theta}\), counting the constant term once. the result is</p>
+                <div class="math-block">\[
+                  1+2\sum_{n=1}^\infty r^n\cos(n\theta)
+                  =\frac{1-r^2}{1-2r\cos\theta+r^2}.
+                \]</div>
+                <p>set \(\theta=4x\) and use \(4(1-r^2)=3\).</p>
+                <div class="math-block">\[
+                  \frac{1}{5-4\cos(4x)}
+                  =\frac13\left(1+2\sum_{n=1}^\infty r^n\cos(4nx)\right).
+                \]</div>
+
+                <h3>match the cosine terms</h3>
+                <p>both series converge absolutely and uniformly because \(r&lt;1\), so we can multiply them and integrate term by term. each \(\cos(kx)\) with positive integer \(k\) integrates to zero on \([0,\pi]\). in the products \(\cos(kx)\cos(4nx)\), orthogonality leaves only \(k=4n\), each with integral \(\pi/2\).</p>
+                <p>multiplying the coefficients for each matching pair and adding the constant term gives</p>
+                <div class="math-block">\[
+                  \begin{aligned}
+                  I &amp;= \frac{\pi}{3}\ln 4
+                      -\frac43\frac{\pi}{2}\sum_{n=1}^\infty\frac{r^{5n}}{4n}\\
+                    &amp;= \frac{\pi}{3}\ln 4
+                      -\frac{\pi}{6}\sum_{n=1}^\infty\frac{(1/32)^n}{n}.
+                  \end{aligned}
+                \]</div>
+                <p>the last sum is \(-\ln(1-1/32)=-\ln(31/32)\). substituting it and combining the logarithms yields</p>
+                <div class="math-block">\[
+                  I=\frac{\pi}{6}\bigl(\ln 16+\ln(31/32)\bigr)
+                   =\boxed{\frac{\pi}{6}\ln(31/2)}.
+                \]</div>
+              </div>
+            </details>
+          </div>
+        </li>
+
+        <li class="integral" aria-labelledby="dyadic-floor-series">
+          <figure>
+            <div class="math-block">\[
+              \int_0^1\left(\sum_{n=1}^{\infty}
+              \frac{\lfloor 2^n x\rfloor}{3^n}\right)^2\,dx
+            \]</div>
+          </figure>
+
+          <div class="integral-footer">
+            <p class="integral-source" id="dyadic-floor-series">source: <a href="https://math.mit.edu/~yyao1/pdf/2023_finals.pdf#page=10">2023 mit integration bee finals, problem 5</a></p>
+            <details>
+              <summary>
+                <span class="solution-show">show solution</span>
+                <span class="solution-hide">hide solution</span>
+              </summary>
+              <div class="integral-solution">
+                <h3>split the interval in two</h3>
+                <p>call the sum \(f(x)\). its \(n\)th term is between \(0\) and \((2/3)^n\) on \([0,1]\), so the series converges uniformly and \(f\) is bounded. the powers of two suggest comparing \(x\) with \(x/2\) and \((x+1)/2\), the two maps that send \([0,1]\) onto its halves.</p>
+                <p>at \(x/2\), the first term is \(\lfloor x\rfloor/3=0\) for \(0\le x&lt;1\). reindex the remaining terms to get \(f(x/2)=f(x)/3\). going from \(x/2\) to \((x+1)/2\) adds the integer \(2^{n-1}\) inside the \(n\)th floor. these increments sum to \(\sum_{n\ge1}2^{n-1}/3^n=1\), so \(f((x+1)/2)=1+f(x)/3\) on the same interval. the possible endpoint exception has no effect on the integrals.</p>
+                <h3>use the same split for both moments</h3>
+                <p>write \(M=\int_0^1 f(x)\,dx\) and \(I=\int_0^1 f(x)^2\,dx\). substitution on each half contributes a factor of \(1/2\), so</p>
+                <div class="math-block">\[
+                  \begin{aligned}
+                  M&amp;=\frac12\int_0^1
+                  \left(\frac{f(x)}3+1+\frac{f(x)}3\right)dx\\
+                  &amp;=\frac12+\frac M3.
+                  \end{aligned}
+                \]</div>
+                <p>thus \(M=3/4\). for the second moment, the constant from the right half contributes \(1/2\), its cross term contributes \(M/3\), and the two quadratic terms together contribute \(I/9\).</p>
+                <div class="math-block">\[
+                  \begin{gathered}
+                  I=\frac12+\frac M3+\frac I9=\frac34+\frac I9,\\
+                  I=\boxed{\frac{27}{32}}.
+                  \end{gathered}
                 \]</div>
               </div>
             </details>

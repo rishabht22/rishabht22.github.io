@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Rishabh Thakur">
-  <meta name="description" content="Notes on compounding error in behavior cloning: where the T² bound comes from, why log loss makes it linear, why continuous actions can make it exponential, and what that says about action chunking and LLMs.">
+  <meta name="description" content="notes on compounding error in behavior cloning: where the t² bound comes from, why log loss makes it linear, why continuous actions can make it exponential, and what that says about action chunking and llms.">
   <meta name="theme-color" content="#FBF8F3">
   <meta name="color-scheme" content="light">
-  <title>Compounding Error in Behavior Cloning | Rishabh Thakur</title>
+  <title>compounding error in behavior cloning | rishabh thakur</title>
   <link rel="canonical" href="https://rishabht.com/notes/compounding-error/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon-180.png">
@@ -21,112 +21,112 @@
   <script defer src="../math.js?v=1"></script>
 </head>
 <body>
-  <a class="skip-link" href="#note">Skip to content</a>
+  <a class="skip-link" href="#note">skip to content</a>
 
   <main class="wrap page note" id="note">
     <article>
       <a class="crumb" href="../"><span aria-hidden="true">←</span> notes</a>
       <header class="note-header">
-        <h1 class="title">Compounding Error in Behavior Cloning</h1>
-        <p class="note-meta"><time datetime="2026-12-08">December 8, 2026</time> · imitation learning · theory · 8 min read</p>
+        <h1 class="title">compounding error in behavior cloning</h1>
+        <p class="note-meta"><time datetime="2026-12-08">december 8, 2026</time> · imitation learning · theory · 8 min read</p>
       </header>
 
-      <h2>Intro</h2>
-      <p>Behavior cloning trains a policy with supervised learning on expert demonstrations. At test time the policy picks its own actions, so one small mistake can put it in a state the expert never showed it, where it's more likely to make another mistake. People call this compounding error, or covariate shift.</p>
-      <p>The number I always heard for how bad this gets is \(T^2\), where \(T\) is the horizon. After reading the newer theory, I think the answer depends on the setup. It's \(T^2\) for the classic analysis, closer to \(T\) for log-loss training, and it can be exponential in \(T\) when actions are continuous. The exponential case also explains why action chunking works so well on real robots, and the discrete case is the same math as next-token prediction in LLMs.</p>
+      <h2>intro</h2>
+      <p>behavior cloning trains a policy with supervised learning on expert demonstrations. at test time the policy picks its own actions, so one small mistake can put it in a state the expert never showed it, where it's more likely to make another mistake. people call this compounding error, or covariate shift.</p>
+      <p>the number i always heard for how bad this gets is \(T^2\), where \(T\) is the horizon. after reading the newer theory, i think the answer depends on the setup. it's \(T^2\) for the classic analysis, closer to \(T\) for log-loss training, and it can be exponential in \(T\) when actions are continuous. the exponential case also explains why action chunking works so well on real robots, and the discrete case is the same math as next-token prediction in llms.</p>
 
-      <h2>Setup</h2>
-      <p>Take a task with \(T\) steps, a deterministic expert \(\pi^*\), and a cost in \([0,1]\) at each step. Let \(J(\pi)\) be the expected total cost of running \(\pi\), and \(d_t^{\pi^*}\) the distribution of states the expert visits at step \(t\). Behavior cloning only sees expert states, so the error it can drive down is</p>
+      <h2>setup</h2>
+      <p>take a task with \(T\) steps, a deterministic expert \(\pi^*\), and a cost in \([0,1]\) at each step. let \(J(\pi)\) be the expected total cost of running \(\pi\), and \(d_t^{\pi^*}\) the distribution of states the expert visits at step \(t\). behavior cloning only sees expert states, so the error it can drive down is</p>
       <div class="math-block">\[
         \varepsilon=\frac1T\sum_{t=1}^T\varepsilon_t,\qquad
         \varepsilon_t=\Pr_{s\sim d_t^{\pi^*}}\!\left[\hat\pi(s)\ne\pi^*(s)\right].
       \]</div>
-      <p>That's the training error. What we care about is \(J(\hat\pi)-J(\pi^*)\), and that depends on the states \(\hat\pi\) visits, which can be different.</p>
+      <p>that's the training error. what we care about is \(J(\hat\pi)-J(\pi^*)\), and that depends on the states \(\hat\pi\) visits, which can be different.</p>
 
-      <h2>Where the \(T^2\) comes from</h2>
-      <p>Run \(\hat\pi\) and \(\pi^*\) from the same start state with the same randomness in the dynamics. Until \(\hat\pi\) first disagrees with the expert, the two runs are identical, so \(\hat\pi\) is still on expert states. That means the chance of the first disagreement happening at step \(s\) is at most \(\varepsilon_s\). After the runs split I'll assume the worst and charge an extra cost of 1 for every remaining step. The costs at step \(t\) can only differ if the runs have split by then, so</p>
+      <h2>where the \(T^2\) comes from</h2>
+      <p>run \(\hat\pi\) and \(\pi^*\) from the same start state with the same randomness in the dynamics. until \(\hat\pi\) first disagrees with the expert, the two runs are identical, so \(\hat\pi\) is still on expert states. that means the chance of the first disagreement happening at step \(s\) is at most \(\varepsilon_s\). after the runs split i'll assume the worst and charge an extra cost of 1 for every remaining step. the costs at step \(t\) can only differ if the runs have split by then, so</p>
       <div class="math-block">\[
         J(\hat\pi)-J(\pi^*)
         \leq\sum_{t=1}^T\Pr[\text{split by step }t]
         \leq\sum_{t=1}^T\sum_{s=1}^t\varepsilon_s
         \leq T\cdot T\varepsilon=T^2\varepsilon.
       \]</div>
-      <p>This is the bound from Ross and Bagnell <a href="#ref-1">[1]</a>. One factor of \(T\) counts the steps where a mistake can happen, and the other counts how long you keep paying for it.</p>
-      <p>The bound is tight <a href="#ref-2">[2]</a>. Picture a cliff. One wrong action drops the robot into a state it can't leave, and it pays a cost of 1 every step after that. The expert never goes near the edge, so there's no data there. If \(\hat\pi\) slips with probability \(\varepsilon\) at each step on the expert's path, the chance it has fallen by step \(t\) is \(1-(1-\varepsilon)^t\approx t\varepsilon\) for small \(t\varepsilon\), and the expected total cost is about \(\varepsilon T^2/2\).</p>
+      <p>this is the bound from ross and bagnell <a href="#ref-1">[1]</a>. one factor of \(T\) counts the steps where a mistake can happen, and the other counts how long you keep paying for it.</p>
+      <p>the bound is tight <a href="#ref-2">[2]</a>. picture a cliff. one wrong action drops the robot into a state it can't leave, and it pays a cost of 1 every step after that. the expert never goes near the edge, so there's no data there. if \(\hat\pi\) slips with probability \(\varepsilon\) at each step on the expert's path, the chance it has fallen by step \(t\) is \(1-(1-\varepsilon)^t\approx t\varepsilon\) for small \(t\varepsilon\), and the expected total cost is about \(\varepsilon T^2/2\).</p>
 
       <hr>
-      <h2>DAgger and recoverability</h2>
-      <p>Behavior cloning trains \(\hat\pi\) on the expert's states and tests it on its own. DAgger <a href="#ref-2">[2]</a> removes that mismatch. You run the current policy, ask the expert what it would have done at every state the policy visited, add those labels to the dataset, and retrain. With \(N\) rounds of order \(uT\) (up to log factors), some policy from the rounds satisfies</p>
+      <h2>dagger and recoverability</h2>
+      <p>behavior cloning trains \(\hat\pi\) on the expert's states and tests it on its own. dagger <a href="#ref-2">[2]</a> removes that mismatch. you run the current policy, ask the expert what it would have done at every state the policy visited, add those labels to the dataset, and retrain. with \(N\) rounds of order \(uT\) (up to log factors), some policy from the rounds satisfies</p>
       <div class="math-block">\[
         J(\hat\pi)\leq J(\pi^*)+uT\varepsilon_N+O(1).
       \]</div>
-      <p>Here \(\varepsilon_N\) is the training error on the aggregated data, which now comes from the learner's own states. The constant \(u\) bounds how much one wrong action can cost if the expert takes over afterward. With \(Q^{\pi^*}_{T-t+1}(s,a)\) as the cost of taking \(a\) at \(s\) and then following the expert for the rest of the episode,</p>
+      <p>here \(\varepsilon_N\) is the training error on the aggregated data, which now comes from the learner's own states. the constant \(u\) bounds how much one wrong action can cost if the expert takes over afterward. with \(Q^{\pi^*}_{T-t+1}(s,a)\) as the cost of taking \(a\) at \(s\) and then following the expert for the rest of the episode,</p>
       <div class="math-block">\[
         Q^{\pi^*}_{T-t+1}(s,a)-Q^{\pi^*}_{T-t+1}\big(s,\pi^*(s)\big)\leq u
         \quad\text{for all }s,\,a,\,t.
       \]</div>
-      <p>I like this bound because \(u\) tells you when interaction helps. If the expert can undo any single mistake in a few steps, \(u\) is a small constant and the bound is linear in \(T\). On the cliff, one mistake can cost about \(T\), so \(u\approx T\) and DAgger's bound goes back to \(T^2\varepsilon\), because extra expert labels can't help once recovery is impossible.</p>
+      <p>i like this bound because \(u\) tells you when interaction helps. if the expert can undo any single mistake in a few steps, \(u\) is a small constant and the bound is linear in \(T\). on the cliff, one mistake can cost about \(T\), so \(u\approx T\) and dagger's bound goes back to \(T^2\varepsilon\), because extra expert labels can't help once recovery is impossible.</p>
 
-      <h2>Is behavior cloning really quadratic?</h2>
-      <p>The \(T^2\) analysis counts mistakes one step at a time with a 0-1 loss. Foster, Block, and Misra <a href="#ref-3">[3]</a> analyze behavior cloning trained with log loss instead, which is how LLMs are pretrained and how most discrete-action policies are trained. They scale costs so the total over an episode is in \([0,R]\). With a cost in \([0,1]\) per step, that's \(R=T\). Suppose the expert is in a finite policy class \(\Pi\) and the same policy is used at every step (they call this parameter sharing). Then with \(n\) expert trajectories they get</p>
+      <h2>is behavior cloning really quadratic?</h2>
+      <p>the \(T^2\) analysis counts mistakes one step at a time with a 0-1 loss. foster, block, and misra <a href="#ref-3">[3]</a> analyze behavior cloning trained with log loss instead, which is how llms are pretrained and how most discrete-action policies are trained. they scale costs so the total over an episode is in \([0,R]\). with a cost in \([0,1]\) per step, that's \(R=T\). suppose the expert is in a finite policy class \(\Pi\) and the same policy is used at every step (they call this parameter sharing). then with \(n\) expert trajectories they get</p>
       <div class="math-block">\[
         J(\hat\pi)-J(\pi^*)=O\!\left(\frac{R\log|\Pi|}{n}\right).
       \]</div>
-      <p>That's linear in \(T\) when costs are dense, and it doesn't depend on the horizon at all when \(R\) is fixed. They also show that without more assumptions on the policy class, online methods like DAgger can't do better than this, even in easy MDPs.</p>
-      <p>As far as I can tell, log loss avoids the extra \(T\) because the probability of a trajectory under \(\pi\) is a product of policy terms and dynamics terms, and the dynamics terms don't depend on \(\pi\):</p>
+      <p>that's linear in \(T\) when costs are dense, and it doesn't depend on the horizon at all when \(R\) is fixed. they also show that without more assumptions on the policy class, online methods like dagger can't do better than this, even in easy mdps.</p>
+      <p>as far as i can tell, log loss avoids the extra \(T\) because the probability of a trajectory under \(\pi\) is a product of policy terms and dynamics terms, and the dynamics terms don't depend on \(\pi\):</p>
       <div class="math-block">\[
         \log P^{\pi}(\tau)=\sum_{t=1}^T\log\pi(a_t\mid s_t)
         +\sum_{t=1}^{T-1}\log P(s_{t+1}\mid s_t,a_t)+\log P(s_1).
       \]</div>
-      <p>So minimizing per-step log loss on the demos is the same as maximum likelihood on whole trajectories. Maximum likelihood over a finite class that contains the truth gets the learned trajectory distribution within roughly \(\log|\Pi|/n\) of the expert's, measured in squared Hellinger distance, and there's no \(T\) in that. Their analysis then bounds the cost gap by \(R\) times a trajectory-level distance like this one, so the horizon only shows up through \(R\).</p>
-      <p>This needs the expert to be in the policy class, and the theory assumes countable states and actions. They also ran small autoregressive text generation experiments, and the imitator's performance mostly didn't depend on \(T\), though they describe those results as less clean.</p>
+      <p>so minimizing per-step log loss on the demos is the same as maximum likelihood on whole trajectories. maximum likelihood over a finite class that contains the truth gets the learned trajectory distribution within roughly \(\log|\Pi|/n\) of the expert's, measured in squared hellinger distance, and there's no \(T\) in that. their analysis then bounds the cost gap by \(R\) times a trajectory-level distance like this one, so the horizon only shows up through \(R\).</p>
+      <p>this needs the expert to be in the policy class, and the theory assumes countable states and actions. they also ran small autoregressive text generation experiments, and the imitator's performance mostly didn't depend on \(T\), though they describe those results as less clean.</p>
 
       <hr>
-      <h2>Continuous actions can be exponential</h2>
-      <p>Robot actions are continuous, and there it gets worse. Simchowitz, Pfrommer, and Jadbabaie <a href="#ref-4">[4]</a> study a case that sounds easy. The dynamics are smooth and stable with or without the expert in the loop, and the expert is smooth and deterministic. Some algorithm can get the training error down to order \(\varepsilon_n\). But for any algorithm that outputs a smooth deterministic policy, there's a system in this family where the rollout cost gap is at least</p>
+      <h2>continuous actions can be exponential</h2>
+      <p>robot actions are continuous, and there it gets worse. simchowitz, pfrommer, and jadbabaie <a href="#ref-4">[4]</a> study a case that sounds easy. the dynamics are smooth and stable with or without the expert in the loop, and the expert is smooth and deterministic. some algorithm can get the training error down to order \(\varepsilon_n\). but for any algorithm that outputs a smooth deterministic policy, there's a system in this family where the rollout cost gap is at least</p>
       <div class="math-block">\[
         c\cdot\min\left\{1.05^{T}\varepsilon_n,\ c'\right\},
       \]</div>
-      <p>where \(c\) and \(c'\) don't depend on \(T\). The cap is there because the cost is bounded. Until the gap hits it, the gap grows like \(1.05^T\) times the training error. Adding noise that doesn't depend on the state, like a Gaussian action head with fixed variance, doesn't get around this. For discrete actions they note the compounding is at most polynomial in \(T\).</p>
-      <p>Their construction uses two linear systems that act the same on the states the expert visits and differ off them. The demos can't tell the two apart, and any policy that matches the expert on its data makes one of the two closed loops unstable. In continuous control, a slightly wrong action moves the next state a little, and the learner responds to that state with its own feedback. If the learner's feedback loop is unstable, the error grows every step, even though the expert's loop is stable.</p>
+      <p>where \(c\) and \(c'\) don't depend on \(T\). the cap is there because the cost is bounded. until the gap hits it, the gap grows like \(1.05^T\) times the training error. adding noise that doesn't depend on the state, like a gaussian action head with fixed variance, doesn't get around this. for discrete actions they note the compounding is at most polynomial in \(T\).</p>
+      <p>their construction uses two linear systems that act the same on the states the expert visits and differ off them. the demos can't tell the two apart, and any policy that matches the expert on its data makes one of the two closed loops unstable. in continuous control, a slightly wrong action moves the next state a little, and the learner responds to that state with its own feedback. if the learner's feedback loop is unstable, the error grows every step, even though the expert's loop is stable.</p>
 
-      <h2>Why action chunking helps</h2>
-      <p>In the experiments in <a href="#ref-4">[4]</a>, action chunking and diffusion policies did better than simple policies. Action chunking predicts \(k\) actions at once and executes them before looking at a new observation. ACT <a href="#ref-5">[5]</a> motivated it as cutting the effective horizon by a factor of \(k\), since the policy only makes \(T/k\) decisions. Zhang et al. <a href="#ref-6">[6]</a> give a different reason based on stability.</p>
-      <p>They assume the open-loop dynamics are stable, meaning perturbations die out on their own when no feedback is applied. During a chunk the robot runs open loop, so the learner's feedback can't amplify its own mistakes. They show that if the policy stabilizes the dynamics it imagined while planning the chunk, the chunked policy is stable on the real system, as long as the chunk is long enough. The resulting guarantee is</p>
+      <h2>why action chunking helps</h2>
+      <p>in the experiments in <a href="#ref-4">[4]</a>, action chunking and diffusion policies did better than simple policies. action chunking predicts \(k\) actions at once and executes them before looking at a new observation. act <a href="#ref-5">[5]</a> motivated it as cutting the effective horizon by a factor of \(k\), since the policy only makes \(T/k\) decisions. zhang et al. <a href="#ref-6">[6]</a> give a different reason based on stability.</p>
+      <p>they assume the open-loop dynamics are stable, meaning perturbations die out on their own when no feedback is applied. during a chunk the robot runs open loop, so the learner's feedback can't amplify its own mistakes. they show that if the policy stabilizes the dynamics it imagined while planning the chunk, the chunked policy is stable on the real system, as long as the chunk is long enough. the resulting guarantee is</p>
       <div class="math-block">\[
         J_{\text{traj}}(\tilde\pi)\leq C\cdot J_{\text{demo}}(\tilde\pi),
       \]</div>
-      <p>where \(J_{\text{demo}}\) is the error on expert data, \(J_{\text{traj}}\) is the error over the rollout, and \(C\) depends on the smoothness and stability constants but not on \(T\). If perturbations of the open-loop system shrink like \(C_{\text{ISS}}\rho^t\) and policies are \(L_\pi\)-Lipschitz, the chunk only needs to be logarithmically long in those constants.</p>
+      <p>where \(J_{\text{demo}}\) is the error on expert data, \(J_{\text{traj}}\) is the error over the rollout, and \(C\) depends on the smoothness and stability constants but not on \(T\). if perturbations of the open-loop system shrink like \(C_{\text{ISS}}\rho^t\) and policies are \(L_\pi\)-lipschitz, the chunk only needs to be logarithmically long in those constants.</p>
       <div class="math-block">\[
         k&gt;\frac{\log\operatorname{poly}(L_\pi,C_{\text{ISS}})}{\log(1/\rho)}.
       \]</div>
-      <p>They're clear that chunking relies on the open-loop system being stable, which in manipulation usually means end-effector or position control, with a fast low-level controller tracking the targets. Diffusion Policy <a href="#ref-7">[7]</a> had already found that position control worked better than velocity control, and the authors guessed it was because position control suffers less from compounding error, which fits the stability argument.</p>
-      <p>When the open-loop system isn't stable, they fix the data instead. While collecting demos, you add small noise to the actions the expert executes and record the expert's clean action as the label. The demos then show the expert recovering from nearby states. This happens once, before training, with no expert queries during training. DART <a href="#ref-8">[8]</a> also injects noise into demonstrations, but it tunes the noise level over several rounds using the learned policy. The noise has to stay small, since adding noise also shifts the data away from where the expert normally operates. Adding noise to the data is different from adding state-independent noise to the learned policy, which <a href="#ref-4">[4]</a> showed doesn't help.</p>
+      <p>they're clear that chunking relies on the open-loop system being stable, which in manipulation usually means end-effector or position control, with a fast low-level controller tracking the targets. diffusion policy <a href="#ref-7">[7]</a> had already found that position control worked better than velocity control, and the authors guessed it was because position control suffers less from compounding error, which fits the stability argument.</p>
+      <p>when the open-loop system isn't stable, they fix the data instead. while collecting demos, you add small noise to the actions the expert executes and record the expert's clean action as the label. the demos then show the expert recovering from nearby states. this happens once, before training, with no expert queries during training. dart <a href="#ref-8">[8]</a> also injects noise into demonstrations, but it tunes the noise level over several rounds using the learned policy. the noise has to stay small, since adding noise also shifts the data away from where the expert normally operates. adding noise to the data is different from adding state-independent noise to the learned policy, which <a href="#ref-4">[4]</a> showed doesn't help.</p>
 
       <hr>
-      <h2>The same problem outside robotics</h2>
-      <p>An LLM trained with next-token prediction is doing behavior cloning on tokens. NLP calls the problem exposure bias. During training the model always conditions on the true previous tokens, and during generation it conditions on its own. Scheduled sampling <a href="#ref-9">[9]</a> was an early fix that gradually swaps in the model's own tokens during training. On-policy distillation <a href="#ref-10">[10]</a> is basically DAgger for language models, where the student generates its own outputs and the teacher gives token-level probabilities on them.</p>
-      <p>Since <a href="#ref-3">[3]</a> says the horizon shouldn't hurt much for log-loss training when the model class contains the expert, my guess is that on-policy distillation helps because of misspecification. A small student can't represent a big teacher, so that assumption fails. Neither paper tests this.</p>
-      <p>Learned world models have the same issue. A dynamics model trained on one-step predictions gets rolled out on its own predictions, so its errors compound like a policy's. Venkatraman et al. <a href="#ref-11">[11]</a> apply the DAgger idea here. They roll the model out and use the real trajectory as the expert that corrects each predicted state.</p>
+      <h2>the same problem outside robotics</h2>
+      <p>an llm trained with next-token prediction is doing behavior cloning on tokens. nlp calls the problem exposure bias. during training the model always conditions on the true previous tokens, and during generation it conditions on its own. scheduled sampling <a href="#ref-9">[9]</a> was an early fix that gradually swaps in the model's own tokens during training. on-policy distillation <a href="#ref-10">[10]</a> is basically dagger for language models, where the student generates its own outputs and the teacher gives token-level probabilities on them.</p>
+      <p>since <a href="#ref-3">[3]</a> says the horizon shouldn't hurt much for log-loss training when the model class contains the expert, my guess is that on-policy distillation helps because of misspecification. a small student can't represent a big teacher, so that assumption fails. neither paper tests this.</p>
+      <p>learned world models have the same issue. a dynamics model trained on one-step predictions gets rolled out on its own predictions, so its errors compound like a policy's. venkatraman et al. <a href="#ref-11">[11]</a> apply the dagger idea here. they roll the model out and use the real trajectory as the expert that corrects each predicted state.</p>
 
-      <h2>What I'd check on a robot</h2>
-      <p>Validation loss on held-out demos is measured on expert states, so it's the training error in every bound above. On its own it doesn't tell you how the rollout will go. I'd plot rollout error or success rate against episode length and see whether it bends upward.</p>
-      <p>I'd also look at the action space before choosing a chunk length. With position or end-effector targets and a stiff low-level controller, the open-loop system is usually stable and chunking should help. With velocity or torque commands it might not be, and based on <a href="#ref-6">[6]</a> I'd try small noise injection during data collection first.</p>
+      <h2>what i'd check on a robot</h2>
+      <p>validation loss on held-out demos is measured on expert states, so it's the training error in every bound above. on its own it doesn't tell you how the rollout will go. i'd plot rollout error or success rate against episode length and see whether it bends upward.</p>
+      <p>i'd also look at the action space before choosing a chunk length. with position or end-effector targets and a stiff low-level controller, the open-loop system is usually stable and chunking should help. with velocity or torque commands it might not be, and based on <a href="#ref-6">[6]</a> i'd try small noise injection during data collection first.</p>
 
       <hr>
-      <h2 id="references">References</h2>
+      <h2 id="references">references</h2>
       <ol class="references">
-        <li id="ref-1">Stéphane Ross and J. Andrew Bagnell. <a href="https://proceedings.mlr.press/v9/ross10a.html" target="_blank" rel="noopener noreferrer">Efficient Reductions for Imitation Learning</a>. AISTATS, 2010.</li>
-        <li id="ref-2">Stéphane Ross, Geoffrey J. Gordon, and J. Andrew Bagnell. <a href="https://arxiv.org/abs/1011.0686" target="_blank" rel="noopener noreferrer">A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning</a>. AISTATS, 2011.</li>
-        <li id="ref-3">Dylan J. Foster, Adam Block, and Dipendra Misra. <a href="https://arxiv.org/abs/2407.15007" target="_blank" rel="noopener noreferrer">Is Behavior Cloning All You Need? (Understanding Horizon in Imitation Learning)</a>. NeurIPS, 2024.</li>
-        <li id="ref-4">Max Simchowitz, Daniel Pfrommer, and Ali Jadbabaie. <a href="https://arxiv.org/abs/2503.09722" target="_blank" rel="noopener noreferrer">The Pitfalls of Imitation Learning when Actions are Continuous</a>. COLT, 2025.</li>
-        <li id="ref-5">Tony Z. Zhao, Vikash Kumar, Sergey Levine, and Chelsea Finn. <a href="https://arxiv.org/abs/2304.13705" target="_blank" rel="noopener noreferrer">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</a>. RSS, 2023.</li>
-        <li id="ref-6">Thomas T. Zhang, Daniel Pfrommer, Chaoyi Pan, Nikolai Matni, and Max Simchowitz. <a href="https://arxiv.org/abs/2507.09061" target="_blank" rel="noopener noreferrer">Action Chunking and Data Augmentation Yield Exponential Improvements in Behavior Cloning for Continuous Spaces</a>. ICLR, 2026.</li>
-        <li id="ref-7">Cheng Chi et al. <a href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener noreferrer">Diffusion Policy (Visuomotor Policy Learning via Action Diffusion)</a>. RSS, 2023.</li>
-        <li id="ref-8">Michael Laskey, Jonathan Lee, Roy Fox, Anca Dragan, and Ken Goldberg. <a href="https://arxiv.org/abs/1703.09327" target="_blank" rel="noopener noreferrer">DART (Noise Injection for Robust Imitation Learning)</a>. CoRL, 2017.</li>
-        <li id="ref-9">Samy Bengio, Oriol Vinyals, Navdeep Jaitly, and Noam Shazeer. <a href="https://arxiv.org/abs/1506.03099" target="_blank" rel="noopener noreferrer">Scheduled Sampling for Sequence Prediction with Recurrent Neural Networks</a>. NeurIPS, 2015.</li>
-        <li id="ref-10">Rishabh Agarwal et al. <a href="https://arxiv.org/abs/2306.13649" target="_blank" rel="noopener noreferrer">On-Policy Distillation of Language Models (Learning from Self-Generated Mistakes)</a>. ICLR, 2024.</li>
-        <li id="ref-11">Arun Venkatraman, Martial Hebert, and J. Andrew Bagnell. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/9590" target="_blank" rel="noopener noreferrer">Improving Multi-Step Prediction of Learned Time Series Models</a>. AAAI, 2015.</li>
+        <li id="ref-1">stéphane ross and j. andrew bagnell. <a href="https://proceedings.mlr.press/v9/ross10a.html" target="_blank" rel="noopener noreferrer">efficient reductions for imitation learning</a>. aistats, 2010.</li>
+        <li id="ref-2">stéphane ross, geoffrey j. gordon, and j. andrew bagnell. <a href="https://arxiv.org/abs/1011.0686" target="_blank" rel="noopener noreferrer">a reduction of imitation learning and structured prediction to no-regret online learning</a>. aistats, 2011.</li>
+        <li id="ref-3">dylan j. foster, adam block, and dipendra misra. <a href="https://arxiv.org/abs/2407.15007" target="_blank" rel="noopener noreferrer">is behavior cloning all you need? (understanding horizon in imitation learning)</a>. neurips, 2024.</li>
+        <li id="ref-4">max simchowitz, daniel pfrommer, and ali jadbabaie. <a href="https://arxiv.org/abs/2503.09722" target="_blank" rel="noopener noreferrer">the pitfalls of imitation learning when actions are continuous</a>. colt, 2025.</li>
+        <li id="ref-5">tony z. zhao, vikash kumar, sergey levine, and chelsea finn. <a href="https://arxiv.org/abs/2304.13705" target="_blank" rel="noopener noreferrer">learning fine-grained bimanual manipulation with low-cost hardware</a>. rss, 2023.</li>
+        <li id="ref-6">thomas t. zhang, daniel pfrommer, chaoyi pan, nikolai matni, and max simchowitz. <a href="https://arxiv.org/abs/2507.09061" target="_blank" rel="noopener noreferrer">action chunking and data augmentation yield exponential improvements in behavior cloning for continuous spaces</a>. iclr, 2026.</li>
+        <li id="ref-7">cheng chi et al. <a href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener noreferrer">diffusion policy (visuomotor policy learning via action diffusion)</a>. rss, 2023.</li>
+        <li id="ref-8">michael laskey, jonathan lee, roy fox, anca dragan, and ken goldberg. <a href="https://arxiv.org/abs/1703.09327" target="_blank" rel="noopener noreferrer">dart (noise injection for robust imitation learning)</a>. corl, 2017.</li>
+        <li id="ref-9">samy bengio, oriol vinyals, navdeep jaitly, and noam shazeer. <a href="https://arxiv.org/abs/1506.03099" target="_blank" rel="noopener noreferrer">scheduled sampling for sequence prediction with recurrent neural networks</a>. neurips, 2015.</li>
+        <li id="ref-10">rishabh agarwal et al. <a href="https://arxiv.org/abs/2306.13649" target="_blank" rel="noopener noreferrer">on-policy distillation of language models (learning from self-generated mistakes)</a>. iclr, 2024.</li>
+        <li id="ref-11">arun venkatraman, martial hebert, and j. andrew bagnell. <a href="https://ojs.aaai.org/index.php/AAAI/article/view/9590" target="_blank" rel="noopener noreferrer">improving multi-step prediction of learned time series models</a>. aaai, 2015.</li>
       </ol>
     </article>
   </main>
