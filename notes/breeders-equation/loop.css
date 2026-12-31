@@ -1,0 +1,84 @@
+/* Simulated self-improving loop and the split table. */
+
+.loop {
+  --score: #A8501F;
+  --true: #2F6DB5;
+  margin-block: 28px;
+  padding-block: 18px;
+  border-block: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.loop-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 28px; }
+.loop fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.loop legend { padding: 0; color: var(--muted); font-size: 14px; }
+.loop label { position: relative; display: inline-block; margin-inline-end: 14px; }
+.loop input { position: absolute; inset: 0; margin: 0; opacity: 0; }
+.loop label span { display: inline-block; padding-block: 4px; color: var(--link); }
+.loop input:checked + span {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.loop input:focus-visible + span,
+.loop button:focus-visible,
+.loop-plot:focus-visible,
+.loop summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+
+.loop button {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: none;
+  color: var(--link);
+  font: inherit;
+}
+.loop button:hover { border-color: var(--link); }
+
+.note .loop-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  margin: 16px 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+#loop-round { min-width: 4.6em; color: var(--muted); }
+.loop-readout b { display: inline-block; min-width: 3.2em; font-weight: 600; }
+.loop-key::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  margin-inline-end: 7px;
+  border-top: 2px solid var(--key-color);
+  vertical-align: .3em;
+}
+.loop-key-score { --key-color: var(--score); }
+.loop-key-true { --key-color: var(--true); }
+
+.loop-plot { height: 260px; touch-action: pan-y; }
+.loop-plot svg { display: block; width: 100%; height: 100%; }
+.loop-plot text { fill: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.loop-plot .grid { stroke: var(--line); }
+.loop-plot .zero, .loop-plot .cross { stroke: var(--muted); }
+.loop-plot path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.loop-plot .score { stroke: var(--score); }
+.loop-plot .true { stroke: var(--true); }
+.loop-plot circle { stroke: var(--background); stroke-width: 2; }
+.loop-plot .score-dot { fill: var(--score); }
+.loop-plot .true-dot { fill: var(--true); }
+
+.loop figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; }
+.loop summary { width: fit-content; margin-top: 8px; color: var(--link); font-size: 14px; }
+
+.note table { border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.note th, .note td { padding: 6px 20px 6px 0; border-bottom: 1px solid var(--line); text-align: start; font-weight: 400; }
+.note thead th { color: var(--muted); font-size: 14px; }
+.split-table { overflow-x: auto; margin-block: 22px; }
+.split-table table { width: 100%; }
+
+@media (max-width: 480px) {
+  .note .loop-readout { column-gap: 10px; font-size: 14px; }
+  .loop-readout b { min-width: 0; }
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Rishabh Thakur">
+  <meta name="description" content="notes on what the breeder's equation says about self-improving loops: why the score can climb while the system gets worse, when to keep a change, and why evaluation becomes the bottleneck.">
+  <meta name="theme-color" content="#FBF8F3">
+  <meta name="color-scheme" content="light">
+  <title>the breeder's equation for self-improving loops | rishabh thakur</title>
+  <link rel="canonical" href="https://rishabht.com/notes/breeders-equation/">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap">
+  <link rel="stylesheet" href="../../style.css?v=13">
+  <link rel="stylesheet" href="loop.css?v=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css" integrity="sha384-3rdsX6e5mueWyoweR9NIVmtEsUkokpBT/0ALqKKIBMr9j4qhHkaIkAcGgsE6uVlp" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js" integrity="sha384-QFFtAGzvvj+bfgCGxXJlNZZR1nXEZgvG8tDLCCY1F19xl20WlfTYgguB4VcNdxYk" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="../math.js?v=1"></script>
+  <script defer src="loop.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#note">skip to content</a>
+
+  <main class="wrap page note" id="note">
+    <article>
+      <a class="crumb" href="../"><span aria-hidden="true">←</span> notes</a>
+      <header class="note-header">
+        <h1 class="title">the breeder's equation for <span style="white-space: nowrap">self-improving</span> loops</h1>
+        <p class="note-meta"><time datetime="2026-12-31">december 31, 2026</time> · self-improvement · theory · 8 min read</p>
+      </header>
+
+      <h2>intro</h2>
+      <p>a gödel machine <a href="#ref-1">[1]</a> only rewrites its own code after it proves the rewrite will help. nobody can prove that for a neural network, so the darwin gödel machine <a href="#ref-2">[2]</a> runs an experiment instead. it edits itself, scores the new version on coding tasks, and keeps an archive of versions to build on. the simplest version of recursive self-improvement (rsi) is a loop like that. you make some variants, score them, keep the best one, and go again.</p>
+      <p>cattle breeders have been running the same loop for a long time, and they have an equation for how fast it goes. it's called the breeder's equation, and it goes back to a 1937 book by jay lush <a href="#ref-3">[3]</a>. i wanted to see what it says about a model that improves itself. it turns out the score can keep climbing while the system gets worse, and you can write down exactly when that happens.</p>
+
+      <h2>setup</h2>
+      <p>let \(\theta_t\) be the true quality of the system after round \(t\). each round makes \(n\) variants. variant \(i\) changes the true quality by \(\Delta_i\), but the evaluator reports a change of \(y_i\).</p>
+      <div class="math-block">\[
+        \Delta_i\sim\mathcal N(-d,\tau^2),\qquad
+        y_i=\Delta_i+e_i,\qquad
+        e_i\sim\mathcal N(0,\sigma^2).
+      \]</div>
+      <p>here \(d\ge0\) is how much an average edit hurts, \(\tau\) is how much the edits differ from each other, and \(\sigma\) is the size of the evaluator's error. everything is independent. the loop keeps the variant with the highest \(y_i\).</p>
+
+      <h2>the breeder's equation</h2>
+      <p>since everything is gaussian, the best guess of the true change given the score is a line.</p>
+      <div class="math-block">\[
+        \mathbb E[\Delta\mid y]=-d+h^2(y+d),\qquad
+        h^2=\frac{\tau^2}{\tau^2+\sigma^2}.
+      \]</div>
+      <p>breeders call \(h^2\) the heritability. it's the fraction of a measured difference that's real. now let \(i_n\) be the expected maximum of \(n\) standard normals. for example \(i_2=1/\sqrt\pi\) and \(i_3=3/(2\sqrt\pi)\), and in general \(i_n\le\sqrt{2\ln n}\). the winner's score beats the average variant by \(S=i_n\sqrt{\tau^2+\sigma^2}\), and only \(h^2S\) of that is real. write \(r=\sqrt{h^2}\) for the correlation between the measured change and the true one. then</p>
+      <div class="math-block">\[
+        \underbrace{\mathbb E[\theta_{t+1}-\theta_t]=i_n\,r\,\tau-d}_{\text{what you get}}
+        \qquad\qquad
+        \underbrace{\mathbb E[y_{\text{best}}]=\frac{i_n\,\tau}{r}-d}_{\text{what you see}}.
+      \]</div>
+      <p>the only difference is whether you multiply or divide by \(r\). a worse evaluator makes the real gain smaller and the measured gain bigger. the loop goes backward when \(r&lt;d/(i_n\tau)\), and the winner still looks like an improvement as long as \(d&lt;i_n\tau/r\).</p>
+      <p>take \(n=4\), \(\tau=1\), \(\sigma=2\), and \(d=0.6\). then \(r\approx0.45\), and an average round reports \(+1.70\) while the system loses \(0.14\).</p>
+      <p>other people have noticed this. hu and tang <a href="#ref-4">[4]</a> use the breeder's equation for llm self-improvement loops and call the gap a winner's curse. zhao and ou <a href="#ref-5">[5]</a> re-scored the changes their loops had accepted using fresh seeds, and about half of the claimed gain went away.</p>
+
+      <hr>
+
+      <h2>fresh noise and inherited error</h2>
+      <p>the size of the error matters, but so does what happens to it after the round ends.</p>
+      <p>some error is fresh. a lucky random seed belongs to one evaluation, and the next round draws new seeds. the winner's score is too high by \(i_n\sigma^2/\sqrt{\tau^2+\sigma^2}\), which is \(1.84\) in the example, but the gap stays that size. the plot of scores sits too high and still has the right slope.</p>
+      <p>other error is inherited. say a policy finds a contact bug in the simulator, or a model learns a style that the reward model likes. that error is part of the variant, so everything built on top of it keeps it. now the gap grows every round.</p>
+      <div class="math-block">\[
+        \mathbb E[\text{score}_t-\theta_t]=
+        \begin{cases}
+        \dfrac{i_n\sigma^2}{\sqrt{\tau^2+\sigma^2}} & \text{fresh},\\[2ex]
+        t\cdot\dfrac{i_n\sigma^2}{\sqrt{\tau^2+\sigma^2}} & \text{inherited}.
+        \end{cases}
+      \]</div>
+      <p>here's one simulated loop with the numbers from above. switching the error type doesn't change which variants win, so the true quality line stays the same and only the score moves.</p>
+
+      <figure class="loop" id="loop" hidden>
+        <div class="loop-controls">
+          <fieldset>
+            <legend>evaluator error</legend>
+            <label><input type="radio" name="loop-error" value="inherited" checked><span>inherited</span></label>
+            <label><input type="radio" name="loop-error" value="fresh"><span>fresh each round</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>keep the winner</legend>
+            <label><input type="radio" name="loop-rule" value="best" checked><span>always</span></label>
+            <label><input type="radio" name="loop-rule" value="margin"><span>only above +2.4</span></label>
+          </fieldset>
+          <button type="button" id="loop-again">new run</button>
+        </div>
+        <p class="loop-readout">
+          <span id="loop-round"></span>
+          <span class="loop-key loop-key-score">score <b id="loop-score"></b></span>
+          <span class="loop-key loop-key-true">true quality <b id="loop-true"></b></span>
+        </p>
+        <div class="loop-plot" id="loop-plot" tabindex="0" role="slider" aria-label="round" aria-valuemin="0" aria-valuemax="30" aria-valuenow="30"></div>
+        <details class="loop-table">
+          <summary>show the numbers</summary>
+          <table>
+            <thead><tr><th scope="col">round</th><th scope="col">score</th><th scope="col">true quality</th></tr></thead>
+            <tbody id="loop-rows"></tbody>
+          </table>
+        </details>
+        <figcaption>a simulated loop, 30 rounds of 4 variants. quality is in units of \(\tau\).</figcaption>
+      </figure>
+
+      <p>averaged over 20,000 runs with inherited error, the score ends at \(+51\) and the true quality at \(-4.2\).</p>
+      <p>real loops can also start well and turn bad later. gao et al. <a href="#ref-6">[6]</a> trained policies against a learned reward model and found that the true reward went up at first and then came down. in this equation that's \(r\) dropping over time until \(i_nr\tau\) falls below \(d\).</p>
+      <p>q-learning has the same problem in one line. \(\max_a Q(s',a)\) picks the best of several noisy estimates, so it's biased upward, and bootstrapping passes the bias on to earlier states. double q-learning <a href="#ref-7">[7]</a> uses one estimate to choose the action and another to value it.</p>
+
+      <h2>when to keep a change</h2>
+      <p>keeping the best variant every time is a bad rule when most edits hurt. it's better to keep the change only if the expected true change is positive. setting \(-d+h^2(y+d)>0\) and solving for \(y\) gives</p>
+      <div class="math-block">\[
+        y>d\,\frac{\sigma^2}{\tau^2}.
+      \]</div>
+      <p>hu and tang <a href="#ref-4">[4]</a> get the same threshold. it's \(2.4\) in the example, so a variant that scores \(+2\) should be thrown away. with this rule the true quality in the simulation ends at \(+2.1\) on average instead of \(-4.2\).</p>
+      <p>there are two catches. with inherited error the score still ends far too high, around \(+33\), so the rule protects the system but doesn't fix the measurement. it also assumes you know \(d\), \(\tau\), \(\sigma\), and how good the current version is. when hu and tang tested acceptance rules on real loops, they didn't beat plain keep-if-better over whole runs.</p>
+
+      <hr>
+
+      <h2>small improvements are hard to see</h2>
+      <p>when the evaluator's error is much bigger than the edits, \(r\approx\tau/\sigma\) and the first term becomes</p>
+      <div class="math-block">\[
+        i_n\,r\,\tau\approx\frac{i_n\,\tau^2}{\sigma}.
+      \]</div>
+      <p>so if the edits get half as big, that term gets four times smaller. half comes from the edits themselves, and half comes from the evaluator having a harder time telling them apart. to get \(r\) back you need to halve \(\sigma\), which takes four times as many evaluations.</p>
+      <p>trying more variants doesn't help much, since going from 16 to 256 only moves \(i_n\) from \(1.77\) to \(2.83\). say you have 64 evaluations per round and each has error 3. this is \(i_nr\tau\) for different ways to split them.</p>
+      <div class="split-table">
+        <table>
+          <thead><tr><th scope="col">split</th><th scope="col">big edits, \(\tau=1\)</th><th scope="col">small edits, \(\tau=0.25\)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">64 variants, 1 score each</th><td>0.74</td><td>0.049</td></tr>
+            <tr><th scope="row">16 variants, 4 scores each</th><td>0.98</td><td>0.073</td></tr>
+            <tr><th scope="row">8 variants, 8 scores each</th><td>0.98</td><td>0.082</td></tr>
+            <tr><th scope="row">4 variants, 16 scores each</th><td>0.82</td><td>0.081</td></tr>
+            <tr><th scope="row">2 variants, 32 scores each</th><td>0.50</td><td>0.060</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>as the edits get smaller, the best split moves toward fewer variants and more repeats. repeats only average out fresh noise, though. a simulator bug gives the same wrong answer on every seed.</p>
+      <p>the recursive part could push the other way. the system writes its own edits, so a better system might write edits with a bigger \(\tau\) or a smaller \(d\), and then each round helps the next one. my guess is that whether rsi speeds up or stalls depends on whether that happens faster than the easy improvements run out.</p>
+
+      <h2>faster cycles</h2>
+      <p>breeders care about progress per year, so they divide by \(L\), the length of a generation <a href="#ref-3">[3]</a>. dairy bulls are a good example. it used to take years to judge a bull, because you had to wait for his daughters to produce milk. genomic selection predicts it from dna. for us holsteins, the generation interval for sires of bulls went from about 7 years to under 2.5, and the yearly gain in milk yield traits went up by roughly 50 to 100% <a href="#ref-8">[8]</a>.</p>
+      <p>in robotics, the simulator is the dna test. eureka <a href="#ref-9">[9]</a> has an llm write 16 reward functions at a time, trains a policy on each one in simulation, and uses the best to write the next batch. doing that on hardware would take far longer.</p>
+      <p>but \(d\) gets divided by \(L\) too.</p>
+      <div class="math-block">\[
+        \text{progress per day}=\frac{i_n\,r\,\tau-d}{L}.
+      \]</div>
+      <p>here are some made-up numbers with \(n=16\), \(\tau=1\), and \(d=0.5\). a hardware evaluation with \(r=0.9\) that takes 5 days gives \(+0.22\) per day. a simulator with \(r=0.5\) that takes 1 day gives \(+0.38\), so the worse evaluator wins. if the simulator only has \(r=0.25\), it's \(-0.06\) per day, and a faster simulator would make the robot worse faster.</p>
+      <p>\(r\) doesn't stay fixed either. in breeding simulations, a genomic predictor loses accuracy much faster when you select on it than when the animals mate at random <a href="#ref-10">[10]</a>. selection moves the population away from the data the predictor was fit on. a reward model or a simulator that a policy trains against has the same problem, and the fix is to keep collecting real data from the current policy. that's the dagger idea from my <a href="../compounding-error/">last note</a>.</p>
+
+      <hr>
+
+      <h2>what i'd check</h2>
+      <p>i'd score the same variants twice with different seeds. with only fresh noise, the correlation between the two sets of scores is exactly \(h^2\), so you can estimate \(r\) before running the loop at all. inherited error shows up in both sets, so it makes this number look better than it is.</p>
+      <p>to catch inherited error, i'd keep a test that the loop never selects on and run it every few rounds. if the score climbs faster than the sealed test, the difference in slope is the inherited part.</p>
+      <p>i ran into this in a small pilot where copies of a simulated quadruped's walking policy each practiced a different failure. repeating the same practice with a different seed moved individual measurements by about three points out of 100, roughly the size of a typical effect. there was also an outer loop that was supposed to improve its own rule for choosing what to practice, and it accepted zero changes. next time i'd measure \(r\) first.</p>
+
+      <hr>
+      <h2 id="references">references</h2>
+      <ol class="references">
+        <li id="ref-1">jürgen schmidhuber. <a href="https://arxiv.org/abs/cs/0309048" target="_blank" rel="noopener noreferrer">gödel machines (self-referential universal problem solvers making provably optimal self-improvements)</a>. 2003.</li>
+        <li id="ref-2">jenny zhang, shengran hu, cong lu, robert lange, and jeff clune. <a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener noreferrer">darwin gödel machine (open-ended evolution of self-improving agents)</a>. iclr, 2026.</li>
+        <li id="ref-3">joshua n. cobb et al. <a href="https://link.springer.com/article/10.1007/s00122-019-03317-0" target="_blank" rel="noopener noreferrer">enhancing the rate of genetic gain in public-sector plant breeding programs (lessons from the breeder&#39;s equation)</a>. theoretical and applied genetics, 2019.</li>
+        <li id="ref-4">litao hu and yutong tang. <a href="https://arxiv.org/abs/2610.09239" target="_blank" rel="noopener noreferrer">the winner&#39;s curse in llm self-improvement loops (selection noise, lock-in, and acceptance rules)</a>. 2026.</li>
+        <li id="ref-5">yinching zhao and harrison ou. <a href="https://arxiv.org/abs/2612.04773" target="_blank" rel="noopener noreferrer">self-modification without self-improvement? (self-applying improvers under matched budgets in llm-driven algorithm design)</a>. 2026.</li>
+        <li id="ref-6">leo gao, john schulman, and jacob hilton. <a href="https://arxiv.org/abs/2210.10760" target="_blank" rel="noopener noreferrer">scaling laws for reward model overoptimization</a>. icml, 2023.</li>
+        <li id="ref-7">hado van hasselt. <a href="https://papers.nips.cc/paper/3964-double-q-learning" target="_blank" rel="noopener noreferrer">double q-learning</a>. neurips, 2010.</li>
+        <li id="ref-8">adriana garcía-ruiz et al. <a href="https://pubmed.ncbi.nlm.nih.gov/27354521/" target="_blank" rel="noopener noreferrer">changes in genetic selection differentials and generation intervals in us holstein dairy cattle as a result of genomic selection</a>. pnas, 2016.</li>
+        <li id="ref-9">yecheng jason ma et al. <a href="https://arxiv.org/abs/2310.12931" target="_blank" rel="noopener noreferrer">eureka (human-level reward design via coding large language models)</a>. iclr, 2024.</li>
+        <li id="ref-10">jean-luc jannink. <a href="https://link.springer.com/article/10.1186/1297-9686-42-35" target="_blank" rel="noopener noreferrer">dynamics of long-term genomic selection</a>. genetics selection evolution, 2010.</li>
+      </ol>
+    </article>
+  </main>
+<script data-goatcounter="https://rishabht.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
